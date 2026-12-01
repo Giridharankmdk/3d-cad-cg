@@ -1,0 +1,6 @@
+[
+  ["sw_check_interference", {"doc": "AsmMine", "treat_coincidence_as_interference": true}],
+  ["sw_suppress_component", {"doc": "AsmMine", "name": "NoSuch-1"}],
+  ["sw_insert_component", {"doc": "AsmMine", "path": "C:\\nope\\missing.SLDPRT"}],
+  ["sw_add_mate", {"doc": "AsmMine", "mate_type": "concentric", "entity1": "Top Plane@AsmTestPin-1@AsmMine", "entity2": "Right Plane@AsmTestPlate-1@AsmMine"}]
+]

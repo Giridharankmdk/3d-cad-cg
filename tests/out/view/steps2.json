@@ -1,0 +1,20 @@
+[
+  ["sw_set_display_mode", {"mode": "wireframe", "doc": "view_box"}],
+  ["sw_set_display_mode", {"mode": "hidden_lines_visible", "doc": "view_box"}],
+  ["sw_set_display_mode", {"mode": "hidden_lines_removed", "doc": "view_box"}],
+  ["sw_set_display_mode", {"mode": "shaded", "doc": "view_box"}],
+  ["sw_set_display_mode", {"mode": "shaded_with_edges", "doc": "view_box"}],
+  ["sw_set_view", {"orientation": "top", "doc": "view_box"}],
+  ["sw_set_view", {"orientation": "trimetric", "doc": "view_box", "zoom_to_fit": false}],
+  ["sw_zoom_to_fit", {"doc": "view_box"}],
+  ["sw_rotate_view", {"x_deg": 30, "doc": "view_box"}],
+  ["sw_rotate_view", {"y_deg": 45, "z_deg": 10, "doc": "view_box", "zoom_to_fit": true}],
+  ["sw_hide_show", {"item": "planes", "visible": true, "doc": "view_box"}],
+  ["sw_hide_show", {"item": "origins", "visible": true, "doc": "view_box"}],
+  ["sw_hide_show", {"item": "sketches", "visible": true, "doc": "view_box"}],
+  ["sw_hide_show", {"item": "all_annotations", "visible": false, "doc": "view_box"}],
+  ["sw_hide_show", {"item": "all_annotations", "visible": true, "doc": "view_box"}],
+  ["sw_hide_show", {"item": "all_types", "visible": false, "doc": "view_box"}],
+  ["sw_hide_show", {"item": "all_types", "visible": true, "doc": "view_box"}],
+  ["sw_status", {}]
+]

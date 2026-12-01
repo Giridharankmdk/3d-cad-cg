@@ -1,0 +1,812 @@
+## sw_extrude
+Extrude a sketch into a solid boss/base (Boss-Extrude).
+
+    Use after drawing and closing a sketch (sw_create_sketch ... sw_close_sketch). The profile must be
+    closed unless thin_thickness is given. Depth is in mm and measured from the sketch plane along its
+    normal; `reverse` flips the side. Returns {"feature": "Boss-Extrude1", "type": "Extrusion", "sketch": ...}.
+    
+PARAMS: {"depth": {"anyOf": [{"exclusiveMinimum": 0, "type": "number"}, {"type": "null"}], "default": null, "description": "Depth in mm (total thickness for mid_plane); required for blind and mid_plane, ignored otherwise", "title": "Depth"}, "sketch": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Sketch to use, e.g. 'Sketch2'. Default: the newest sketch not yet used by a feature (a sketch still open for editing is closed first).", "title": "Sketch"}, "end_condition": {"default": "blind", "enum": ["blind", "through_all", "mid_plane", "up_to_next"], "title": "End Condition", "type": "string"}, "reverse": {"default": false, "description": "Extrude to the other side of the sketch plane", "title": "Reverse", "type": "boolean"}, "depth2": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Also extrude this many mm in the opposite direction (blind); ignored for mid_plane", "title": "Depth2"}, "draft_angle": {"default": 0.0, "description": "Draft angle in degrees; 0 = none", "exclusiveMaximum": 90, "minimum": 0, "title": "Draft Angle", "type": "number"}, "draft_outward": {"default": false, "description": "Taper outward (profile grows away from the sketch); default tapers inward", "title": "Draft Outward", "type": "boolean"}, "merge": {"default": true, "description": "Merge with existing solid bodies", "title": "Merge", "type": "boolean"}, "thin_thickness": {"anyOf": [{"exclusiveMinimum": 0, "type": "number"}, {"type": "null"}], "default": null, "description": "Make a thin-wall feature with this wall thickness in mm (works for open profiles too; on a closed profile the wall grows outward)", "title": "Thin Thickness"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_cut_extrude
+Cut (remove material) by extruding a closed sketch into the part (Cut-Extrude).
+
+    Use for pockets, slots and through-holes of any shape. The sketch is usually drawn on a face of the
+    part or a plane. By default a cut goes AGAINST the sketch normal (into the part for a sketch on one
+    of its faces); if a blind/through_all/up_to_next cut removes nothing that way it is retried once in
+    the opposite direction ("reversed" and "note" in the result say so). "through_all" cuts in one
+    direction, "through_all_both" both ways. Returns {"feature": "Cut-Extrude1", "sketch", "reversed"}.
+    
+PARAMS: {"depth": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Cut depth in mm; required for blind and mid_plane", "title": "Depth"}, "sketch": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Sketch to use, e.g. 'Sketch2'. Default: the newest sketch not yet used by a feature (a sketch still open for editing is closed first).", "title": "Sketch"}, "end_condition": {"default": "blind", "enum": ["blind", "through_all", "through_all_both", "mid_plane", "up_to_next"], "title": "End Condition", "type": "string"}, "reverse": {"default": false, "description": "Cut along the sketch normal instead of against it", "title": "Reverse", "type": "boolean"}, "flip_side": {"default": false, "description": "Remove the material outside the profile instead of inside", "title": "Flip Side", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_revolve
+Revolve a sketch profile around an axis to make a solid (or a revolved cut).
+
+    Use for turned/axisymmetric parts: shafts, bushings, grooves. The profile must be closed and lie on
+    one side of the axis. Draw the axis inside the profile sketch with sw_sketch_centerline (a solid
+    sketch line is NOT accepted as an axis), or use a reference axis (sw_reference_axis).
+    Returns {"feature": "Revolve1" or "Cut-Revolve1", ...}.
+    
+PARAMS: {"sketch": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Sketch to use, e.g. 'Sketch2'. Default: the newest sketch not yet used by a feature (a sketch still open for editing is closed first).", "title": "Sketch"}, "axis": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Axis of revolution: a reference axis such as 'Axis1', or a centerline such as 'Line1@Sketch1'. Omit when the sketch contains exactly one centerline.", "title": "Axis"}, "angle": {"default": 360.0, "description": "Revolution angle in degrees", "exclusiveMinimum": 0, "maximum": 360, "title": "Angle", "type": "number"}, "cut": {"default": false, "description": "Remove material (revolved cut) instead of adding it", "title": "Cut", "type": "boolean"}, "reverse": {"default": false, "description": "Revolve in the opposite rotational direction", "title": "Reverse", "type": "boolean"}, "mid_plane": {"default": false, "description": "Revolve angle/2 to each side of the sketch plane", "title": "Mid Plane", "type": "boolean"}, "merge": {"default": true, "description": "Merge with existing solid bodies (boss only)", "title": "Merge", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_fillet
+Round edges with a constant-radius fillet.
+
+    Pick edges by points (call sw_list_faces_edges first), faces (all their edges), or whole features.
+    Any combination is allowed. Returns {"feature": "Fillet1", "items": <number selected>, ...}.
+    
+PARAMS: {"radius": {"description": "Fillet radius in mm", "exclusiveMinimum": 0, "title": "Radius", "type": "number"}, "edge_points": {"anyOf": [{"items": {"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Points in mm on the edges to round (edge 'midpoint' from sw_list_faces_edges)", "title": "Edge Points"}, "face_points": {"anyOf": [{"items": {"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Points in mm on faces whose edges are all rounded (face 'point' from sw_list_faces_edges)", "title": "Face Points"}, "features": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Feature names whose faces' edges are all rounded, e.g. ['Boss-Extrude2']", "title": "Features"}, "tangent_propagation": {"default": true, "description": "Also round edges tangent to the selected ones", "title": "Tangent Propagation", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_chamfer
+Bevel edges with a chamfer (angle-distance, or distance-distance when distance2 is given).
+
+    Pick edges by points from sw_list_faces_edges. A 45-degree angle with one distance gives an equal
+    chamfer. Returns {"feature": "Chamfer1", ...}.
+    
+PARAMS: {"distance": {"description": "Chamfer distance in mm", "exclusiveMinimum": 0, "title": "Distance", "type": "number"}, "edge_points": {"anyOf": [{"items": {"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Points in mm on the edges to chamfer (edge 'midpoint' from sw_list_faces_edges)", "title": "Edge Points"}, "face_points": {"anyOf": [{"items": {"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Points in mm on faces whose edges are all chamfered", "title": "Face Points"}, "angle": {"default": 45.0, "description": "Chamfer angle in degrees (angle-distance chamfer)", "exclusiveMaximum": 90, "exclusiveMinimum": 0, "title": "Angle", "type": "number"}, "distance2": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Second distance in mm: makes a distance-distance chamfer and ignores `angle`", "title": "Distance2"}, "flip": {"default": false, "description": "Swap which face the distance is measured along", "title": "Flip", "type": "boolean"}, "tangent_propagation": {"default": true, "title": "Tangent Propagation", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_shell
+Hollow the part into thin walls, removing the selected faces (Shell).
+
+    Typical use: an open box/enclosure by removing its top face. Get face points from
+    sw_list_faces_edges. Returns {"feature": "Shell1", ...}.
+    
+PARAMS: {"thickness": {"description": "Wall thickness in mm", "exclusiveMinimum": 0, "title": "Thickness", "type": "number"}, "face_points": {"anyOf": [{"items": {"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Points in mm on the faces to remove (the open sides); omit for a closed hollow body", "title": "Face Points"}, "outward": {"default": false, "description": "Grow the walls outward instead of hollowing inward", "title": "Outward", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_hole
+Drill a simple round hole at a point on a planar face.
+
+    The hole centre is the given point (mm, model coordinates), so pick a point on the face where the
+    hole belongs (e.g. derived from a face 'point'/'normal' in sw_list_faces_edges). For several identical
+    holes, make one and use sw_linear_pattern / sw_circular_pattern. Returns {"feature": "Hole1", ...}.
+    
+PARAMS: {"diameter": {"description": "Hole diameter in mm", "exclusiveMinimum": 0, "title": "Diameter", "type": "number"}, "face_point": {"description": "Hole centre in mm: a point on a planar face of the part; the hole is drilled into the material normal to that face", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "title": "Face Point", "type": "array"}, "depth": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Hole depth in mm; omit for a through-all hole", "title": "Depth"}, "reverse": {"default": false, "description": "Drill in the opposite direction", "title": "Reverse", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_linear_pattern
+Copy features in a straight line or a grid (Linear Pattern).
+
+    Direction 1 (and optional direction 2) come from a straight edge, sketch line, axis or plane.
+    Instances along an edge go the way of that edge's 'direction' in sw_list_faces_edges (start -> end);
+    reverse=True goes the other way. The sense of an axis or plane is not obvious: if the copies land
+    off the part (nothing visibly changes), repeat with reverse=True. Returns {"feature": "LPattern1", ...}.
+    
+PARAMS: {"features": {"description": "Features to copy, e.g. ['Cut-Extrude1']", "items": {"type": "string"}, "minItems": 1, "title": "Features", "type": "array"}, "count": {"description": "Instances along direction 1, including the original", "minimum": 2, "title": "Count", "type": "integer"}, "spacing": {"description": "Distance between instances along direction 1, in mm", "exclusiveMinimum": 0, "title": "Spacing", "type": "number"}, "direction": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Direction 1 by name: a sketch line 'Line1@Sketch1', a reference axis, or a plane (pattern along its normal)", "title": "Direction"}, "direction_point": {"anyOf": [{"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, {"type": "null"}], "default": null, "description": "Direction 1 as a point in mm on a straight model edge (edge 'midpoint' from sw_list_faces_edges); give this or `direction`", "title": "Direction Point"}, "reverse": {"default": false, "description": "Pattern toward the opposite end of direction 1", "title": "Reverse", "type": "boolean"}, "count2": {"default": 1, "description": "Instances along direction 2; 1 = single direction", "minimum": 1, "title": "Count2", "type": "integer"}, "spacing2": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Spacing along direction 2 in mm; default = spacing", "title": "Spacing2"}, "direction2": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Direction 2 by name (when count2 > 1)", "title": "Direction2"}, "direction2_point": {"anyOf": [{"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, {"type": "null"}], "default": null, "description": "Direction 2 as a point on a straight edge", "title": "Direction2 Point"}, "reverse2": {"default": false, "title": "Reverse2", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_circular_pattern
+Copy features around an axis (Circular Pattern), e.g. a bolt-hole circle.
+
+    For a round part without an axis, create one first with sw_reference_axis(face_point=<point on the
+    cylindrical face>) and pass axis="Axis1". Returns {"feature": "CirPattern1", ...}.
+    
+PARAMS: {"features": {"description": "Features to copy, e.g. ['Hole1']", "items": {"type": "string"}, "minItems": 1, "title": "Features", "type": "array"}, "count": {"description": "Total instances, including the original", "minimum": 2, "title": "Count", "type": "integer"}, "axis": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Pattern axis by name: a reference axis such as 'Axis1' or a sketch line such as 'Line1@Sketch1'", "title": "Axis"}, "axis_point": {"anyOf": [{"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, {"type": "null"}], "default": null, "description": "Pattern axis as a point in mm on a straight model edge (or a cylindrical face); give this or `axis`", "title": "Axis Point"}, "angle": {"default": 360.0, "description": "Total angle in degrees when equal_spacing, otherwise the angle between instances", "exclusiveMinimum": 0, "maximum": 360, "title": "Angle", "type": "number"}, "equal_spacing": {"default": true, "title": "Equal Spacing", "type": "boolean"}, "reverse": {"default": false, "description": "Pattern in the opposite rotational direction", "title": "Reverse", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_mirror
+Mirror features about a plane or planar face (Mirror).
+
+    Use for symmetric parts: model one half, then mirror about the symmetry plane.
+    Returns {"feature": "Mirror1", ...}.
+    
+PARAMS: {"features": {"description": "Features to mirror, e.g. ['Boss-Extrude2']", "items": {"type": "string"}, "minItems": 1, "title": "Features", "type": "array"}, "plane": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Mirror plane by name, e.g. 'Right Plane' or 'Plane1'", "title": "Plane"}, "plane_point": {"anyOf": [{"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, {"type": "null"}], "default": null, "description": "Mirror about a planar face of the part: a point in mm on that face", "title": "Plane Point"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_reference_plane
+Create a reference plane parallel to a plane or planar face at an offset distance.
+
+    Use to sketch at a height/depth that no existing plane or face provides. Returns
+    {"feature": "Plane1", ...}; pass that name to sw_create_sketch or sw_mirror.
+    
+PARAMS: {"reference": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Plane to offset from, e.g. 'Top Plane' or 'Plane1'", "title": "Reference"}, "reference_point": {"anyOf": [{"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, {"type": "null"}], "default": null, "description": "Offset from a planar face instead: a point in mm on that face", "title": "Reference Point"}, "offset": {"default": 10.0, "description": "Offset distance in mm; 0 = coincident", "minimum": 0, "title": "Offset", "type": "number"}, "flip": {"default": false, "description": "Offset to the other side of the reference", "title": "Flip", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_reference_axis
+Create a reference axis from two planes, a cylindrical face, or a straight edge.
+
+    Give exactly one of planes / face_point / edge_point. Use the axis for sw_circular_pattern or
+    sw_revolve. Returns {"feature": "Axis1", ...}.
+    
+PARAMS: {"planes": {"anyOf": [{"items": {"type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, {"type": "null"}], "default": null, "description": "Two intersecting planes, e.g. ['Top Plane', 'Right Plane']", "title": "Planes"}, "face_point": {"anyOf": [{"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, {"type": "null"}], "default": null, "description": "A point in mm on a cylindrical/conical face: the axis is its centreline", "title": "Face Point"}, "edge_point": {"anyOf": [{"description": "[x, y, z] in mm, model coordinates", "items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, {"type": "null"}], "default": null, "description": "A point in mm on a straight edge to put the axis along", "title": "Edge Point"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_delete_feature
+Delete a feature (and optionally its absorbed sketch and dependent features).
+
+    Returns {"deleted": name, "also_removed": [every other feature that disappeared, e.g. the absorbed
+    sketch or a pattern left without its seed], "children": dependants before deletion, "children_kept": ...}.
+    
+PARAMS: {"name": {"description": "Feature name from the tree, e.g. 'Fillet1' or 'Sketch3'", "title": "Name", "type": "string"}, "delete_absorbed": {"default": true, "description": "Also delete the sketch the feature consumed", "title": "Delete Absorbed", "type": "boolean"}, "delete_children": {"default": false, "description": "Also delete features that depend on it; otherwise they stay and may show rebuild errors (SolidWorks still removes a pattern/mirror whose only seed was this feature)", "title": "Delete Children", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}}
+
+## sw_list_faces_edges
+List a part body's faces and edges with points that select them.
+
+    Use before sw_fillet, sw_chamfer, sw_shell, sw_hole, patterns or mirror to find the geometry to pick:
+    pass a face's "point" in face_points and an edge's "midpoint" in edge_points. All values are mm / mm^2,
+    model coordinates. Faces: index, type (plane, cylinder, ...), area_mm2, point (inside the face),
+    normal (planes, pointing out of the material), radius/axis (cylinders), feature that made it.
+    Edges: index, type (line, circle, arc, ...), length, midpoint, start/end/direction (lines),
+    center/axis/radius (circles and arcs).
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or path of an open document; default: the active one", "title": "Doc"}, "body_index": {"default": 0, "description": "Which solid body; 0 = the first", "minimum": 0, "title": "Body Index", "type": "integer"}, "kind": {"default": "all", "enum": ["all", "faces", "edges"], "title": "Kind", "type": "string"}, "max_items": {"default": 200, "description": "Maximum faces and maximum edges to return", "maximum": 5000, "minimum": 1, "title": "Max Items", "type": "integer"}, "verify": {"default": false, "description": "Check that every returned point resolves to exactly that face/edge the way the feature tools pick (adds 'selectable'; slower)", "title": "Verify", "type": "boolean"}}
+
+## sw_insert_component
+Insert a saved part or sub-assembly into an assembly with its origin at (x, y, z) mm.
+
+    The component is placed with its axes aligned to the assembly's. The first component of
+    an assembly is fixed automatically; use sw_fix_component to ground or float components
+    and sw_add_mate to constrain the rest. Returns the component name (e.g. "Bracket-1"),
+    its select id (e.g. "Bracket-1@Assem1", which forms entity names for sw_add_mate such
+    as "Front Plane@Bracket-1@Assem1"), configuration, fixed state and placement.
+    
+PARAMS: {"path": {"description": "Full path of the .sldprt or .sldasm file to insert.", "title": "Path", "type": "string"}, "x": {"default": 0.0, "title": "X", "type": "number"}, "y": {"default": 0.0, "title": "Y", "type": "number"}, "z": {"default": 0.0, "title": "Z", "type": "number"}, "configuration": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Component configuration to use; default its active configuration.", "title": "Configuration"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Assembly title or path; default the active document.", "title": "Doc"}}
+
+## sw_list_components
+List the components of an assembly with their placement and state.
+
+    Each entry has name ("Sub-1/Bracket-1" for nested ones), select_id (for SelectByID2
+    names such as "Front Plane@<select_id>"), path, configuration, suppressed, fixed,
+    constraint status, origin_mm (component origin in assembly coordinates) and axes
+    (the component's X/Y/Z directions in assembly coordinates).
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Assembly title or path; default the active document.", "title": "Doc"}, "top_level_only": {"default": false, "title": "Top Level Only", "type": "boolean"}}
+
+## sw_list_component_faces_edges
+List a component's faces and edges with ASSEMBLY-coordinate points that pick them for sw_add_mate.
+
+    Pass a face's "point" (or an edge's "midpoint") as entityN_point and the component name as entityN;
+    hidden/back faces work as well. All values are mm / mm^2 in assembly coordinates (the component's
+    current placement). Faces: index, type (plane, cylinder, ...), area_mm2, point (inside the face),
+    normal (planes, out of the material), radius/axis/axis_origin (cylinders), feature that made it.
+    Edges: index, type (line, circle, arc, ...), length, midpoint, start/end/direction (lines),
+    center/axis/radius (circles and arcs). Multibody parts add the solid body index to each entry.
+    
+PARAMS: {"component": {"description": "Component name, e.g. 'Bracket-1' (see sw_list_components).", "title": "Component", "type": "string"}, "kind": {"default": "all", "enum": ["all", "faces", "edges"], "title": "Kind", "type": "string"}, "max_items": {"default": 200, "description": "Maximum faces and maximum edges to return", "maximum": 5000, "minimum": 1, "title": "Max Items", "type": "integer"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Assembly title or path; default the active document.", "title": "Doc"}}
+
+## sw_add_mate
+Add a mate between two entities of an assembly (planes, faces, axes, edges...).
+
+    Name entities as SelectByID2 does ("Front Plane@Bracket-1@Assem1", "Axis1@Pin-1@Assem1")
+    or pick faces/edges at a point (entityN_point in mm, assembly coordinates, e.g. a face
+    "point" from sw_list_component_faces_edges; entityN may then name the component to search).
+    Concentric mates take cylindrical faces or axes. Distance and
+    angle mates need `value`. A free component moves (and may rotate) to satisfy the mate.
+    Returns the mate feature name (e.g. "Coincident1"), the decoded swAddMateError_e status,
+    alignment and flipped, plus `warning` if the mate solved with a warning. A mate that
+    fails to solve (e.g. over-defines the assembly) is removed again and an error is raised.
+    
+PARAMS: {"mate_type": {"enum": ["coincident", "concentric", "distance", "angle", "parallel", "perpendicular", "tangent"], "title": "Mate Type", "type": "string"}, "entity1": {"default": "", "description": "SelectByID2 name of the first entity, e.g. 'Front Plane' (assembly plane) or 'Top Plane@Bracket-1@Assem1' (component plane). May be empty with entity1_point.", "title": "Entity1", "type": "string"}, "entity2": {"default": "", "description": "SelectByID2 name of the second entity (as entity1).", "title": "Entity2", "type": "string"}, "entity_type1": {"anyOf": [{"enum": ["PLANE", "FACE", "EDGE", "VERTEX", "AXIS", "EXTSKETCHPOINT", "EXTSKETCHSEGMENT", "DATUMPOINT", "COMPONENT"], "type": "string"}, {"type": "null"}], "default": null, "description": "SelectByID2 type. Default: PLANE (then AXIS) for a name, FACE (then EDGE) for a point.", "title": "Entity Type1"}, "entity_type2": {"anyOf": [{"enum": ["PLANE", "FACE", "EDGE", "VERTEX", "AXIS", "EXTSKETCHPOINT", "EXTSKETCHSEGMENT", "DATUMPOINT", "COMPONENT"], "type": "string"}, {"type": "null"}], "default": null, "description": "SelectByID2 type. Default: PLANE (then AXIS) for a name, FACE (then EDGE) for a point.", "title": "Entity Type2"}, "entity1_point": {"anyOf": [{"items": {"type": "number"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Pick the FACE/EDGE/VERTEX lying at this [x, y, z] point (mm, assembly coordinates, e.g. from sw_list_component_faces_edges) instead of by name; hidden/back faces work too. The entity name may then be empty or a component name ('Pin-1') to search only that component.", "title": "Entity1 Point"}, "entity2_point": {"anyOf": [{"items": {"type": "number"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Pick the FACE/EDGE/VERTEX lying at this [x, y, z] point (mm, assembly coordinates, e.g. from sw_list_component_faces_edges) instead of by name; hidden/back faces work too. The entity name may then be empty or a component name ('Pin-1') to search only that component.", "title": "Entity2 Point"}, "value": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Distance in mm (distance mates) or angle in degrees (angle mates).", "title": "Value"}, "alignment": {"default": "closest", "enum": ["aligned", "anti_aligned", "closest"], "title": "Alignment", "type": "string"}, "flip": {"default": false, "description": "Flip the side for distance/angle mates.", "title": "Flip", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Assembly title or path; default the active document.", "title": "Doc"}}
+
+## sw_list_mates
+List the mates in an assembly's Mates folder.
+
+    Each entry has the feature name, type, alignment, flipped, suppressed, value (mm or
+    degrees for distance/angle mates), any rebuild error {code, error, severity}, and the
+    mated entities with their component, geometry type and reference point (mm) /
+    direction / radius (mm), all in assembly coordinates.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Assembly title or path; default the active document.", "title": "Doc"}}
+
+## sw_fix_component
+Fix (ground) a component in place, or float it again with fixed=False.
+
+    A fixed component cannot move, so fix one base component before mating others to it.
+    
+PARAMS: {"name": {"description": "Component name, e.g. 'Bracket-1' (see sw_list_components).", "title": "Name", "type": "string"}, "fixed": {"default": true, "title": "Fixed", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Assembly title or path; default the active document.", "title": "Doc"}}
+
+## sw_suppress_component
+Suppress a component (removes it from the model and rebuilds), or resolve it with suppressed=False.
+PARAMS: {"name": {"description": "Component name, e.g. 'Bracket-1' (see sw_list_components).", "title": "Name", "type": "string"}, "suppressed": {"default": true, "title": "Suppressed", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Assembly title or path; default the active document.", "title": "Doc"}}
+
+## sw_move_component
+Place a component: origin at (x, y, z) mm and orientation rx, ry, rz degrees.
+
+    Absolute by default: omitted x/y/z keep the current coordinate; if any of rx/ry/rz is given
+    the orientation is set to exactly that (omitted ones count as 0), else it is kept. With
+    relative=true the component moves by (x, y, z) and turns by rx, ry, rz from where it is.
+    Rotations are about the assembly axes through the component origin. Use it for rough
+    positioning before mating. Fixed components move too (and stay fixed at the new place);
+    components mated to the moved one follow, and mated degrees of freedom win on rebuild,
+    so the returned placement (origin_mm, axes) is the actual one.
+    
+PARAMS: {"name": {"description": "Component name, e.g. 'Bracket-1' (see sw_list_components).", "title": "Name", "type": "string"}, "x": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Origin X in mm (offset if relative); omit to keep it.", "title": "X"}, "y": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Origin Y in mm (offset if relative); omit to keep it.", "title": "Y"}, "z": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Origin Z in mm (offset if relative); omit to keep it.", "title": "Z"}, "rx": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Rotation about the assembly X axis, degrees (applied first).", "title": "Rx"}, "ry": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Rotation about the assembly Y axis, degrees (applied second).", "title": "Ry"}, "rz": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Rotation about the assembly Z axis, degrees (applied last).", "title": "Rz"}, "relative": {"default": false, "description": "Move by x/y/z and rotate by rx/ry/rz from the current placement.", "title": "Relative", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Assembly title or path; default the active document.", "title": "Doc"}}
+
+## sw_check_interference
+Run interference detection on an assembly.
+
+    Returns the number of interferences, the total interfering volume (mm^3) and, for each
+    interference, the component names involved and its volume.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Assembly title or path; default the active document.", "title": "Doc"}, "treat_coincidence_as_interference": {"default": false, "title": "Treat Coincidence As Interference", "type": "boolean"}, "include_multibody_parts": {"default": false, "description": "Also report interferences between bodies of the same multibody part.", "title": "Include Multibody Parts", "type": "boolean"}}
+
+## sw_connect
+Connect to SolidWorks 2018, starting it if `launch` is true and it isn't running.
+
+    Returns the version and the documents currently open.
+    
+PARAMS: {"launch": {"default": true, "title": "Launch", "type": "boolean"}}
+
+## sw_status
+Report whether SolidWorks is reachable and what is open, without launching it.
+PARAMS: {}
+
+## sw_new_document
+Create a new, empty part, assembly or drawing document and make it the active document.
+
+    Use this to start modelling (part), to assemble components (assembly) or to start a drawing.
+    The document is unsaved (title like "Part1") until sw_save_as is called. A drawing's title ends in
+    its active sheet ("Draw1 - Sheet1"); target it later as "Draw1" (or by path once saved).
+    Returns {title, type, template}; drawings also return the sheet {name, paper_size, width_mm, height_mm}.
+    
+PARAMS: {"doc_type": {"enum": ["part", "assembly", "drawing"], "title": "Doc Type", "type": "string"}, "template": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Full path of a .prtdot/.asmdot/.drwdot template. Omit to use the default template from Tools > Options > Default Templates (or, if unset, Part.prtdot/Assembly.asmdot/Drawing.drwdot from the document template folders).", "title": "Template"}, "paper_size": {"default": "A3", "description": "Drawings only: sheet size (A3/A4/A are landscape; use A4_portrait/A_portrait for portrait, 'custom' with width_mm/height_mm). A template that stores its own sheet may keep it; the actual sheet is returned.", "enum": ["A0", "A1", "A2", "A3", "A4", "A4_portrait", "A", "A_portrait", "B", "C", "D", "E", "custom"], "title": "Paper Size", "type": "string"}, "width_mm": {"anyOf": [{"exclusiveMinimum": 0, "type": "number"}, {"type": "null"}], "default": null, "description": "Sheet width in mm when paper_size='custom'.", "title": "Width Mm"}, "height_mm": {"anyOf": [{"exclusiveMinimum": 0, "type": "number"}, {"type": "null"}], "default": null, "description": "Sheet height in mm when paper_size='custom'.", "title": "Height Mm"}}
+
+## sw_open_document
+Open a SOLIDWORKS part, assembly or drawing file, or import a STEP/IGES/Parasolid file, and make it active.
+
+    If a native file is already open it is simply activated. An import becomes a new, unsaved part (or
+    assembly, for a multi-part file) titled after the file; save it with sw_save_as(path=...sldprt).
+    Load errors/warnings are decoded to swFileLoadError_e / swFileLoadWarning_e member names.
+    Returns {title, path, type, dirty, visible, read_only, configuration, errors, warnings}
+    (+ imported_from for imports).
+    
+PARAMS: {"path": {"description": "Absolute path of a .sldprt, .sldasm or .slddrw file, or a .step/.stp, .igs/.iges or .x_t/.x_b file to import.", "title": "Path", "type": "string"}, "read_only": {"default": false, "description": "Native files only: open read-only.", "title": "Read Only", "type": "boolean"}, "configuration": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Native part/assembly only: configuration to open; omit for the last-saved one.", "title": "Configuration"}}
+
+## sw_save
+Save a document to its existing file (silently, also saving modified referenced documents).
+
+    Use sw_save_as instead for a document that has never been saved, is read-only, or should be
+    exported to another format. Returns {title, path, size_bytes, warnings}.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document. Omit to use the active document.", "title": "Doc"}}
+
+## sw_save_as
+Save a document under a new name or export it to STEP, IGES, Parasolid, STL, 3MF, PDF, DXF/DWG, eDrawings or an image.
+
+    Use for the first save of a new document, to save a copy, or to export/convert. Saving natively
+    without as_copy renames the open document to the new file. PDF/JPG/TIF are rendered from the
+    document window, so that document is activated first; drawings export all sheets to PDF.
+    An existing file is only replaced with overwrite=true, and never when it belongs to another open document.
+    Returns {path, format, title, size_bytes, errors, warnings}; fails if no file was written.
+    
+PARAMS: {"path": {"description": "Absolute target path; the extension picks the format: .sldprt .sldasm .slddrw .step/.stp .igs/.iges .x_t .x_b .stl .3mf .eprt .easm .edrw .pdf .jpg .tif .dxf .dwg (dxf/dwg for drawings only). Missing folders are created.", "title": "Path", "type": "string"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document. Omit to use the active document.", "title": "Doc"}, "as_copy": {"default": false, "description": "For native formats: write a copy and keep the open document pointing at its current file. Ignored for export formats.", "title": "As Copy", "type": "boolean"}, "overwrite": {"default": false, "description": "Replace a file that already exists at path. Without it an existing file is an error.", "title": "Overwrite", "type": "boolean"}}
+
+## sw_close_document
+Close one document window without any prompt.
+
+    A document with unsaved changes (its own, or of hidden parts/subassemblies it references) needs
+    save=true or discard_changes=true. A part/subassembly still referenced by another open assembly or
+    drawing stays loaded in memory (reported as still_loaded).
+    Returns {closed, saved, unsaved_changes_discarded, still_loaded, references_discarded}.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document. Omit to use the active document.", "title": "Doc"}, "save": {"default": false, "description": "Save before closing (fails for never-saved documents; use sw_save_as first).", "title": "Save", "type": "boolean"}, "discard_changes": {"default": false, "description": "Close a document that has unsaved changes WITHOUT saving them (they are lost). Without save or discard_changes, closing a modified document is refused.", "title": "Discard Changes", "type": "boolean"}}
+
+## sw_close_all
+Close all open documents. DESTRUCTIVE: unsaved changes are discarded unless save=true.
+
+    Use to reset SolidWorks to a clean state. Drawings close first, then assemblies, then parts;
+    hidden documents loaded as references of closed documents are unloaded too (and listed as discarded
+    if they had unsaved changes that were not saved).
+    Returns {closed, saved, kept_open, unsaved_changes_discarded, still_open}.
+    
+PARAMS: {"save": {"default": false, "description": "Save each modified document first. Never-saved documents are then left open.", "title": "Save", "type": "boolean"}, "exclude": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Titles or paths of documents to keep open.", "title": "Exclude"}}
+
+## sw_list_documents
+List every document open in SolidWorks and which one is active.
+
+    visible=false entries are loaded only as references of an open assembly/drawing. dirty=true means
+    unsaved changes; path is null for never-saved documents.
+    Returns {active, count, documents: [{title, path, type, dirty, visible, read_only, configuration, active}]}.
+    
+PARAMS: {}
+
+## sw_activate_document
+Bring an open document to the front and make it the active document (without rebuilding).
+
+    Use before tools that act on the active document. Returns the document summary
+    {title, path, type, dirty, visible, read_only, configuration}.
+    
+PARAMS: {"doc": {"description": "Title or full path of the open document to activate.", "title": "Doc", "type": "string"}}
+
+## sw_rebuild
+Rebuild a document and report features with rebuild errors or warnings.
+
+    Use after edits to check the model is healthy. ok=false means SolidWorks reported a failure
+    or at least one feature has an error (see problems; codes are swFeatureError_e names).
+    Returns {title, forced, ok, status, problems: [{feature, type, code, error, severity}]}.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document. Omit to use the active document.", "title": "Doc"}, "force": {"default": false, "description": "Force a full rebuild of every feature (Ctrl+Q, including components) instead of only out-of-date ones (Ctrl+B).", "title": "Force", "type": "boolean"}}
+
+## sw_create_drawing
+Create a new 2D drawing of a saved part or assembly with standard views, scaled to fit the sheet.
+
+    Use this to make an engineering drawing. The model must be saved to disk (drawings
+    reference the file). Front/top/side views follow the sheet's projection (first or third
+    angle); the optional isometric fills the free corner; all are laid out on a grid above the
+    title block. Returns the drawing title, the sheet (paper, size in mm, scale, projection),
+    the view names by role and how many dimensions were inserted. The drawing is left open and
+    unsaved: save it with sw_save_as (.SLDDRW) and export a PDF with sw_save_as (.PDF). Inspect
+    with sw_screenshot / sw_list_drawing_views; adjust with sw_move_drawing_view / sw_set_sheet.
+    
+PARAMS: {"model_path": {"description": "Full path of a saved .SLDPRT/.SLDASM, or the title of an open part/assembly that has been saved.", "minLength": 1, "title": "Model Path", "type": "string"}, "template": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Drawing template (.DRWDOT); default: SolidWorks' default drawing template.", "title": "Template"}, "paper": {"default": "A3", "description": "Sheet size: ISO A4-A0 or ANSI A-E, landscape unless '_portrait'.", "enum": ["A4", "A4_portrait", "A3", "A2", "A1", "A0", "A", "A_portrait", "B", "C", "D", "E"], "title": "Paper", "type": "string"}, "views": {"default": "3_plus_iso", "description": "'standard_3' = front, top and side views; '3_plus_iso' adds an isometric view; 'front_only' = a single front view.", "enum": ["standard_3", "front_only", "3_plus_iso"], "title": "Views", "type": "string"}, "scale": {"anyOf": [{"exclusiveMinimum": 0, "type": "number"}, {"type": "null"}], "default": null, "description": "Sheet scale: 0.5 = 1:2, 2 = 2:1. Default: the largest standard scale (1:1, 1:2, 1:5, 2:1, ...) that fits.", "title": "Scale"}, "insert_dimensions": {"default": true, "description": "Import the model dimensions marked for drawing (Insert > Model Items) into the views.", "title": "Insert Dimensions", "type": "boolean"}, "projection": {"default": "template", "description": "View arrangement; 'template' keeps the template's setting (ISO: usually first angle, ANSI: third angle).", "enum": ["template", "first_angle", "third_angle"], "title": "Projection", "type": "string"}, "sheet_format": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Sheet format (.SLDDRT: border + title block) path, or 'none' for a blank sheet. Default: the template's format if it matches the paper, else SolidWorks' standard one (ISO for A sizes).", "title": "Sheet Format"}}
+
+## sw_add_drawing_view
+Add one model view (front, top, isometric, back, ...) of a saved part/assembly to the active sheet.
+
+    Use it for views beyond sw_create_drawing's standard set, or to build a sheet view by view.
+    The view is placed at (x_mm, y_mm) on the sheet and is not aligned to other views. Returns
+    the view's name, scale, centre, size and outline in mm.
+    
+PARAMS: {"model_path": {"description": "Full path of a saved .SLDPRT/.SLDASM, or the title of an open part/assembly that has been saved.", "minLength": 1, "title": "Model Path", "type": "string"}, "orientation": {"description": "Named model view to show.", "enum": ["*Front", "*Top", "*Right", "*Isometric", "*Back", "*Bottom", "*Left", "*Trimetric", "*Dimetric"], "title": "Orientation", "type": "string"}, "x_mm": {"description": "View centre X on the sheet, mm from the sheet's left edge.", "title": "X Mm", "type": "number"}, "y_mm": {"description": "View centre Y on the sheet, mm from the sheet's bottom edge.", "title": "Y Mm", "type": "number"}, "scale": {"anyOf": [{"exclusiveMinimum": 0, "type": "number"}, {"type": "null"}], "default": null, "description": "View scale: 0.5 = 1:2, 2 = 2:1. Default: the sheet scale.", "title": "Scale"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open drawing; default: the active one.", "title": "Doc"}}
+
+## sw_list_drawing_views
+List a drawing's sheets and their views with model, orientation, scale and placement (mm).
+
+    Use it to learn view names (for sw_move_drawing_view, sw_add_note(view=...),
+    sw_insert_model_dimensions) and to check the layout: each view reports its centre, size
+    and outline [xmin, ymin, xmax, ymax] in mm on the sheet; each sheet its paper, size, scale,
+    projection and sheet format.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open drawing; default: the active one.", "title": "Doc"}}
+
+## sw_move_drawing_view
+Move a drawing view to a new centre position (mm on the sheet) and/or change its scale.
+
+    Use it to fix overlaps or tidy the layout after sw_screenshot. Projected views stay aligned
+    with their parent, so SolidWorks may only move them along that alignment; moving a parent
+    view drags its projected views along. Returns the view's updated placement.
+    
+PARAMS: {"view": {"description": "Drawing view name, e.g. 'Drawing View1' (see sw_list_drawing_views).", "title": "View", "type": "string"}, "x_mm": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "New centre X on the sheet, mm; default: unchanged.", "title": "X Mm"}, "y_mm": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "New centre Y on the sheet, mm; default: unchanged.", "title": "Y Mm"}, "scale": {"anyOf": [{"exclusiveMinimum": 0, "type": "number"}, {"type": "null"}], "default": null, "description": "New view scale: 0.5 = 1:2. Default: unchanged.", "title": "Scale"}, "use_sheet_scale": {"default": false, "description": "Make the view follow the sheet scale again.", "title": "Use Sheet Scale", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open drawing; default: the active one.", "title": "Doc"}}
+
+## sw_set_sheet
+Change the active sheet's scale, paper size, projection type or sheet format (title block).
+
+    Views that use the sheet scale resize with it; views are not re-arranged (a projection change
+    does not move existing projected views either), so check with sw_screenshot and fix with
+    sw_move_drawing_view. When the paper changes and sheet_format is not given, a SolidWorks stock
+    format (e.g. "a3 - iso") is swapped for the stock one of the new size, but a custom format
+    (your own title block) is kept, with a warning to check it fits. Swapping the format removes
+    title-block text edited by hand. Returns the updated sheet (paper, size mm, scale, projection,
+    format) and "sheet_format_changed" {from, to} if the format changed.
+    
+PARAMS: {"scale": {"anyOf": [{"exclusiveMinimum": 0, "type": "number"}, {"type": "null"}], "default": null, "description": "Scale as a number: 0.5 = 1:2, 0.2 = 1:5, 2 = 2:1.", "title": "Scale"}, "paper": {"anyOf": [{"enum": ["A4", "A4_portrait", "A3", "A2", "A1", "A0", "A", "A_portrait", "B", "C", "D", "E"], "type": "string"}, {"type": "null"}], "default": null, "description": "New sheet size: ISO A4-A0 or ANSI A-E, landscape unless '_portrait'.", "title": "Paper"}, "projection": {"anyOf": [{"enum": ["first_angle", "third_angle"], "type": "string"}, {"type": "null"}], "default": null, "description": "First or third angle projection.", "title": "Projection"}, "sheet_format": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Sheet format (.SLDDRT: border + title block) path, or 'none' for a blank sheet.", "title": "Sheet Format"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open drawing; default: the active one.", "title": "Doc"}}
+
+## sw_add_note
+Add a text note without a leader to a drawing at a sheet position in mm.
+
+    Use it for general notes, material, finish or tolerance remarks, or a label next to a view.
+    Coordinates are sheet coordinates (mm from the lower-left corner) even when attached to a
+    view. Returns the note's name, text and position in mm.
+    
+PARAMS: {"text": {"description": "Note text.", "minLength": 1, "title": "Text", "type": "string"}, "x_mm": {"description": "Note X on the sheet, mm from the sheet's left edge.", "title": "X Mm", "type": "number"}, "y_mm": {"description": "Note Y on the sheet, mm from the sheet's bottom edge.", "title": "Y Mm", "type": "number"}, "view": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Attach the note to this drawing view (it then moves with the view); default: the sheet.", "title": "View"}, "text_height_mm": {"anyOf": [{"exclusiveMinimum": 0, "type": "number"}, {"type": "null"}], "default": null, "description": "Character height in mm; default: the document's note font.", "title": "Text Height Mm"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open drawing; default: the active one.", "title": "Doc"}}
+
+## sw_insert_model_dimensions
+Import the model's dimensions into drawing views (Insert > Model Items), a quick auto-dimension.
+
+    Brings in the part's sketch and feature dimensions that are marked for drawing; SolidWorks
+    places each in the view where it is best seen. Use it after adding views with
+    sw_add_drawing_view (sw_create_drawing does this by default). Returns how many annotations
+    were inserted.
+    
+PARAMS: {"views": {"anyOf": [{"items": {"type": "string"}, "minItems": 1, "type": "array"}, {"type": "null"}], "default": null, "description": "Drawing view names to dimension (see sw_list_drawing_views); default: all.", "title": "Views"}, "hole_callouts": {"default": false, "description": "Also insert Hole Wizard hole callouts.", "title": "Hole Callouts", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open drawing; default: the active one.", "title": "Doc"}}
+
+## sw_get_feature_tree
+List the FeatureManager design tree in order: planes, origin, sketches, features, mates, ...
+
+    Use this to discover the exact feature/sketch/plane names other tools need. Each node is
+    {name, type (IFeature.GetTypeName2, e.g. "Extrusion", "ICE" (cut-extrude), "ProfileFeature" (sketch),
+    "RefPlane", "Fillet"), suppressed, has_error} plus `error_code`/`warning_code` when the feature has a
+    rebuild problem and `children` for sub-features (e.g. the sketch consumed by an extrusion) or the
+    features inside a user folder ("FtrFolder").
+    System folders (Comments, Favorites, History, Sensors, Annotations, body folders, lights, Equations,
+    ...) are skipped unless include_hidden_folders is true; include_sketches=false hides sketches.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}, "include_hidden_folders": {"default": false, "title": "Include Hidden Folders", "type": "boolean"}, "include_sketches": {"default": true, "title": "Include Sketches", "type": "boolean"}}
+
+## sw_get_mass_properties
+Mass, volume, surface area, density, centre of mass and principal moments of a part or assembly.
+
+    Units: mass kg (and g), volume mm^3, area mm^2, density kg/m^3, centre of mass mm in model
+    coordinates, principal moments of inertia kg*m^2 about the centre of mass. A part without a material
+    is weighed with the document's default density (Document Properties > Material Properties), so its
+    mass is only a placeholder: `material` is null and `note` explains; assign one with sw_set_material.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}}
+
+## sw_get_bounding_box
+Axis-aligned bounding box of a part or assembly in model coordinates (mm).
+
+    Returns min/max corners, size (X, Y, Z extents) and centre. Parts use the exact extreme points of their
+    solid bodies (falls back to SolidWorks' approximate part box); assemblies use the assembly box, which can
+    be slightly larger than the true geometry. `method` says which was used.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}}
+
+## sw_list_dimensions
+List the model's dimensions with their names and current values.
+
+    Each entry: full_name ("D1@Sketch1", the name sw_set_dimension and equations use; a feature may show a
+    dimension owned by its sketch, e.g. a hole's diameter is "D1@Sketch2"), value (mm for lengths, degrees
+    for angles, plain number for counts), unit, type (linear/angular/integer), display_type (linear,
+    diameter, radial, angular, ...), and driven (true for reference dimensions and dimensions driven by an
+    equation, which can't be set directly). Values are for the active configuration.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}, "feature": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Only this feature and its sub-features (e.g. 'Boss-Extrude1' also lists its sketch's dimensions); default: the whole model.", "title": "Feature"}}
+
+## sw_set_dimension
+Change a driving dimension's value (resizes the model) and rebuild.
+
+    Use sw_list_dimensions first to get the name. Driven/reference dimensions can't be set. If the new
+    value breaks the rebuild, the old value is restored and the call fails naming the broken features
+    (unless keep_on_error). Safe while a sketch is open (e.g. right after sw_add_dimension): the sketch
+    re-solves and stays open, but the model is not rebuilt until sw_close_sketch (sketch_open=true).
+    Returns the old and new values in mm/degrees and whether the rebuild succeeded.
+    
+PARAMS: {"full_name": {"description": "Dimension name from sw_list_dimensions, e.g. 'D1@Sketch1'.", "title": "Full Name", "type": "string"}, "value": {"description": "New value: mm for lengths, degrees for angles, plain number for counts (e.g. pattern instances).", "title": "Value", "type": "number"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}, "rebuild": {"default": true, "title": "Rebuild", "type": "boolean"}, "all_configurations": {"default": false, "description": "Apply to every configuration instead of only the active one.", "title": "All Configurations", "type": "boolean"}, "keep_on_error": {"default": false, "description": "Keep the change even if the rebuild then fails (result lists rebuild_errors); by default the change is undone and the call fails, naming the broken features.", "title": "Keep On Error", "type": "boolean"}}
+
+## sw_get_custom_properties
+Read custom properties (File > Properties): name, type, raw value and resolved value.
+
+    The raw value may be an expression such as '"SW-Mass@Part1.SLDPRT"'; resolved_value is what it evaluates to.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}, "configuration": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Configuration for configuration-specific properties; omit for the file's own (Custom tab) properties.", "title": "Configuration"}}
+
+## sw_set_custom_property
+Create or overwrite a custom property (e.g. Description, PartNo, Material, Vendor).
+
+    Returns the property as read back, including its resolved value.
+    
+PARAMS: {"name": {"title": "Name", "type": "string"}, "value": {"anyOf": [{"type": "string"}, {"type": "integer"}, {"type": "number"}], "description": "Value, or a linked expression such as '\"SW-Mass@Part1.SLDPRT\"'.", "title": "Value"}, "configuration": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Configuration for configuration-specific properties; omit for the file's own (Custom tab) properties.", "title": "Configuration"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}, "property_type": {"default": "text", "description": "Property type; text unless you need a typed value.", "enum": ["text", "number", "yes_or_no", "date"], "title": "Property Type", "type": "string"}}
+
+## sw_delete_custom_property
+Delete a custom property from the file (or from one configuration).
+PARAMS: {"name": {"title": "Name", "type": "string"}, "configuration": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Configuration for configuration-specific properties; omit for the file's own (Custom tab) properties.", "title": "Configuration"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}}
+
+## sw_list_configurations
+List a part's or assembly's configurations, which one is active, descriptions and derived parents.
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}}
+
+## sw_activate_configuration
+Make a configuration active and rebuild the model in it.
+PARAMS: {"name": {"title": "Name", "type": "string"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}, "rebuild": {"default": true, "description": "Force-rebuild after switching so geometry reflects changes made while another configuration was active (e.g. sw_set_dimension with all_configurations).", "title": "Rebuild", "type": "boolean"}}
+
+## sw_get_equations
+List equations and global variables (Tools > Equations) with their evaluated values.
+
+    Values are in document units, exactly as the Equations dialog shows them. A dimension driven by an
+    equation shows as driven in sw_list_dimensions and can't be set with sw_set_dimension.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}}
+
+## sw_add_equation
+Add an equation or global variable, solve it and rebuild.
+
+    Numbers without units are in document units (mm for MMGS); you can write units explicitly, e.g. 50mm.
+    Get dimension names from sw_list_dimensions. If the rebuild then fails, the equation is removed again,
+    the driven dimension gets its old value back and the call fails naming the broken features (unless
+    keep_on_error). Returns the stored equation and its value.
+    
+PARAMS: {"equation": {"description": "Equation text with quoted names, e.g. '\"D1@Sketch1\" = 2 * \"D2@Sketch1\"', a global variable '\"Width\" = 50', or '\"D1@Boss-Extrude1\" = \"Width\" / 2'.", "title": "Equation", "type": "string"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}, "keep_on_error": {"default": false, "description": "Keep the change even if the rebuild then fails (result lists rebuild_errors); by default the change is undone and the call fails, naming the broken features.", "title": "Keep On Error", "type": "boolean"}}
+
+## sw_get_material
+Get the material assigned to a part (null when none is assigned).
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}, "configuration": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Configuration; default: the active one.", "title": "Configuration"}}
+
+## sw_set_material
+Assign a material to a part; mass properties then use its density.
+
+    Returns the material as read back and the resulting density (kg/m^3).
+    
+PARAMS: {"material": {"description": "Material name exactly as in the Edit Material dialog, e.g. 'AISI 304', '6061 Alloy', 'ABS', 'Plain Carbon Steel'.", "title": "Material", "type": "string"}, "database": {"default": "SOLIDWORKS Materials", "description": "Material library name.", "title": "Database", "type": "string"}, "configuration": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Configuration; default: the active one.", "title": "Configuration"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}}
+
+## sw_set_feature_suppression
+Suppress or unsuppress a feature in the active configuration (dependent features follow suit).
+
+    Returns the feature's suppression state afterwards.
+    
+PARAMS: {"feature": {"description": "Feature name as shown in the FeatureManager tree, e.g. 'Boss-Extrude1' or 'Sketch2'.", "title": "Feature", "type": "string"}, "suppressed": {"title": "Suppressed", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}}
+
+## sw_get_selection
+Describe what the user has currently selected in SolidWorks, so you can act on "this face/edge".
+
+    For each selected item: index, type (swSelectType_e name such as swSelFACES, swSelEDGES, swSelVERTICES,
+    swSelDATUMPLANES, swSelBODYFEATURES, swSelCOMPONENTS, swSelDIMENSIONS), and details when available:
+    faces -> owning feature, area, plane normal or cylinder radius; edges -> curve (line, arc, circle,
+    ...), length, end points, radius and centre of arcs/circles; vertices -> point; features -> name; components -> name and path; dimensions -> name and
+    value; `component` names the assembly component an entity belongs to. Faces, edges and vertices picked
+    in the graphics area also get pick_point_mm, the point where the user clicked (model coordinates),
+    usable for coordinate-based selection.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active document.", "title": "Doc"}}
+
+## sw_run_python
+Execute Python against the live SolidWorks API: the escape hatch for anything no sw_* tool covers.
+
+    Use it for API calls, queries or features without a dedicated tool. Look up exact signatures with
+    sw_api_help first. The code runs on the server's COM thread with these names predefined:
+      sw        ISldWorks application
+      doc       IModelDoc2 for `doc` (default the active document; None if nothing is open)
+      C         swconst enum values, e.g. C.swEndCondBlind, C.swDocPART
+      typed(obj, "IFeature"), typed_list(objs, "IFace")  wrap COM objects SolidWorks returns
+      mm(v) mm -> metres, to_mm(v) metres -> mm, math
+      select(doc, name, sel_type, append=False, mark=0, x=0, y=0, z=0)  SelectByID2; raises if nothing selected
+      swcom     helper module (swcom.active_doc(), swcom.open_documents(), swcom.SolidWorksError, ...)
+    Assign `result` to return data (JSON-serialized; otherwise repr). print() output comes back as stdout.
+    Any module can be imported.
+
+    API rules (breaking them gives silently wrong behaviour):
+    - Wrap EVERY object SolidWorks returns: fm = typed(doc.FeatureManager, "IFeatureManager");
+      f = typed(doc.FirstFeature(), "IFeature"). Unwrapped objects turn zero-arg methods into property reads.
+    - Methods need (): doc.GetTitle(), doc.FirstFeature(), f.GetNextFeature(), f.GetTypeName2().
+      Properties don't: doc.Extension, doc.SketchManager, doc.FeatureManager, f.Name, sketch_mgr.AddToDB.
+    - The API uses metres and radians: pass mm(20) and math.radians(30); report lengths with to_mm().
+    - ByRef/out params take a placeholder and come back in a tuple after the return value:
+      ok, errs, warns = typed(doc.Extension, "IModelDocExtension").SaveAs(path, 0, 1, None, 0, 0)
+    - Pass None for VBA Nothing. Arrays come back as tuples.
+    - Features act on the current selection: doc.ClearSelection2(True), select(...), then create. Creation
+      methods return None on failure, so check. Rebuild with doc.ForceRebuild3(False) when needed.
+    - Never call APIs that open dialogs or wait for input: the server blocks until they are dismissed.
+
+    Returns {"stdout", "result", "error"} (plus "stderr" if anything was written), each capped at ~20k
+    characters. "error" holds the traceback if the code raised; the server keeps working, but changes
+    made before the error stay.
+    
+PARAMS: {"code": {"description": "Python source to execute. Assign `result` to return a value; print() output is captured.", "title": "Code", "type": "string"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document to bind as `doc`; default: the active document (None if nothing is open).", "title": "Doc"}}
+
+## sw_api_help
+Search the SolidWorks 2018 API type library for method signatures, properties, interfaces and enums.
+
+    Use it before writing sw_run_python code: it gives the exact argument order and types, whether a
+    member is a method (call with ()) or a property, and which interface to typed() a result as. An exact
+    enum or constant name ("swEndConditions_e", "swEndCondBlind") returns that whole enum.
+
+    Returns {"methods": ["IFeatureManager.FeatureExtrusion2(Sd: bool, ..., D1: float, ...) -> IFeature  -- doc"],
+    "properties": ["IModelDoc2.FeatureManager: IFeatureManager [get]"], "interfaces": ["IFeature: ... "],
+    "enums": {"swEndConditions_e": {"swEndCondBlind": 0, ...}}}, plus "more_matches" counts when capped.
+    Types: float lengths are metres and angles radians; IXxx/object = COM object to wrap with
+    typed(obj, "IXxx"); T[] = array (a tuple in Python); variant = anything (often an array of objects);
+    "ByRef" params take a placeholder and come back after the return value, shown as -> (bool, Errors).
+    Prefer the plain method over an "I"-prefixed twin (GetMomentOfInertia, not IGetMomentOfInertia):
+    those are for C++.
+    
+PARAMS: {"query": {"description": "Case-insensitive regex or substring matched against method, property, interface and swconst enum/constant names, e.g. 'FeatureExtrusion', 'SelectByID2', '^Get.*Mass', 'IModelDocExtension.Save', 'swEndCond'. May be '' when `interface` is given (lists all its members).", "title": "Query", "type": "string"}, "interface": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Only search this interface's members, e.g. 'IFeatureManager' (leading 'I' optional). Enums are not searched when set.", "title": "Interface"}, "max_results": {"default": 40, "description": "Cap per category (methods, properties, interfaces, constants).", "maximum": 500, "minimum": 1, "title": "Max Results", "type": "integer"}}
+
+## sw_run_macro
+Run a procedure from a SolidWorks VBA macro file (.swp or .swb) via ISldWorks.RunMacro2.
+
+    Use it to reuse existing or recorded macros. A .swb file is plain VBA text
+    ("Sub main() / Set swApp = Application.SldWorks / ... / End Sub"), so a macro can also be written to
+    disk and run; sw_run_python is usually the simpler escape hatch. The macro is unloaded after it runs.
+    The procedure must take no arguments and must not show MsgBox or forms (the server waits until they
+    are closed). A VBA run-time error dialog is dismissed with End automatically and its message returned
+    as the error; a syntax error fails without detail.
+    Returns {"ok": true, "path", "module", "procedure"}; fails with the decoded swRunMacroError_e reason.
+    
+PARAMS: {"path": {"description": "Full path of the macro file: a .swp VBA project, or a .swb plain-text macro (VBA source you can write yourself).", "title": "Path", "type": "string"}, "module": {"description": "Module inside the .swp project that holds the procedure, as shown in the VBA editor (ignored for .swb files).", "title": "Module", "type": "string"}, "procedure": {"default": "main", "description": "Sub to run (no arguments); recorded macros use 'main'.", "title": "Procedure", "type": "string"}}
+
+## sw_create_sketch
+Open a new 2D sketch on a plane or a planar face and leave it open for drawing.
+
+    Then add geometry with sw_sketch_* (all x/y in mm in the sketch's 2D system), constrain it with
+    sw_add_dimension / sw_add_sketch_relation, and finish with sw_close_sketch before creating a
+    feature. Sketch axes: Front x=X y=Y; Top x=X y=-Z; Right x=-Z y=Y; the origin is the model
+    origin projected onto the plane. Fails if another sketch is still open.
+    Returns {sketch (e.g. "Sketch1"), on, frame: {origin_mm, x_axis, y_axis, normal} in model space}
+    and for faces face_point_in_sketch ([x, y] mm of face_point in sketch coordinates).
+    
+PARAMS: {"plane": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": "Front Plane", "description": "Plane to sketch on: 'Front Plane', 'Top Plane', 'Right Plane' (or front/top/right, xy/xz/yz) or the name of any reference plane. Ignored when face_point is given.", "title": "Plane"}, "face_point": {"anyOf": [{"items": {"type": "number"}, "maxItems": 3, "minItems": 3, "type": "array"}, {"type": "null"}], "default": null, "description": "[x, y, z] in mm, MODEL coordinates, of a point lying on a planar face to sketch on.", "title": "Face Point"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_edit_sketch
+Open an existing sketch for editing (also sketches already used by a feature).
+
+    Use to add or change geometry, dimensions or relations; finish with sw_close_sketch, which
+    rebuilds the features that use it. Returns {sketch, plane, frame, segments, status, fully_defined}.
+    
+PARAMS: {"name": {"description": "Sketch name from the FeatureManager tree, e.g. 'Sketch1'.", "title": "Name", "type": "string"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_close_sketch
+Exit the sketch being edited and rebuild (needed before extruding/revolving it).
+
+    Returns {sketch, segments, status (fully_defined / under_defined / over_defined / ...),
+    fully_defined, contours: {closed, open, extrude_ok, check}} measured just before exiting
+    (check names the problem when extrude_ok is false, e.g. open_contour, contours_intersect).
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_line
+Draw a line from (x1, y1) to (x2, y2) in the open sketch (mm, sketch coordinates).
+
+    Returns {sketch, entities: [{name, type, start, end, length, construction}]}.
+    
+PARAMS: {"x1": {"title": "X1", "type": "number"}, "y1": {"title": "Y1", "type": "number"}, "x2": {"title": "X2", "type": "number"}, "y2": {"title": "Y2", "type": "number"}, "construction": {"default": false, "description": "Create as construction geometry (reference only; ignored by extrude/revolve profiles).", "title": "Construction", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_centerline
+Draw a centerline (construction line) from (x1, y1) to (x2, y2), mm in sketch coordinates.
+
+    Use as the axis for sw_revolve or as a mirror/symmetry line. Returns {sketch, entities}.
+    
+PARAMS: {"x1": {"title": "X1", "type": "number"}, "y1": {"title": "Y1", "type": "number"}, "x2": {"title": "X2", "type": "number"}, "y2": {"title": "Y2", "type": "number"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_polyline
+Draw connected straight lines through the points; closed=true makes a closed profile.
+
+    The quickest way to sketch any polygonal profile (L-brackets, slots of straight lines, ...).
+    Returns {sketch, entities: one line per edge}.
+    
+PARAMS: {"points": {"description": "Vertices [[x, y], ...] in mm, sketch coordinates.", "items": {"description": "[x, y] in mm, sketch coordinates.", "items": {"type": "number"}, "maxItems": 2, "minItems": 2, "type": "array"}, "minItems": 2, "title": "Points", "type": "array"}, "closed": {"default": true, "description": "Add a closing line from the last point back to the first.", "title": "Closed", "type": "boolean"}, "construction": {"default": false, "description": "Create as construction geometry (reference only; ignored by extrude/revolve profiles).", "title": "Construction", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_rectangle
+Draw an axis-aligned rectangle from corner (x1, y1) to opposite corner (x2, y2), mm, sketch coordinates.
+
+    SolidWorks adds horizontal/vertical relations to the sides. Returns {sketch, entities: 4 lines}.
+    
+PARAMS: {"x1": {"title": "X1", "type": "number"}, "y1": {"title": "Y1", "type": "number"}, "x2": {"title": "X2", "type": "number"}, "y2": {"title": "Y2", "type": "number"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_center_rectangle
+Draw an axis-aligned rectangle centred on (cx, cy) with the given width and height (mm).
+
+    Also creates construction diagonals through the centre. Returns {sketch, entities}.
+    
+PARAMS: {"cx": {"title": "Cx", "type": "number"}, "cy": {"title": "Cy", "type": "number"}, "width": {"description": "Size along sketch x, mm.", "exclusiveMinimum": 0, "title": "Width", "type": "number"}, "height": {"description": "Size along sketch y, mm.", "exclusiveMinimum": 0, "title": "Height", "type": "number"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_circle
+Draw a circle with centre (cx, cy) and the given radius, mm in sketch coordinates.
+
+    Returns {sketch, entities: [{name, type: circle, center, radius}]}.
+    
+PARAMS: {"cx": {"title": "Cx", "type": "number"}, "cy": {"title": "Cy", "type": "number"}, "radius": {"description": "Radius in mm (diameter / 2).", "exclusiveMinimum": 0, "title": "Radius", "type": "number"}, "construction": {"default": false, "description": "Create as construction geometry (reference only; ignored by extrude/revolve profiles).", "title": "Construction", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_arc
+Draw a centre-point arc: centre (cx, cy), start (x1, y1), end towards (x2, y2), mm in sketch coordinates.
+
+    The radius is the start point's distance from the centre; the end point is moved along its ray
+    from the centre onto that circle. Returns {sketch, entities: [{center, radius, start, end, direction}]}.
+    
+PARAMS: {"cx": {"title": "Cx", "type": "number"}, "cy": {"title": "Cy", "type": "number"}, "x1": {"title": "X1", "type": "number"}, "y1": {"title": "Y1", "type": "number"}, "x2": {"title": "X2", "type": "number"}, "y2": {"title": "Y2", "type": "number"}, "direction": {"default": "ccw", "description": "Sweep from start to end counter-clockwise or clockwise (seen looking at the sketch).", "enum": ["ccw", "cw"], "title": "Direction", "type": "string"}, "construction": {"default": false, "description": "Create as construction geometry (reference only; ignored by extrude/revolve profiles).", "title": "Construction", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_three_point_arc
+Draw an arc from start (x1, y1) to end (x2, y2) passing through (x3, y3), mm in sketch coordinates.
+
+    (x3, y3) is any point on the arc between start and end (it decides the bulge side).
+    Returns {sketch, entities: [{center, radius, start, end, direction}]}.
+    
+PARAMS: {"x1": {"title": "X1", "type": "number"}, "y1": {"title": "Y1", "type": "number"}, "x2": {"title": "X2", "type": "number"}, "y2": {"title": "Y2", "type": "number"}, "x3": {"title": "X3", "type": "number"}, "y3": {"title": "Y3", "type": "number"}, "construction": {"default": false, "description": "Create as construction geometry (reference only; ignored by extrude/revolve profiles).", "title": "Construction", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_polygon
+Draw a regular polygon centred on (cx, cy), mm in sketch coordinates (with its construction circle).
+
+    E.g. an M10 nut's hex: sides=6, inscribed=false, radius=8 (16 mm across flats).
+    Returns {sketch, entities: the sides plus the construction circle}.
+    
+PARAMS: {"cx": {"title": "Cx", "type": "number"}, "cy": {"title": "Cy", "type": "number"}, "radius": {"description": "Construction-circle radius in mm.", "exclusiveMinimum": 0, "title": "Radius", "type": "number"}, "sides": {"default": 6, "maximum": 40, "minimum": 3, "title": "Sides", "type": "integer"}, "inscribed": {"default": true, "description": "True: vertices lie on the circle (radius = centre-to-corner). False: the polygon circumscribes the circle (radius = centre-to-flat, e.g. half a hex's across-flats).", "title": "Inscribed", "type": "boolean"}, "angle": {"default": 0.0, "description": "Degrees from sketch +x to the defining point on the construction circle (a vertex when inscribed, a side midpoint when circumscribed).", "title": "Angle", "type": "number"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_slot
+Draw a straight slot whose end-arc centres are (x1, y1) and (x2, y2), mm in sketch coordinates.
+
+    Overall length = centre distance + width. Returns {sketch, slot: {width, length}} where length is
+    SolidWorks' centre-to-centre length; sw_get_sketch_info lists the lines/arcs it is made of.
+    
+PARAMS: {"x1": {"title": "X1", "type": "number"}, "y1": {"title": "Y1", "type": "number"}, "x2": {"title": "X2", "type": "number"}, "y2": {"title": "Y2", "type": "number"}, "width": {"description": "Slot width (= end-arc diameter) in mm.", "exclusiveMinimum": 0, "title": "Width", "type": "number"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_point
+Place a sketch point at (x, y), mm in sketch coordinates (e.g. hole centres or reference points).
+
+    Returns {sketch, entities: [{type: point, at}]}.
+    
+PARAMS: {"x": {"title": "X", "type": "number"}, "y": {"title": "Y", "type": "number"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_spline
+Draw a smooth spline passing through the points in order, mm in sketch coordinates.
+
+    Returns {sketch, entities: [{type: spline, points}]}.
+    
+PARAMS: {"points": {"description": "Through-points [[x, y], ...] in mm, in order.", "items": {"description": "[x, y] in mm, sketch coordinates.", "items": {"type": "number"}, "maxItems": 2, "minItems": 2, "type": "array"}, "minItems": 2, "title": "Points", "type": "array"}, "construction": {"default": false, "description": "Create as construction geometry (reference only; ignored by extrude/revolve profiles).", "title": "Construction", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_sketch_fillet
+Round the sketch corner at vertex (x, y) with a tangent arc of the given radius (mm, sketch coordinates).
+
+    (x, y) must be the shared endpoint of two sketch entities (e.g. a rectangle corner); both are
+    trimmed and SolidWorks adds a radius dimension. Fails if the radius does not fit.
+    Returns {sketch, entities: [the fillet arc]}.
+    
+PARAMS: {"x": {"title": "X", "type": "number"}, "y": {"title": "Y", "type": "number"}, "radius": {"description": "Fillet radius in mm.", "exclusiveMinimum": 0, "title": "Radius", "type": "number"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_add_dimension
+Add a driving dimension to the open sketch and optionally set its value (Smart Dimension).
+
+    One entity: a line gives its length, a circle its diameter, an arc its radius. Two entities: the
+    distance between them (parallel lines, point-line, point-point) or the angle between two lines.
+    Use kind 'point' for endpoints/centres and 'origin' for the origin, e.g. a hole position = two
+    point-to-point dimensions (origin -> centre) with orientation horizontal and vertical. With a value,
+    a dimension that would over-define the sketch is removed again and the call fails; without a value
+    it is kept as a driven (reference) dimension.
+    Returns {name, full_name (for sw_set_dimension), kind (linear/angular), value (mm or deg), unit,
+    driven, picked, sketch, status}.
+    
+PARAMS: {"entity_point": {"description": "[x, y] mm (sketch coordinates) of a point ON the entity to dimension, e.g. a line's midpoint or a circle's quadrant.", "items": {"type": "number"}, "maxItems": 2, "minItems": 2, "title": "Entity Point", "type": "array"}, "text_point": {"description": "[x, y] mm (sketch coordinates) where the dimension text goes; keep it off the geometry.", "items": {"type": "number"}, "maxItems": 2, "minItems": 2, "title": "Text Point", "type": "array"}, "value": {"anyOf": [{"type": "number"}, {"type": "null"}], "default": null, "description": "Value to drive the geometry to: mm for lengths/distances/diameters/radii, degrees for angles. Omit to just record the current size.", "title": "Value"}, "second_point": {"anyOf": [{"description": "[x, y] in mm, sketch coordinates.", "items": {"type": "number"}, "maxItems": 2, "minItems": 2, "type": "array"}, {"type": "null"}], "default": null, "description": "[x, y] mm on a second entity, for a distance or angle between two entities.", "title": "Second Point"}, "entity_kind": {"default": "auto", "description": "What to pick at entity_point: 'segment' (line/arc/circle/spline), 'point' (endpoint, centre, sketch point), 'origin' (the sketch origin; the point is ignored) or 'auto' (segment first, then point, then the origin at [0, 0]). The nearest entity within 0.5 mm wins.", "enum": ["auto", "segment", "point", "origin"], "title": "Entity Kind", "type": "string"}, "second_kind": {"default": "auto", "description": "Same as entity_kind, for second_point.", "enum": ["auto", "segment", "point", "origin"], "title": "Second Kind", "type": "string"}, "orientation": {"default": "auto", "description": "Force a horizontal (along sketch x) or vertical (along sketch y) dimension, e.g. for point-to-point offsets. 'auto' = Smart Dimension.", "enum": ["auto", "horizontal", "vertical"], "title": "Orientation", "type": "string"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_add_sketch_relation
+Add a geometric relation between sketch entities picked by points in the open sketch.
+
+    horizontal/vertical: one line or two points; fix: any one entity; equal, parallel, perpendicular,
+    collinear, tangent, concentric, coradial: two entities; midpoint: a point and a line; coincident:
+    a point and a curve, or two points; merge: two points (same as coincident); symmetric: centerline then
+    two entities. Geometry moves to satisfy the relation. Fails if SolidWorks adds no relation (unsuitable
+    entities, or the relation already exists).
+    Returns {relation, id, picked, relations (count), sketch, status}.
+    
+PARAMS: {"relation": {"enum": ["horizontal", "vertical", "coincident", "tangent", "equal", "parallel", "perpendicular", "concentric", "midpoint", "fix", "collinear", "coradial", "symmetric", "merge"], "title": "Relation", "type": "string"}, "points": {"description": "One [x, y] mm (sketch coordinates) per entity, each lying ON that entity.", "items": {"description": "[x, y] in mm, sketch coordinates.", "items": {"type": "number"}, "maxItems": 2, "minItems": 2, "type": "array"}, "maxItems": 3, "minItems": 1, "title": "Points", "type": "array"}, "kinds": {"anyOf": [{"items": {"enum": ["auto", "segment", "point", "origin"], "type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Per pick: 'segment', 'point' (endpoint/centre/sketch point), 'origin' (the sketch origin; its point is ignored) or 'auto' (segment first). Default: midpoint=[point, segment], coincident=[point, auto], merge=[point, point], else auto.", "title": "Kinds"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_delete_sketch_entity
+Delete sketch entities, dimensions or relations in the open sketch (corrections without redrawing).
+
+    Entities: lines/arcs/circles/splines/sketch points at `points` (their relations and dimensions go
+    with them). dimensions: by name (sw_add_dimension's name, or see sw_list_dimensions). relation:
+    remove only relations between the picked entities (e.g. one that over-defines the sketch).
+    Returns {deleted: [labels], sketch, segments, relations (count), status}.
+    
+PARAMS: {"points": {"anyOf": [{"items": {"description": "[x, y] in mm, sketch coordinates.", "items": {"type": "number"}, "maxItems": 2, "minItems": 2, "type": "array"}, "type": "array"}, {"type": "null"}], "default": null, "description": "One [x, y] mm (sketch coordinates) per entity, each lying ON it (picked like sw_add_sketch_relation).", "title": "Points"}, "kinds": {"anyOf": [{"items": {"enum": ["auto", "segment", "point", "origin"], "type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Per point: 'segment', 'point', 'origin' (relations only) or 'auto' (segment first, the default).", "title": "Kinds"}, "dimensions": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "description": "Dimensions of the open sketch to delete, e.g. ['D2'] or ['D2@Sketch1'].", "title": "Dimensions"}, "relation": {"anyOf": [{"enum": ["horizontal", "vertical", "coincident", "tangent", "equal", "parallel", "perpendicular", "concentric", "midpoint", "fix", "collinear", "coradial", "symmetric", "merge"], "type": "string"}, {"const": "all", "type": "string"}, {"type": "null"}], "default": null, "description": "Delete relations of this type (or 'all') that involve every picked entity, instead of the entities themselves; e.g. 'horizontal' + one line, or 'coincident' + a point and a line.", "title": "Relation"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_get_sketch_info
+Describe a sketch: its plane, coordinate frame, geometry and how well it is defined.
+
+    Use to check what was drawn, to find points for dimension/relation picks, or before extruding
+    (contours.extrude_ok). All geometry is mm in sketch coordinates: lines {start, end, length},
+    circles {center, radius}, arcs {center, radius, start, end, direction}, splines {points};
+    points lists standalone sketch points. status is fully_defined / under_defined / over_defined / ...
+    Returns {sketch, editing, plane, frame, segments, status, fully_defined, contours, entities, points}.
+    
+PARAMS: {"name": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Sketch name, e.g. 'Sketch1'; omit for the sketch being edited.", "title": "Name"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}, "max_entities": {"default": 300, "description": "Cap on entities/points listed.", "maximum": 2000, "minimum": 1, "title": "Max Entities", "type": "integer"}}
+
+## sw_screenshot
+Take a picture of a SolidWorks document's graphics window and return it as a PNG image.
+
+    Use this after modelling steps to verify geometry visually, and whenever you need to see
+    the model, an assembly or a drawing sheet. Works for parts, assemblies and drawings.
+    Optionally rotates to a standard view and zooms to fit first (to see several standard
+    views at once use sw_screenshot_views). The picture is framed like the SolidWorks window
+    (without the FeatureManager pane) and fitted inside width x height, so one side may come
+    out smaller. Returns the image plus a caption with the document title, orientation,
+    display mode and actual image size.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}, "orientation": {"default": "current", "description": "'current' keeps the user's view; otherwise rotate to this standard view first (the view stays there afterwards). Drawings support only 'current'.", "enum": ["current", "isometric", "front", "back", "top", "bottom", "left", "right", "trimetric", "dimetric"], "title": "Orientation", "type": "string"}, "zoom_to_fit": {"default": true, "title": "Zoom To Fit", "type": "boolean"}, "width": {"default": 1280, "description": "Maximum image width in pixels.", "maximum": 2000, "minimum": 200, "title": "Width", "type": "integer"}, "height": {"default": 960, "description": "Maximum image height in pixels.", "maximum": 2000, "minimum": 200, "title": "Height", "type": "integer"}, "hide_reference_geometry": {"default": false, "description": "Temporarily hide sketches, planes, axes, origins, coordinate systems and reference points for a clean picture of the solid; restored afterwards.", "title": "Hide Reference Geometry", "type": "boolean"}}
+
+## sw_screenshot_views
+Capture several standard views of a part or assembly as one labelled grid image.
+
+    The quickest way to understand 3D shape in a single call (like an engineering drawing's
+    front/top/right views plus an isometric). Each tile is zoomed to fit. The window is left
+    in the last view captured. Not for drawings (use sw_screenshot). Returns the PNG image
+    plus a caption listing the tiles in reading order.
+    
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}, "views": {"anyOf": [{"items": {"enum": ["isometric", "front", "back", "top", "bottom", "left", "right", "trimetric", "dimetric"], "type": "string"}, "maxItems": 6, "minItems": 1, "type": "array"}, {"type": "null"}], "default": null, "description": "Standard views to capture, in order (default: front, top, right, isometric).", "title": "Views"}, "tile_width": {"default": 640, "description": "Maximum width of each tile in pixels.", "maximum": 1000, "minimum": 200, "title": "Tile Width", "type": "integer"}, "tile_height": {"default": 480, "description": "Maximum height of each tile in pixels.", "maximum": 1000, "minimum": 200, "title": "Tile Height", "type": "integer"}, "hide_reference_geometry": {"default": false, "description": "Temporarily hide sketches, planes, axes, origins etc.; restored afterwards.", "title": "Hide Reference Geometry", "type": "boolean"}}
+
+## sw_set_view
+Rotate the view of a part or assembly to a standard orientation (front, top, isometric, ...).
+
+    Same as the View Orientation menu; optionally zooms to fit. Not for drawings.
+    
+PARAMS: {"orientation": {"enum": ["isometric", "front", "back", "top", "bottom", "left", "right", "trimetric", "dimetric"], "title": "Orientation", "type": "string"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}, "zoom_to_fit": {"default": true, "title": "Zoom To Fit", "type": "boolean"}}
+
+## sw_rotate_view
+Rotate the current view of a part or assembly by angles about the screen axes, in degrees.
+
+    Use it to look at the model from a non-standard angle (e.g. sw_set_view('front') then
+    x_deg=-30 to look from below). The model turns about its centre (right-hand rule: screen
+    x right, y up, z towards you); the model itself is not changed. Not for drawings.
+    
+PARAMS: {"x_deg": {"default": 0.0, "description": "Tilt about the screen's horizontal axis; positive brings the model's top towards you (look from above).", "title": "X Deg", "type": "number"}, "y_deg": {"default": 0.0, "description": "Turn about the screen's vertical axis; positive brings the model's left side into view.", "title": "Y Deg", "type": "number"}, "z_deg": {"default": 0.0, "description": "Roll about the axis pointing out of the screen; positive is counter-clockwise.", "title": "Z Deg", "type": "number"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}, "zoom_to_fit": {"default": false, "title": "Zoom To Fit", "type": "boolean"}}
+
+## sw_zoom_to_fit
+Zoom the view so the whole model (or the whole drawing sheet) fits the window.
+PARAMS: {"doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_set_display_mode
+Set how the model is drawn: shaded (with or without edges), wireframe, or hidden-line.
+
+    For parts/assemblies this changes the window's display style. For drawings it is applied to
+    every view on the active sheet. 'hidden_lines_visible' shows hidden edges greyed;
+    'hidden_lines_removed' hides them. Returns the mode SolidWorks reports afterwards.
+    
+PARAMS: {"mode": {"enum": ["shaded_with_edges", "shaded", "wireframe", "hidden_lines_removed", "hidden_lines_visible"], "title": "Mode", "type": "string"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}
+
+## sw_hide_show
+Show or hide a category of items in the graphics window (sketches, planes, axes, origins, ...).
+
+    Use it to declutter the view before a screenshot or to reveal reference geometry you need to
+    see. This is a per-document display setting; it does not suppress or delete anything.
+    Returns the previous and new visibility.
+    
+PARAMS: {"item": {"description": "What to show/hide (the View > Hide/Show menu). 'all_types' is the 'Hide All Types' master switch: visible=false hides every type at once.", "enum": ["sketches", "planes", "axes", "temporary_axes", "origins", "coordinate_systems", "points", "curves", "all_annotations", "all_types"], "title": "Item", "type": "string"}, "visible": {"title": "Visible", "type": "boolean"}, "doc": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "description": "Title or full path of an open document; default: the active one.", "title": "Doc"}}

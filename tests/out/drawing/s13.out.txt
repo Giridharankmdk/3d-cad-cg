@@ -1,0 +1,291 @@
+﻿=== [0] sw_create_drawing {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT", "paper": "A2", "views": "3_plus_iso", "insert_dimensions": false} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A2",
+    "size_mm": [
+      594.0,
+      420.0
+    ],
+    "scale": "1:1",
+    "projection": "third_angle",
+    "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a2 - iso.slddrt"
+  },
+  "views": {
+    "front": "Drawing View1",
+    "top": "Drawing View2",
+    "side": "Drawing View3",
+    "iso": "Drawing View4"
+  },
+  "dimensions_inserted": 0,
+  "next": "The drawing is unsaved: save it with sw_save_as (path ending .SLDDRW) and export a PDF with sw_save_as (path ending .PDF). Check the layout with sw_screenshot."
+}
+=== [1] sw_list_documents {} -> ok
+{
+  "active": "AsmTest",
+  "count": 7,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "view_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\view\\view_box.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTestPlate",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTestPin",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "dwg_block",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTest",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTest.SLDASM",
+      "type": "assembly",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    },
+    {
+      "title": "dwg_block - Sheet1",
+      "path": null,
+      "type": "drawing",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": null,
+      "active": false
+    }
+  ]
+}
+=== [2] sw_add_drawing_view {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_copy.SLDPRT", "orientation": "*Trimetric", "x_mm": 480, "y_mm": 330, "doc": "dwg_block"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "view": {
+    "name": "Drawing View5",
+    "type": "named",
+    "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_copy.SLDPRT",
+    "configuration": "Default",
+    "orientation": "*Trimetric",
+    "scale": "1:1",
+    "uses_sheet_scale": true,
+    "center_mm": [
+      480.0,
+      330.0
+    ],
+    "size_mm": [
+      132.26,
+      106.18
+    ],
+    "outline_mm": [
+      413.87,
+      276.91,
+      546.13,
+      383.09
+    ]
+  }
+}
+=== [3] sw_list_documents {} -> ok
+{
+  "active": "dwg_block - Sheet1",
+  "count": 8,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "view_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\view\\view_box.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTestPlate",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTestPin",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "dwg_block",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "dwg_copy",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_copy.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTest",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTest.SLDASM",
+      "type": "assembly",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "dwg_block - Sheet1",
+      "path": null,
+      "type": "drawing",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": null,
+      "active": true
+    }
+  ]
+}
+=== [4] sw_screenshot {"doc": "dwg_block - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\04_sw_screenshot_0.png]
+{
+  "document": "dwg_block - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}
+=== [5] sw_close_document {"doc": "dwg_block - Sheet1"} -> ok
+{
+  "closed": "dwg_block - Sheet1",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+=== [6] sw_list_documents {} -> ok
+{
+  "active": "AsmTest",
+  "count": 5,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "view_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\view\\view_box.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTestPlate",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTestPin",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTest",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTest.SLDASM",
+      "type": "assembly",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}

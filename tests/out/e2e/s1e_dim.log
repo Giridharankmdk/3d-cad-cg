@@ -1,0 +1,126 @@
+﻿=== [0] sw_list_dimensions {"doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "count": 8,
+  "dimensions": [
+    {
+      "full_name": "D1@Sketch1",
+      "value": 120.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Sketch1",
+      "value": 80.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Boss-Extrude1",
+      "value": 10.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Sketch2",
+      "value": 8.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "diameter"
+    },
+    {
+      "full_name": "D1@Sketch3",
+      "value": 60.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Sketch3",
+      "value": 10.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Boss-Extrude2",
+      "value": 50.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Fillet1",
+      "value": 5.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "radial"
+    }
+  ]
+}
+=== [1] sw_set_dimension {"full_name": "D1@Boss-Extrude2", "value": 60, "doc": "Part130"} -> ok
+{
+  "full_name": "D1@Boss-Extrude2",
+  "type": "linear",
+  "unit": "mm",
+  "old_value": 50.0,
+  "new_value": 60.0,
+  "rebuilt": true
+}
+=== [2] sw_get_mass_properties {"doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "material": "6061 Alloy",
+  "mass_kg": 0.35184,
+  "mass_g": 351.84,
+  "volume_mm3": 130311.283,
+  "surface_area_mm2": 32085.1548,
+  "density_kg_m3": 2700.0,
+  "center_of_mass_mm": [
+    0.0,
+    14.684265,
+    -9.740504
+  ],
+  "principal_moments_kg_m2": [
+    0.000337937,
+    0.00039552,
+    0.000596152
+  ],
+  "mass_overridden": false
+}
+=== [3] sw_get_bounding_box {"doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "min_mm": [
+    -60.0,
+    0.0,
+    -40.0
+  ],
+  "max_mm": [
+    60.0,
+    70.0,
+    40.0
+  ],
+  "size_mm": [
+    120.0,
+    70.0,
+    80.0
+  ],
+  "center_mm": [
+    0.0,
+    35.0,
+    0.0
+  ],
+  "method": "exact (solid body extreme points)"
+}

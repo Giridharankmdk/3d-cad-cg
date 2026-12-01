@@ -1,0 +1,1629 @@
+﻿=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part89",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "doc": "Part89"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "i_full",
+  "size_bytes": 24059,
+  "errors": [],
+  "warnings": []
+}
+=== sw_create_sketch {"plane": "Top Plane", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 100, "height": 60, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        -50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        30.0
+   
+=== sw_add_dimension {"entity_point": [0, -30], "text_point": [0, -45], "value": 100, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "name": "D1",
+  "full_name": "D1@Sketch1@i_full.Part",
+  "kind": "linear",
+  "value": 100.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Line1"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== sw_add_dimension {"entity_point": [-50, 0], "text_point": [-65, 0], "value": 60, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "name": "D2",
+  "full_name": "D2@Sketch1@i_full.Part",
+  "kind": "linear",
+  "value": 60.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Line2"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== sw_chamfer {"distance": 5, "angle": 30, "edge_points": [[0, 20, 30]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "feature": "Chamfer1",
+  "type": "Chamfer",
+  "items": 1
+}
+=== sw_hole {"diameter": 10, "face_point": [25, 20, 0], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "feature": "Hole1",
+  "type": "SketchHole",
+  "center": [
+    25.0,
+    20.0,
+    0.0
+  ]
+}
+=== sw_fillet {"radius": 3, "edge_points": [[-50, 10, -30]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "feature": "Fillet1",
+  "type": "Fillet",
+  "items": 1
+}
+=== sw_linear_pattern {"features": ["Hole1"], "count": 3, "spacing": 20, "direction_point": [0, 0, 30], "reverse": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "feature": "LPattern1",
+  "type": "LPattern"
+}
+=== sw_run_python {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "code": "doc.ClearSelection2(True)\nselect(doc, 'Fillet1', 'BODYFEATURE')\nf = typed(typed(doc.FeatureManager, 'IFeatureManager').InsertFeatureTreeFolder2(C.swFeatureTreeFolder_Containing), 'IFeature')\nresult = f.Name if f else None"} -> ok
+{
+  "stdout": "",
+  "result": "Folder1",
+  "error": null
+}
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "features": [
+    {
+      "name": "Material <not specified>",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfileFeature",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Boss-Extrude1",
+      "type": "Extrusion",
+      "suppressed": false,
+      "has_error": false,
+      "children": [
+        {
+          "name": "Sketch1",
+          "type": "ProfileFeature",
+          "suppressed": false,
+          "has_error": false
+        }
+      ]
+    },
+    {
+      "name": "Chamfer1",
+      "type": "Chamfer",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Hole1",
+      "type": "SketchHole",
+      "suppressed": false,
+      "has_error": false,
+      "children": [
+        {
+          "name": "Sketch2",
+          "type": "ProfileFeature",
+          "suppressed": false,
+          "has_error": false
+        }
+      ]
+    },
+    {
+      "name": "Folder1",
+      "type": "FtrFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Fillet1",
+      "type": "Fillet",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "LPattern1",
+      "type": "LPattern",
+      "suppressed": false,
+      "has_error": false
+    }
+  ]
+}
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "include_sketches": false} -> ok
+{
+  "document": "i_full",
+  "features": [
+    {
+      "name": "Material <not specified>",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfileFeature",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Boss-Extrude1",
+      "type": "Extrusion",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Chamfer1",
+      "type": "Chamfer",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Hole1",
+      "type": "SketchHole",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Folder1",
+      "type": "FtrFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Fillet1",
+      "type": "Fillet",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "LPattern1",
+      "type": "LPattern",
+      "suppressed": false,
+      "has_error": false
+    }
+  ]
+}
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "include_hidden_folders": true} -> ok
+{
+  "document": "i_full",
+  "features": [
+    {
+      "name": "Comments",
+      "type": "CommentsFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Favorites",
+      "type": "FavoriteFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "History",
+      "type": "HistoryFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Selection Sets",
+      "type": "SelectionSetFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Sensors",
+      "type": "SensorFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Design Binder",
+      "type": "DocsFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Annotations",
+      "type": "DetailCabinet",
+      "suppressed": false,
+      "has_error": false,
+      "children": [
+        {
+          "name": "Notes",
+          "type": "NotesAreaFtrFolder",
+          "suppressed": false,
+          "has_error": false
+        }
+      ]
+    },
+    {
+      "name": "Surface Bodies",
+      "type": "SurfaceBodyFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Solid Bodies",
+      "type": "SolidBodyFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Lights, Cameras and Scene",
+      "type": "EnvFolder",
+      "suppressed": false,
+      "has_error": false,
+      "children": [
+        {
+          "name": "Ambient",
+          "type": "AmbientLight",
+          "suppressed": false,
+          "has_error": false
+        },
+        {
+          "name": "Directional1",
+          "type": "DirectionLight",
+          "suppressed": false,
+          "has_error": false
+        },
+        {
+          "name": "Directional2",
+          "type": "DirectionLight",
+          "suppressed": false,
+          "has_error": false
+        },
+        {
+          "name": "Directional3",
+          "type": "DirectionLight",
+          "suppressed": false,
+          "has_error": false
+        }
+      ]
+    },
+    {
+      "name": "Equations",
+      "type": "EqnFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Material <not specified>",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfileFeature",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Boss-Extrude1",
+      "type": "Extrusion",
+      "suppressed": false,
+      "has_error": false,
+      "children": [
+        {
+          "name": "Sketch1",
+          "type": "ProfileFeature",
+          "suppressed": false,
+          "has_error": false
+        }
+      ]
+    },
+    {
+      "name": "Chamfer1",
+      "type": "Chamfer",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Hole1",
+      "type": "SketchHole",
+      "suppressed": false,
+      "has_error": false,
+      "children": [
+        {
+          "name": "Sketch2",
+          "type": "ProfileFeature",
+          "suppressed": false,
+          "has_error": false
+        }
+      ]
+    },
+    {
+      "name": "Folder1",
+      "type": "FtrFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Fillet1",
+      "type": "Fillet",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "LPattern1",
+      "type": "LPattern",
+      "suppressed": false,
+      "has_error": false
+    }
+  ]
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "material": null,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density (1000.0 kg/m^3), so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "mass_kg": 0.114527,
+  "mass_g": 114.527,
+  "volume_mm3": 114527.295,
+  "surface_area_mm2": 19558.343,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.189094,
+    9.947488,
+    -0.173087
+  ],
+  "principal_moments_kg_m2": [
+    0.0000391152,
+    0.000101686,
+    0.000133223
+  ],
+  "mass_overridden": false
+}
+=== sw_get_bounding_box {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "min_mm": [
+    -50.0,
+    0.0,
+    -30.0
+  ],
+  "max_mm": [
+    50.0,
+    20.0,
+    30.0
+  ],
+  "size_mm": [
+    100.0,
+    20.0,
+    60.0
+  ],
+  "center_mm": [
+    0.0,
+    10.0,
+    0.0
+  ],
+  "method": "exact (solid body extreme points)"
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "count": 9,
+  "dimensions": [
+    {
+      "full_name": "D1@Sketch1",
+      "value": 100.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Sketch1",
+      "value": 60.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Boss-Extrude1",
+      "value": 20.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Chamfer1",
+      "value": 5.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Chamfer1",
+      "value": 30.0,
+      "unit": "deg",
+      "type": "angular",
+      "driven": false,
+      "display_type": "angular"
+    },
+    {
+      "full_name": "D1@Sketch2",
+      "value": 10.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "diameter"
+    },
+    {
+      "full_name": "D1@Fillet1",
+      "value": 3.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "radial"
+    },
+    {
+      "full_name": "D3@LPattern1",
+      "value": 20.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@LPattern1",
+      "value": 3.0,
+      "unit": "",
+      "type": "integer",
+      "driven": false,
+      "display_type": "scalar"
+    }
+  ]
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "feature": "Boss-Extrude1"} -> ok
+{
+  "document": "i_full",
+  "count": 3,
+  "dimensions": [
+    {
+      "full_name": "D1@Boss-Extrude1",
+      "value": 20.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Sketch1",
+      "value": 100.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Sketch1",
+      "value": 60.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    }
+  ]
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "feature": "Chamfer1"} -> ok
+{
+  "document": "i_full",
+  "count": 2,
+  "dimensions": [
+    {
+      "full_name": "D1@Chamfer1",
+      "value": 5.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Chamfer1",
+      "value": 30.0,
+      "unit": "deg",
+      "type": "angular",
+      "driven": false,
+      "display_type": "angular"
+    }
+  ]
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "feature": "Hole1"} -> ok
+{
+  "document": "i_full",
+  "count": 1,
+  "dimensions": [
+    {
+      "full_name": "D1@Sketch2",
+      "value": 10.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "diameter"
+    }
+  ]
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "feature": "LPattern1"} -> ok
+{
+  "document": "i_full",
+  "count": 2,
+  "dimensions": [
+    {
+      "full_name": "D3@LPattern1",
+      "value": 20.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@LPattern1",
+      "value": 3.0,
+      "unit": "",
+      "type": "integer",
+      "driven": false,
+      "display_type": "scalar"
+    }
+  ]
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "feature": "NoSuchFeature"} -> EXPECTED-ERR
+Error executing tool sw_list_dimensions: No feature named 'NoSuchFeature' in i_full. Use sw_get_feature_tree to list feature names.
+=== sw_set_dimension {"full_name": "D1@Sketch2", "value": 12, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "full_name": "D1@Sketch2",
+  "type": "linear",
+  "unit": "mm",
+  "old_value": 10.0,
+  "new_value": 12.0,
+  "rebuilt": true
+}
+=== sw_set_dimension {"full_name": "D1@Hole1", "value": 11, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "full_name": "D1@Hole1",
+  "type": "linear",
+  "unit": "mm",
+  "old_value": 12.0,
+  "new_value": 11.0,
+  "rebuilt": true
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "material": null,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density (1000.0 kg/m^3), so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "mass_kg": 0.113538,
+  "mass_g": 113.538,
+  "volume_mm3": 113537.693,
+  "surface_area_mm2": 19647.8784,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.234322,
+    9.94703,
+    -0.174596
+  ],
+  "principal_moments_kg_m2": [
+    0.0000390685,
+    0.000101348,
+    0.000132904
+  ],
+  "mass_overridden": false
+}
+=== sw_set_dimension {"full_name": "D1@LPattern1", "value": 2, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "full_name": "D1@LPattern1",
+  "type": "integer",
+  "unit": "",
+  "old_value": 3.0,
+  "new_value": 2.0,
+  "rebuilt": true
+}
+=== sw_set_dimension {"full_name": "D1@LPattern1", "value": 3, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "full_name": "D1@LPattern1",
+  "type": "integer",
+  "unit": "",
+  "old_value": 2.0,
+  "new_value": 3.0,
+  "rebuilt": true
+}
+=== sw_set_dimension {"full_name": "D1@Boss-Extrude1", "value": 30, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "full_name": "D1@Boss-Extrude1",
+  "type": "linear",
+  "unit": "mm",
+  "old_value": 20.0,
+  "new_value": 30.0,
+  "rebuilt": true
+}
+=== sw_get_bounding_box {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "min_mm": [
+    -50.0,
+    0.0,
+    -30.0
+  ],
+  "max_mm": [
+    50.0,
+    30.0,
+    30.0
+  ],
+  "size_mm": [
+    100.0,
+    30.0,
+    60.0
+  ],
+  "center_mm": [
+    0.0,
+    15.0,
+    0.0
+  ],
+  "method": "exact (solid body extreme points)"
+}
+=== sw_set_dimension {"full_name": "D2@Chamfer1", "value": 45, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "full_name": "D2@Chamfer1",
+  "type": "angular",
+  "unit": "deg",
+  "old_value": 30.0,
+  "new_value": 45.0,
+  "rebuilt": true
+}
+=== sw_set_dimension {"full_name": "D9@Nowhere", "value": 1, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_set_dimension: No dimension 'D9@Nowhere' in i_full. Use sw_list_dimensions for names like 'D1@Sketch1'.
+=== sw_set_dimension {"full_name": "D1@Boss-Extrude1", "value": -5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_set_dimension: Could not set 'D1@Boss-Extrude1' to -5.0: the value is invalid for this dimension.
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "feature": "Boss-Extrude1"} -> ok
+{
+  "document": "i_full",
+  "count": 3,
+  "dimensions": [
+    {
+      "full_name": "D1@Boss-Extrude1",
+      "value": 30.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Sketch1",
+      "value": 100.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Sketch1",
+      "value": 60.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    }
+  ]
+}
+=== sw_set_custom_property {"name": "Description", "value": "Inspection test block", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": null,
+  "name": "Description",
+  "type": "text",
+  "value": "Inspection test block",
+  "resolved_value": "Inspection test block"
+}
+=== sw_set_custom_property {"name": "Qty", "value": 4, "property_type": "number", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": null,
+  "name": "Qty",
+  "type": "number",
+  "value": "4",
+  "resolved_value": "4"
+}
+=== sw_set_custom_property {"name": "Weight", "value": "\"SW-Mass@i_full.SLDPRT\"", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": null,
+  "name": "Weight",
+  "type": "text",
+  "value": "\"SW-Mass@i_full.SLDPRT\"",
+  "resolved_value": "170.14"
+}
+=== sw_set_custom_property {"name": "Qty", "value": "four", "property_type": "text", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": null,
+  "name": "Qty",
+  "type": "text",
+  "value": "four",
+  "resolved_value": "four"
+}
+=== sw_set_custom_property {"name": "Qty", "value": "abc", "property_type": "number", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_set_custom_property: SolidWorks could not set custom property 'Qty' (swCustomInfoAddResult_e=1). The value doesn't fit the type (e.g. a number property needs a numeric value).
+=== sw_set_custom_property {"name": "Approved", "value": "Yes", "property_type": "yes_or_no", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": null,
+  "name": "Approved",
+  "type": "yes_or_no",
+  "value": "Yes",
+  "resolved_value": "Yes"
+}
+=== sw_set_custom_property {"name": "Released", "value": "2026-10-13", "property_type": "date", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": null,
+  "name": "Released",
+  "type": "date",
+  "value": "13-10-2026",
+  "resolved_value": "2026-10-13"
+}
+=== sw_set_custom_property {"name": "Description", "value": "Renamed block", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": null,
+  "name": "Description",
+  "type": "text",
+  "value": "Renamed block",
+  "resolved_value": "Renamed block"
+}
+=== sw_set_custom_property {"name": "CfgNote", "value": "cfg only", "configuration": "Default", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": "Default",
+  "name": "CfgNote",
+  "type": "text",
+  "value": "cfg only",
+  "resolved_value": "cfg only"
+}
+=== sw_get_custom_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": null,
+  "properties": [
+    {
+      "name": "Description",
+      "type": "text",
+      "value": "Renamed block",
+      "resolved_value": "Renamed block"
+    },
+    {
+      "name": "Weight",
+      "type": "text",
+      "value": "\"SW-Mass@i_full.SLDPRT\"",
+      "resolved_value": "170.14"
+    },
+    {
+      "name": "Qty",
+      "type": "text",
+      "value": "four",
+      "resolved_value": "four"
+    },
+    {
+      "name": "Approved",
+      "type": "yes_or_no",
+      "value": "Yes",
+      "resolved_value": "Yes"
+    },
+    {
+      "name": "Released",
+      "type": "date",
+      "value": "13-10-2026",
+      "resolved_value": "2026-10-13"
+    }
+  ]
+}
+=== sw_get_custom_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "configuration": "Default"} -> ok
+{
+  "document": "i_full",
+  "configuration": "Default",
+  "properties": [
+    {
+      "name": "CfgNote",
+      "type": "text",
+      "value": "cfg only",
+      "resolved_value": "cfg only"
+    }
+  ]
+}
+=== sw_delete_custom_property {"name": "Qty", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": null,
+  "deleted": "Qty"
+}
+=== sw_delete_custom_property {"name": "Qty", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_delete_custom_property: No custom property 'Qty' (check sw_get_custom_properties and the configuration).
+=== sw_get_custom_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "configuration": "Bogus"} -> EXPECTED-ERR
+Error executing tool sw_get_custom_properties: No configuration 'Bogus' in i_full. Available: ['Default']
+=== sw_run_python {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "code": "cm = typed(doc.ConfigurationManager, 'IConfigurationManager')\nc = cm.AddConfiguration2('Long', 'long variant', '', 0, '', '', True)\nresult = typed(c, 'IConfiguration').Name if c else None"} -> ok
+{
+  "stdout": "",
+  "result": "Long",
+  "error": null
+}
+=== sw_list_configurations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "active": "Long",
+  "configurations": [
+    {
+      "name": "Default",
+      "active": false,
+      "description": "Default",
+      "parent": null
+    },
+    {
+      "name": "Long",
+      "active": true,
+      "description": "Long",
+      "parent": null
+    }
+  ]
+}
+=== sw_activate_configuration {"name": "Default", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "active": "Default"
+}
+=== sw_set_dimension {"full_name": "D1@Boss-Extrude1", "value": 40, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "full_name": "D1@Boss-Extrude1",
+  "type": "linear",
+  "unit": "mm",
+  "old_value": 30.0,
+  "new_value": 40.0,
+  "rebuilt": true
+}
+=== sw_activate_configuration {"name": "Long", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "active": "Long"
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "feature": "Boss-Extrude1"} -> ok
+{
+  "document": "i_full",
+  "count": 3,
+  "dimensions": [
+    {
+      "full_name": "D1@Boss-Extrude1",
+      "value": 30.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Sketch1",
+      "value": 100.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Sketch1",
+      "value": 60.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    }
+  ]
+}
+=== sw_activate_configuration {"name": "Default", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "active": "Default"
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "feature": "Boss-Extrude1"} -> ok
+{
+  "document": "i_full",
+  "count": 3,
+  "dimensions": [
+    {
+      "full_name": "D1@Boss-Extrude1",
+      "value": 40.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Sketch1",
+      "value": 100.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Sketch1",
+      "value": 60.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    }
+  ]
+}
+=== sw_set_dimension {"full_name": "D2@Sketch1", "value": 50, "all_configurations": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "full_name": "D2@Sketch1",
+  "type": "linear",
+  "unit": "mm",
+  "old_value": 60.0,
+  "new_value": 50.0,
+  "rebuilt": true
+}
+=== sw_activate_configuration {"name": "Long", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "active": "Long"
+}
+=== sw_get_bounding_box {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "min_mm": [
+    -50.0,
+    0.0,
+    -30.0
+  ],
+  "max_mm": [
+    50.0,
+    30.0,
+    30.0
+  ],
+  "size_mm": [
+    100.0,
+    30.0,
+    60.0
+  ],
+  "center_mm": [
+    0.0,
+    15.0,
+    0.0
+  ],
+  "method": "exact (solid body extreme points)"
+}
+=== sw_activate_configuration {"name": "Default", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "active": "Default"
+}
+=== sw_get_bounding_box {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "min_mm": [
+    -50.0,
+    0.0,
+    -20.0
+  ],
+  "max_mm": [
+    50.0,
+    40.0,
+    30.0
+  ],
+  "size_mm": [
+    100.0,
+    40.0,
+    50.0
+  ],
+  "center_mm": [
+    0.0,
+    20.0,
+    5.0
+  ],
+  "method": "exact (solid body extreme points)"
+}
+=== sw_activate_configuration {"name": "Nope", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_activate_configuration: No configuration 'Nope' in i_full. Available: ['Default', 'Long']
+=== sw_get_equations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "equations": []
+}
+=== sw_add_equation {"equation": "\"Width\" = 80", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "index": 0,
+  "equation": "\"Width\" = 80",
+  "value": 80.0,
+  "global_variable": true,
+  "suppressed": false,
+  "disabled": false,
+  "rebuilt": true
+}
+=== sw_add_equation {"equation": "\"D1@Boss-Extrude1\" = \"Width\" / 4", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "index": 1,
+  "equation": "\"D1@Boss-Extrude1\" = \"Width\" / 4",
+  "value": 20.0,
+  "global_variable": false,
+  "suppressed": false,
+  "disabled": false,
+  "rebuilt": true
+}
+=== sw_get_equations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "equations": [
+    {
+      "index": 0,
+      "equation": "\"Width\" = 80",
+      "value": 80.0,
+      "global_variable": true,
+      "suppressed": false,
+      "disabled": false
+    },
+    {
+      "index": 1,
+      "equation": "\"D1@Boss-Extrude1\" = \"Width\" / 4",
+      "value": 20.0,
+      "global_variable": false,
+      "suppressed": false,
+      "disabled": false
+    }
+  ]
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "feature": "Boss-Extrude1"} -> ok
+{
+  "document": "i_full",
+  "count": 3,
+  "dimensions": [
+    {
+      "full_name": "D1@Boss-Extrude1",
+      "value": 20.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": true,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Sketch1",
+      "value": 100.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Sketch1",
+      "value": 50.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    }
+  ]
+}
+=== sw_set_dimension {"full_name": "D1@Boss-Extrude1", "value": 33, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> !!UNEXPECTED-OK
+{
+  "full_name": "D1@Boss-Extrude1",
+  "type": "linear",
+  "unit": "mm",
+  "old_value": 20.0,
+  "new_value": 20.0,
+  "rebuilt": true
+}
+=== sw_add_equation {"equation": "\"D1@Fillet1\" = \"Width\" / 20", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "index": 2,
+  "equation": "\"D1@Fillet1\" = \"Width\" / 20",
+  "value": 4.0,
+  "global_variable": false,
+  "suppressed": false,
+  "disabled": false,
+  "rebuilt": true
+}
+=== sw_add_equation {"equation": "this is not = an equation (", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_add_equation: SolidWorks rejected the equation 'this is not = an equation ('. Quote every name, e.g. '"D1@Sketch1" = 2 * "D2@Sketch1"' or '"Width" = 50', and check the dimension names exist.
+=== sw_add_equation {"equation": "\"D7@Nowhere\" = 5", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_add_equation: SolidWorks rejected the equation '"D7@Nowhere" = 5'. Quote every name, e.g. '"D1@Sketch1" = 2 * "D2@Sketch1"' or '"Width" = 50', and check the dimension names exist.
+=== sw_get_equations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "equations": [
+    {
+      "index": 0,
+      "equation": "\"Width\" = 80",
+      "value": 80.0,
+      "global_variable": true,
+      "suppressed": false,
+      "disabled": false
+    },
+    {
+      "index": 1,
+      "equation": "\"D1@Boss-Extrude1\" = \"Width\" / 4",
+      "value": 20.0,
+      "global_variable": false,
+      "suppressed": false,
+      "disabled": false
+    },
+    {
+      "index": 2,
+      "equation": "\"D1@Fillet1\" = \"Width\" / 20",
+      "value": 4.0,
+      "global_variable": false,
+      "suppressed": false,
+      "disabled": false
+    }
+  ]
+}
+=== sw_get_material {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": "Default",
+  "material": null,
+  "database": null
+}
+=== sw_set_material {"material": "AISI 304", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": "Default",
+  "material": "AISI 304",
+  "database": "SOLIDWORKS Materials",
+  "density_kg_m3": 8000.0
+}
+=== sw_get_material {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": "Default",
+  "material": "AISI 304",
+  "database": "SOLIDWORKS Materials"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "material": "AISI 304",
+  "mass_kg": 0.743835,
+  "mass_g": 743.835,
+  "volume_mm3": 92979.3367,
+  "surface_area_mm2": 17144.1553,
+  "density_kg_m3": 8000.0,
+  "center_of_mass_mm": [
+    -0.270358,
+    9.887968,
+    5.010742
+  ],
+  "principal_moments_kg_m2": [
+    0.000183813,
+    0.000667687,
+    0.000802735
+  ],
+  "mass_overridden": false
+}
+=== sw_set_material {"material": "6061 Alloy", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": "Default",
+  "material": "6061 Alloy",
+  "database": "SOLIDWORKS Materials",
+  "density_kg_m3": 2700.0
+}
+=== sw_set_material {"material": "Unobtainium 9000", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_set_material: Material 'Unobtainium 9000' was not applied from 'SOLIDWORKS Materials' (current: 6061 Alloy). Use the exact name shown in SolidWorks' Edit Material dialog, e.g. 'AISI 304', '6061 Alloy', 'ABS'.
+=== sw_get_material {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "configuration": "Default",
+  "material": "6061 Alloy",
+  "database": "SOLIDWORKS Materials"
+}
+=== sw_set_feature_suppression {"feature": "Chamfer1", "suppressed": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "feature": "Chamfer1",
+  "suppressed": true
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "material": "6061 Alloy",
+  "mass_kg": 0.254419,
+  "mass_g": 254.419,
+  "volume_mm3": 94229.3367,
+  "surface_area_mm2": 17462.0485,
+  "density_kg_m3": 2700.0,
+  "center_of_mass_mm": [
+    -0.266771,
+    10.0,
+    5.320128
+  ],
+  "principal_moments_kg_m2": [
+    0.0000640952,
+    0.000228409,
+    0.000275543
+  ],
+  "mass_overridden": false
+}
+=== sw_set_feature_suppression {"feature": "Chamfer1", "suppressed": false, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "feature": "Chamfer1",
+  "suppressed": false
+}
+=== sw_set_feature_suppression {"feature": "Ghost", "suppressed": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_set_feature_suppression: No feature named 'Ghost' in i_full. Use sw_get_feature_tree to list feature names.
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "include_sketches": false} -> ok
+{
+  "document": "i_full",
+  "features": [
+    {
+      "name": "6061 Alloy",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfileFeature",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Boss-Extrude1",
+      "type": "Extrusion",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Chamfer1",
+      "type": "Chamfer",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Hole1",
+      "type": "SketchHole",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Folder1",
+      "type": "FtrFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Fillet1",
+      "type": "Fillet",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "LPattern1",
+      "type": "LPattern",
+      "suppressed": false,
+      "has_error": false
+    }
+  ]
+}
+=== sw_get_selection {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "count": 0,
+  "selection": []
+}
+=== sw_run_python {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "code": "doc.ClearSelection2(True)\next = typed(doc.Extension, 'IModelDocExtension')\nr = []\nr.append(ext.SelectByRay(0.0, 0.1, 0.0, 0, -1, 0, 0.0005, 2, True, 0, 0))\nr.append(ext.SelectByID2('Front Plane', 'PLANE', 0, 0, 0, True, 0, None, 0))\nr.append(ext.SelectByID2('Boss-Extrude1', 'BODYFEATURE', 0, 0, 0, True, 0, None, 0))\nr.append(ext.SelectByID2('Sketch1', 'SKETCH', 0, 0, 0, True, 0, None, 0))\nbody = typed(typed(doc, 'IPartDoc').GetBodies2(0, True)[0], 'IBody2')\nsd = typed(typed(doc.SelectionManager, 'ISelectionMgr').CreateSelectData(), 'ISelectData')\ne = typed(body.GetEdges()[0], 'IEdge'); r.append(typed(e, 'IEntity').Select4(True, sd))\nv = typed(e.GetStartVertex(), 'IVertex'); r.append(typed(v, 'IEntity').Select4(True, sd))\ncyl = [f for f in typed_list(body.GetFaces(), 'IFace2') if typed(f.GetSurface(), 'ISurface').IsCylinder()]\nr.append(typed(cyl[0], 'IEntity').Select4(True, sd) if cyl else 'nocyl')\nresult = r"} -> ok
+{
+  "stdout": "",
+  "result": null,
+  "error": "Traceback (most recent call last):\n  File \"<sw_run_python>\", line 11, in <module>\n    v = typed(e.GetStartVertex(), 'IVertex'); r.append(typed(v, 'IEntity').Select4(True, sd))\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'Select4'\n"
+}
+=== sw_get_selection {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "count": 4,
+  "selection": [
+    {
+      "index": 1,
+      "type": "swSelDATUMPLANES",
+      "name": "Front Plane",
+      "feature_type": "RefPlane"
+    },
+    {
+      "index": 2,
+      "type": "swSelBODYFEATURES",
+      "name": "Boss-Extrude1",
+      "feature_type": "Extrusion"
+    },
+    {
+      "index": 3,
+      "type": "swSelSKETCHES",
+      "name": "Sketch1",
+      "feature_type": "ProfileFeature"
+    },
+    {
+      "index": 4,
+      "type": "swSelEDGES",
+      "length_mm": 34.557519,
+      "start_mm": [
+        -15.0,
+        20.0,
+        5.5
+      ],
+      "end_mm": [
+        -15.0,
+        20.0,
+        5.5
+      ],
+      "curve": "circle_or_arc",
+      "radius_mm": 5.5,
+      "center_mm": [
+        -15.0,
+        20.0,
+        0.0
+      ]
+    }
+  ]
+}
+=== sw_run_python {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "code": "doc.ClearSelection2(True)\npd = typed(doc, 'IPartDoc')\nf = typed(pd.FeatureByName('Boss-Extrude1'), 'IFeature')\ndd = typed(f.GetFirstDisplayDimension(), 'IDisplayDimension')\nr = [typed(dd.GetAnnotation(), 'IAnnotation').Select2(True, 0)]\nsk = typed(typed(pd.FeatureByName('Sketch1'), 'IFeature').GetSpecificFeature2(), 'ISketch')\nseg = typed(sk.GetSketchSegments()[0], 'ISketchSegment')\nsd = typed(typed(doc.SelectionManager, 'ISelectionMgr').CreateSelectData(), 'ISelectData')\nr.append(seg.Select4(True, sd))\npt = typed(sk.GetSketchPoints2()[0], 'ISketchPoint'); r.append(pt.Select4(True, sd))\nresult = r"} -> ok
+{
+  "stdout": "",
+  "result": [
+    true,
+    true,
+    true
+  ],
+  "error": null
+}
+=== sw_get_selection {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "document": "i_full",
+  "count": 3,
+  "selection": [
+    {
+      "index": 1,
+      "type": "linear",
+      "full_name": "D1@Boss-Extrude1",
+      "value": 20.0,
+      "unit": "mm",
+      "driven": true
+    },
+    {
+      "index": 2,
+      "type": "swSelEXTSKETCHSEGS",
+      "name": "Line1",
+      "segment": "line",
+      "length_mm": 100.0,
+      "construction": false,
+      "sketch": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 3,
+      "type": "swSelEXTSKETCHPOINTS",
+      "sketch_xyz_mm": [
+        0.0,
+        -5.0,
+        0.0
+      ]
+    }
+  ]
+}
+=== sw_run_python {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "code": "doc.ClearSelection2(True); result = 'cleared'"} -> ok
+{
+  "stdout": "",
+  "result": "cleared",
+  "error": null
+}
+=== sw_screenshot {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT", "orientation": "isometric"} -> ok
+[image C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\inspection\full_91_sw_screenshot.png]
+{
+  "document": "i_full",
+  "type": "part",
+  "orientation": "isometric",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_full.SLDPRT"} -> ok
+{
+  "closed": "i_full",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

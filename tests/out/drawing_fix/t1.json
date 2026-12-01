@@ -1,0 +1,16 @@
+[
+  ["sw_create_drawing", {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing_fix\\dwg_fix.SLDPRT", "paper": "A4 portrait", "views": "standard_3", "insert_dimensions": false}],
+  ["sw_set_sheet", {"paper": "A3", "doc": "dwg_fix - Sheet1"}],
+  ["sw_set_sheet", {"paper": "E", "doc": "dwg_fix - Sheet1"}],
+  ["sw_set_sheet", {"paper": "A3", "sheet_format": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing_fix\\my_a3.slddrt", "doc": "dwg_fix - Sheet1"}],
+  ["sw_add_note", {"text": "CUSTOM FORMAT TEST", "x_mm": 30, "y_mm": 30, "doc": "dwg_fix - Sheet1"}],
+  ["sw_set_sheet", {"paper": "A2", "doc": "dwg_fix - Sheet1"}],
+  ["sw_screenshot", {"doc": "dwg_fix - Sheet1"}],
+  ["sw_set_sheet", {"scale": 0.5, "projection": "first_angle", "doc": "dwg_fix - Sheet1"}],
+  ["sw_set_sheet", {"paper": "A_portrait", "sheet_format": "none", "doc": "dwg_fix - Sheet1"}],
+  ["sw_set_sheet", {"paper": "A3", "doc": "dwg_fix - Sheet1"}],
+  ["sw_set_sheet", {"paper": "A5", "doc": "dwg_fix - Sheet1"}, "always"],
+  ["sw_list_drawing_views", {"doc": "dwg_fix - Sheet1"}],
+  ["sw_close_document", {"doc": "dwg_fix - Sheet1"}, "always"],
+  ["sw_list_documents", {}, "always"]
+]

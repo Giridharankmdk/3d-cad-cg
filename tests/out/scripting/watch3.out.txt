@@ -1,0 +1,2 @@
+DIALOG 16:18:20 title='Microsoft Visual Basic' texts=["Run-time error '11':\n\nDivision by zero", '&Continue', '&End', '&Debug', '&Help']
+watch done

@@ -1,0 +1,22 @@
+[
+  ["sw_set_display_mode", {"mode": "shaded_with_edges", "doc": "view_box"}],
+  ["sw_screenshot", {"doc": "view_box", "orientation": "isometric", "hide_reference_geometry": true}],
+  ["sw_screenshot", {"doc": "view_box", "orientation": "front", "width": 800, "height": 600}],
+  ["sw_screenshot_views", {"doc": "view_box", "hide_reference_geometry": true}],
+  ["sw_set_view", {"orientation": "back", "doc": "view_box"}],
+  ["sw_rotate_view", {"x_deg": -20, "y_deg": 15, "doc": "view_box", "zoom_to_fit": true}],
+  ["sw_zoom_to_fit", {"doc": "view_box"}],
+  ["sw_screenshot", {"doc": "view_box", "zoom_to_fit": false, "width": 640, "height": 480}],
+  ["sw_hide_show", {"item": "all_annotations", "visible": false, "doc": "view_box.SLDDRW"}],
+  ["sw_screenshot", {"doc": "view_box.SLDDRW", "width": 800, "height": 600}],
+  ["sw_hide_show", {"item": "all_annotations", "visible": true, "doc": "view_box.SLDDRW"}],
+  ["sw_screenshot", {"doc": "view_box.SLDDRW", "width": 800, "height": 600}],
+  ["sw_set_display_mode", {"mode": "wireframe", "doc": "view_asm"}],
+  ["sw_screenshot", {"doc": "view_asm", "orientation": "trimetric", "width": 640, "height": 480}],
+  ["sw_set_display_mode", {"mode": "shaded_with_edges", "doc": "view_asm"}],
+  ["sw_zoom_to_fit", {"doc": "view_box.SLDDRW"}],
+  ["sw_rotate_view", {"x_deg": 10, "doc": "view_box.SLDDRW"}],
+  ["sw_screenshot", {"doc": "no_such_doc"}],
+  ["sw_set_view", {"orientation": "upside_down"}],
+  ["sw_status", {}]
+]

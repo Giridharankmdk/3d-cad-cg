@@ -1,0 +1,65 @@
+﻿=== [0] sw_save_as {"doc": "bracket - Sheet1", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW", "overwrite": true} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW",
+  "format": "SOLIDWORKS drawing",
+  "title": "bracket - Sheet1",
+  "size_bytes": 90153,
+  "errors": [],
+  "warnings": []
+}
+=== [1] sw_save_as {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.pdf", "overwrite": true} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.pdf",
+  "format": "PDF",
+  "title": "bracket - Sheet1",
+  "size_bytes": 29283,
+  "errors": [],
+  "warnings": []
+}
+=== [2] sw_list_documents {} -> ok
+{
+  "active": "bracket - Sheet1",
+  "count": 4,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "bracket",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "shaft",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\shaft.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "bracket - Sheet1",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW",
+      "type": "drawing",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": null,
+      "active": true
+    }
+  ]
+}

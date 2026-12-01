@@ -1,0 +1,131 @@
+﻿=== [0] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "title": "df_box",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+  "type": "part",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": []
+}
+=== [1] sw_activate_document {"doc": "df_box"} -> ok
+{
+  "title": "df_box",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+  "type": "part",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default"
+}
+=== [2] sw_rebuild {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "force": true} -> ok
+{
+  "title": "df_box",
+  "forced": true,
+  "ok": true,
+  "status": "rebuilt",
+  "problems": []
+}
+=== [3] sw_save {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "title": "df_box",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+  "size_bytes": 51712,
+  "warnings": []
+}
+=== [4] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.pdf", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "overwrite": true} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.pdf",
+  "format": "PDF",
+  "title": "df_box",
+  "size_bytes": 612046,
+  "errors": [],
+  "warnings": []
+}
+=== [5] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "closed": "df_box",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false,
+  "references_discarded": []
+}
+=== [6] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.x_t"} -> ok
+{
+  "title": "df_box.sldprt",
+  "path": null,
+  "type": "part",
+  "dirty": true,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": [],
+  "imported_from": "Parasolid",
+  "note": "Imported, not saved yet: save it with sw_save_as(path=...)."
+}
+=== [7] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_imp.SLDPRT", "doc": "df_box.sldprt", "overwrite": true} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_imp.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "df_imp",
+  "size_bytes": 36366,
+  "errors": [],
+  "warnings": []
+}
+=== [8] sw_list_documents {} -> ok
+{
+  "active": "df_imp",
+  "count": 2,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_imp",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_imp.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [9] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_imp.SLDPRT", "discard_changes": true} -> ok
+{
+  "closed": "df_imp",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false,
+  "references_discarded": []
+}
+=== [10] sw_close_document {"doc": "df_box.sldprt", "discard_changes": true} -> ERROR
+Error executing tool sw_close_document: No open document named 'df_box.sldprt'. See sw_list_documents for open titles/paths.
+=== [11] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}

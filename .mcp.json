@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "solidworks": {
+      "type": "stdio",
+      "command": "C:\\Users\\Giridharan\\Documents\\CAD-3D\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "solidworks_mcp"
+      ],
+      "env": {
+        "SW_INSTALL_DIR": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS (2)",
+        "SW_PROGID": "SldWorks.Application.33"
+      }
+    }
+  }
+}

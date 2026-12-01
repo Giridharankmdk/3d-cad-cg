@@ -1,0 +1,207 @@
+﻿=== [0] sw_create_drawing {"model_path": "Part19"} -> ERROR
+Error executing tool sw_create_drawing: 'Part19' has never been saved. Save it as a .SLDPRT/.SLDASM with sw_save_as first: drawings reference the model file on disk.
+=== [1] sw_close_document {"doc": "Part19"} -> ok
+{
+  "closed": "Part19",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false
+}
+=== [2] sw_list_drawing_views {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT"} -> ERROR
+Error executing tool sw_list_drawing_views: 'dwg_block' is a part, not a drawing. Create one with sw_create_drawing or open a .SLDDRW.
+=== [3] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW"} -> ok
+{
+  "title": "dwg_block - Sheet1",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW",
+  "type": "drawing",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": null,
+  "errors": [],
+  "warnings": []
+}
+=== [4] sw_list_drawing_views {"doc": "dwg_block.SLDDRW"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW",
+  "active_sheet": "Sheet1",
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "paper": "A3",
+      "size_mm": [
+        420.0,
+        297.0
+      ],
+      "scale": "1:1",
+      "projection": "third_angle",
+      "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a3 - iso.slddrt",
+      "views": [
+        {
+          "name": "Drawing View1",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Front",
+          "scale": "1:1",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            147.14,
+            108.62
+          ],
+          "size_mm": [
+            131.88,
+            71.88
+          ],
+          "outline_mm": [
+            81.2,
+            72.68,
+            213.08,
+            144.56
+          ]
+        },
+        {
+          "name": "Drawing View2",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:1",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            147.14,
+            218.43
+          ],
+          "size_mm": [
+            131.88,
+            31.88
+          ],
+          "outline_mm": [
+            81.2,
+            202.49,
+            213.08,
+            234.37
+          ]
+        },
+        {
+          "name": "Drawing View3",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:1",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            283.37,
+            108.62
+          ],
+          "size_mm": [
+            31.88,
+            71.88
+          ],
+          "outline_mm": [
+            267.43,
+            72.68,
+            299.31,
+            144.56
+          ]
+        },
+        {
+          "name": "Drawing View4",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Isometric",
+          "scale": "1:1",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            283.37,
+            218.43
+          ],
+          "size_mm": [
+            110.87,
+            118.02
+          ],
+          "outline_mm": [
+            227.93,
+            159.41,
+            338.8,
+            277.44
+          ]
+        }
+      ]
+    }
+  ]
+}
+=== [5] sw_close_document {"doc": "dwg_block.SLDDRW"} -> ok
+{
+  "closed": "dwg_block - Sheet1",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false
+}
+=== [6] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT"} -> ok
+{
+  "closed": "dwg_block",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false
+}
+=== [7] sw_list_documents {} -> ok
+{
+  "active": "AsmTest",
+  "count": 5,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "view_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\view\\view_box.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTestPlate",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTestPin",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTest",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTest.SLDASM",
+      "type": "assembly",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}

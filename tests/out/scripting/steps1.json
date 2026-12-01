@@ -1,0 +1,13 @@
+[
+  ["sw_run_python", {"code": "import os\npath = os.path.abspath(r'tests/out/scripting/script_box.SLDPRT')\nif os.path.exists(path):\n    os.remove(path)\nd = typed(sw.NewDocument(r'C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot', 0, 0, 0), 'IModelDoc2')\nprint('new title', d.GetTitle())\nd.ClearSelection2(True)\nselect(d, 'Front Plane', 'PLANE')\nsm = typed(d.SketchManager, 'ISketchManager')\nsm.InsertSketch(True); sm.AddToDB = True\nsm.CreateCenterRectangle(0, 0, 0, mm(50), mm(30), 0)\nsm.AddToDB = False; sm.InsertSketch(True)\nd.ClearSelection2(True)\nselect(d, 'Sketch1', 'SKETCH')\nfm = typed(d.FeatureManager, 'IFeatureManager')\nf = typed(fm.FeatureExtrusion2(True, False, False, C.swEndCondBlind, C.swEndCondBlind, mm(20), 0, False, False, False, False, 0, 0, False, False, False, False, True, True, True, C.swStartSketchPlane, 0, False), 'IFeature')\nok, errs, warns = typed(d.Extension, 'IModelDocExtension').SaveAs(path, 0, 1, None, 0, 0)\nresult = {'feature': f.Name, 'saved': ok, 'errs': errs, 'title': d.GetTitle(), 'path': d.GetPathName()}"}],
+  ["sw_run_python", {"doc": "tests/out/scripting/script_box.SLDPRT", "code": "mp = typed(typed(doc.Extension, 'IModelDocExtension').CreateMassProperty(), 'IMassProperty')\nfeats = []\nf = typed(doc.FirstFeature(), 'IFeature')\nwhile f is not None:\n    feats.append((f.Name, f.GetTypeName2()))\n    f = typed(f.GetNextFeature(), 'IFeature')\nprint('volume m3', mp.Volume)\nresult = {'title': doc.GetTitle(), 'volume_mm3': mp.Volume * 1e9, 'features': feats[-3:], 'box': doc.GetPartBox(True) if hasattr(doc,'GetPartBox') else None}"}],
+  ["sw_run_python", {"code": "x = 1\nprint('before')\ny = x / 0"}],
+  ["sw_run_python", {"code": "d = typed(sw.ActiveDoc, 'IModelDoc2')\nd.Extension.NoSuchMethodHere()"}],
+  ["sw_run_python", {"code": "import sys\nprint('bye')\nsys.exit(3)"}],
+  ["sw_run_python", {"code": "def f(:\n  pass"}],
+  ["sw_run_python", {"doc": "no_such_doc_xyz", "code": "result = 1"}],
+  ["sw_run_python", {"code": "result = {'nan': float('nan'), 'tup': (1, 2.5, None), 'obj': sw, (1,2): 'k', 'big': list(range(10))}\nimport sys\nprint('err text', file=sys.stderr)"}],
+  ["sw_run_python", {"code": "print('x' * 30000)\nresult = 'y' * 30000"}],
+  ["sw_run_python", {"code": "raise swcom.SolidWorksError('custom failure')"}],
+  ["sw_run_python", {"code": "import pywintypes\ntry:\n    sw.ActivateDoc3('definitely_not_open_doc', False, 0, 0)\nexcept Exception as e:\n    print('caught', e)\nresult = sw.RevisionNumber()"}]
+]

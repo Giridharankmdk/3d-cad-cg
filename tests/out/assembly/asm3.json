@@ -1,0 +1,12 @@
+[
+  ["sw_add_mate", {"doc": "AsmMine", "mate_type": "concentric", "entity_type1": "FACE", "entity1_point": [90, 35, 10], "entity_type2": "FACE", "entity2_point": [10, 5, 0]}],
+  ["sw_add_mate", {"doc": "AsmMine", "mate_type": "coincident", "entity1": "Top Plane@AsmTestPin-1@AsmMine", "entity2": "Top Plane@AsmTestPlate-1@AsmMine"}],
+  ["sw_list_mates", {"doc": "AsmMine"}],
+  ["sw_list_components", {"doc": "AsmMine"}],
+  ["sw_check_interference", {"doc": "AsmMine"}],
+  ["sw_check_interference", {"doc": "AsmMine", "treat_coincidence_as_interference": true}],
+  ["sw_add_mate", {"doc": "AsmMine", "mate_type": "distance", "entity1": "Top Plane@AsmTestPin-1@AsmMine", "entity2": "Top Plane@AsmTestPlate-1@AsmMine"}],
+  ["sw_add_mate", {"doc": "AsmMine", "mate_type": "coincident", "entity1": "Bogus Plane@AsmTestPin-1@AsmMine", "entity2": "Top Plane@AsmTestPlate-1@AsmMine"}],
+  ["sw_list_components", {"doc": "Part1"}],
+  ["sw_screenshot", {"doc": "AsmMine", "orientation": "isometric"}]
+]

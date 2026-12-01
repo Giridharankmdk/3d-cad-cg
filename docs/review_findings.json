@@ -1,0 +1,177 @@
+﻿[
+    {
+        "file":  "solidworks_mcp/tools/inspection.py",
+        "line":  441,
+        "severity":  "medium",
+        "problem":  "sw_set_dimension always calls d.EditRebuild3() when rebuild=True, which is the default. sketch.py:783 notes that EditRebuild3 EXITS an open sketch, and sw_add_dimension\u0027s docstring sends Claude to sw_set_dimension (\u0027full_name (for sw_set_dimension)\u0027). The natural loop is: sketch, add dimension, change it with sw_set_dimension, then draw more. The sketch closes silently partway through, so the next sw_sketch_*, sw_add_dimension or sw_add_sketch_relation call fails with \u0027No sketch is open for editing\u0027. Nothing in the result says the sketch was closed.",
+        "fix":  "Before rebuilding, check `sketch = d.GetActiveSketch2()`. If a sketch is open, call d.GraphicsRedraw2() instead of EditRebuild3, as sketch.py does, and return `\"sketch_open\": True, \"rebuilt\": None`. Otherwise keep the current behaviour. Also add to the docstring: \u0027safe while a sketch is open; the sketch stays open\u0027."
+    },
+    {
+        "file":  "solidworks_mcp/tools/features.py",
+        "line":  852,
+        "severity":  "medium",
+        "problem":  "Assemblies have no way to discover faces or edges. sw_list_faces_edges calls _model(doc) with part_only=True, and sw_get_selection only covers what the user clicked. sw_add_mate tells Claude to pick FACE/EDGE entities by an assembly-space point (assembly.py:77-79). That goes through swcom.select (SelectByID2), which picks along the current view ray, so faces on the back or hidden are missed. Concentric and face-coincident mates, the most common mates, therefore depend on Claude guessing points from component placement and the part\u0027s own geometry.",
+        "fix":  "Add an optional `component` parameter to sw_list_faces_edges, or a new sw_list_component_faces_edges in assembly.py. It should resolve the component (assembly._component), read its bodies with IComponent2.GetBodies3(swSolidBody), and transform the reported points into assembly space with comp.Transform2 (IMathPoint.MultiplyTransform). In sw_add_mate, select FACE/EDGE points geometrically (GetClosestPointOn plus IEntity.Select4 with ISelectData.Mark=1), as features._select_at does for parts, instead of using SelectByID2."
+    },
+    {
+        "file":  "solidworks_mcp/tools/sketch.py",
+        "line":  499,
+        "severity":  "medium",
+        "problem":  "No tool deletes a sketch entity, dimension or relation, and there is no undo. A misplaced line, a wrong relation, or a dimension that over-defines the sketch can only be fixed by deleting the whole sketch (sw_delete_feature) or by writing sw_run_python code. In a CAD session these are very common corrections. sw_add_sketch_relation\u0027s error even says \u0027or it already exists\u0027, but nothing lets Claude remove the existing relation.",
+        "fix":  "Add sw_delete_sketch_entity(points, kinds, doc). Reuse _pick(..., append=True) to select by sketch point, then call doc.EditDelete() and return the remaining entity count and status. Optionally also add sw_undo(steps=1, doc) using IModelDoc2.EditUndo2(steps). Mention both in sw_add_dimension\u0027s error (\u0027Remove the conflicting dimension/relation first\u0027)."
+    },
+    {
+        "file":  "solidworks_mcp/app.py",
+        "line":  30,
+        "severity":  "low",
+        "problem":  "Every tool INSTRUCTIONS names exists. However, the typical workflow line leaves out the one step sw_fillet cannot do without: sw_list_faces_edges, which gives the edge \u0027midpoint\u0027 values that edge_points needs. It says \u0027sketch entities\u0027 without naming the sw_sketch_* tools. It also never says that sketch x/y are 2D coordinates on the sketch plane (Top Plane: y = -Z), while feature, hole and mate points are 3D model coordinates. These two coordinate systems are the main source of picking errors. The workflow also ends without saving.",
+        "fix":  "Change the workflow to: sw_new_document(part) -\u003e sw_create_sketch(plane) -\u003e sw_sketch_* / sw_add_dimension -\u003e sw_close_sketch -\u003e sw_extrude / sw_cut_extrude / sw_revolve -\u003e sw_list_faces_edges -\u003e sw_fillet / sw_chamfer / sw_hole (points in MODEL mm) -\u003e sw_screenshot -\u003e sw_save_as. Add one line: \u0027Sketch tools take 2D sketch-plane coordinates (see the frame returned by sw_create_sketch); feature/assembly point arguments are 3D model coordinates.\u0027"
+    },
+    {
+        "file":  "solidworks_mcp/tools/sketch.py",
+        "line":  785,
+        "severity":  "low",
+        "problem":  "sw_add_dimension returns full_name=dim.FullName, which includes the document suffix, e.g. \u0027D1@Sketch1@Part1.SLDPRT\u0027. sw_list_dimensions returns \u0027D1@Sketch1\u0027 (inspection._dim_name strips that suffix), and that is the form equations need. If Claude copies sw_add_dimension\u0027s full_name into sw_add_equation, the equation is rejected. The two tools also report different names for the same dimension, which makes it hard to match them up.",
+        "fix":  "Return the same form as inspection: `full = dim.FullName; full_name = full.rsplit(\u0027@\u0027, 1)[0] if full.count(\u0027@\u0027) \u003e= 2 else full`, and use it in the result and in the driven-dimension error message."
+    },
+    {
+        "file":  "solidworks_mcp/tools/assembly.py",
+        "line":  468,
+        "severity":  "low",
+        "problem":  "In sw_move_component, x/y/z/rx/ry/rz default to 0.0 and the placement is absolute. A call that only means to rotate, e.g. sw_move_component(\u0027Pin-1\u0027, rz=90), also moves the component\u0027s origin to the assembly origin. The parameter defaults do not make this clear.",
+        "fix":  "Type x/y/z as `float | None = None`. When one is None, fill it from the current Transform2.ArrayData[9:12]. Say in the docstring that omitted coordinates keep the current position. Optionally, add a relative=True mode."
+    },
+    {
+        "file":  "solidworks_mcp/tools/drawing.py",
+        "line":  24,
+        "severity":  "low",
+        "problem":  "Paper-size names differ between modules. sw_new_document(paper_size=...) (documents.py:22) uses \u0027A4_portrait\u0027, \u0027A_portrait\u0027 and includes \u0027E\u0027 and \u0027custom\u0027. sw_create_drawing and sw_set_sheet use a parameter named `paper` with \u0027A4 portrait\u0027 and \u0027A portrait\u0027 (spaces), and do not offer \u0027E\u0027 even though _PAPER defines it. A value valid in one tool fails validation in the other.",
+        "fix":  "Use one Literal shared by both modules, e.g. \u0027A4_portrait\u0027 / \u0027A_portrait\u0027 plus \u0027E\u0027, and one parameter name (`paper`). Map the old spellings internally if backwards compatibility matters."
+    },
+    {
+        "file":  "solidworks_mcp/swcom.py",
+        "line":  282,
+        "severity":  "low",
+        "problem":  "When swcom.select fails on a coordinate pick, the error prints the point in metres (\u0027at (0.01, 0.02, 0.0) m\u0027), but every caller passes mm (assembly._select_entity converts mm to m before calling it). It also always says \u0027Check the name with sw_get_feature_tree\u0027, which does not help when picking a face or edge by point. Through sw_add_mate, Claude sees coordinates 1000x smaller than the ones it sent.",
+        "fix":  "Format the coordinates as mm (`x / MM`) and label them \u0027mm\u0027. Give a type-specific hint: for name==\u0027\u0027 say \u0027no FACE/EDGE under that point in the current view; use a point on visible geometry\u0027; for named entities keep the sw_get_feature_tree hint. (swcom.py belongs to its owner, so this needs the owner\u0027s approval.)"
+    },
+    {
+        "file":  "solidworks_mcp/tools/features.py",
+        "line":  373,
+        "severity":  "low",
+        "problem":  "In sw_extrude, `depth` has no default, so Claude must pass it even for through_all and up_to_next, where it is ignored. sw_cut_extrude makes depth optional (`float | None = None`). The two extrude tools therefore have different signatures for the same idea, and a call like sw_extrude(end_condition=\u0027through_all\u0027) fails schema validation.",
+        "fix":  "Declare `depth: Annotated[float | None, Field(gt=0, ...)] = None`. Keep the existing check that depth is required for blind and mid_plane, matching sw_cut_extrude."
+    },
+    {
+        "file":  "solidworks_mcp/tools/assembly.py",
+        "line":  304,
+        "severity":  "low",
+        "problem":  "In sw_add_mate, entity_type1/entity_type2 default to \u0027PLANE\u0027 and are free strings, not a Literal. A call with entity1_point (and no name) that does not also set entity_type1=\u0027FACE\u0027 tries to select a PLANE at that point. It fails with a misleading \u0027Could not select PLANE \u0027\u0027\u0027 error.",
+        "fix":  "When the name is empty and a point is given, default the type to \u0027FACE\u0027 (make the type `... | None = None`, resolving to PLANE for names and FACE for points). Use Literal[\u0027PLANE\u0027,\u0027FACE\u0027,\u0027AXIS\u0027,\u0027EDGE\u0027,\u0027VERTEX\u0027,\u0027EXTSKETCHPOINT\u0027,\u0027EXTSKETCHSEGMENT\u0027,\u0027COMPONENT\u0027] so the allowed values show in the schema."
+    },
+    {
+        "file":  "solidworks_mcp/tools/documents.py",
+        "line":  337,
+        "severity":  "low",
+        "problem":  "sw_open_document accepts only native files, and the docstring sends STEP/IGES/Parasolid import to sw_run_python. Importing a vendor STEP file is a very common starting point, and Claude would have to discover ISldWorks.LoadFile4 or OpenDoc6 with import options on its own.",
+        "fix":  "Accept .step/.stp/.igs/.iges/.x_t/.x_b in sw_open_document via ISldWorks.LoadFile4(path, \u0027\u0027, None, errors), wrapping the result with typed(...,\u0027IModelDoc2\u0027) and decoding errors with _LOAD_ERRORS. Return the new part\u0027s title so Claude can then use sw_save_as(.sldprt)."
+    },
+    {
+        "file":  "solidworks_mcp/swcom.py",
+        "line":  226,
+        "severity":  "high",
+        "problem":  "doc_by_name() falls back to a lenient scan of open_documents() and returns the FIRST document whose title, path, file name or stem matches. A part and its drawing often share a stem: sw_create_drawing names the drawing after its model (\u0027bracket - Sheet1\u0027), and saving it the obvious way gives bracket.SLDDRW. In that case doc=\u0027bracket\u0027 resolves to whichever of bracket.SLDPRT and bracket.SLDDRW comes first in GetFirstDocument order. The scan also includes invisible reference documents, and title.split(\u0027.\u0027)[0] lets \u0027v1\u0027 match \u0027v1.2 bracket.SLDPRT\u0027. Every tool that takes doc relies on this lookup. Concrete failure: sw_close_document(doc=\u0027bracket\u0027, save=False) can close and discard the drawing instead of the part. sw_set_custom_property, sw_save_as and sw_set_dimension can likewise hit the wrong file. Only drawing._drawing has its own disambiguation.",
+        "fix":  "Collect every candidate instead of breaking on the first match. Rank exact path, then exact title, then file name, then stem or drawing base title. Prefer visible documents over invisible ones. If more than one candidate remains at the best rank, raise SolidWorksError listing their titles and paths and asking for the full path or exact title. Drop the title.split(\u0027.\u0027)[0] rule, or apply it only when the remainder is a known SolidWorks extension."
+    },
+    {
+        "file":  "solidworks_mcp/tools/documents.py",
+        "line":  432,
+        "severity":  "medium",
+        "problem":  "sw_close_document defaults to doc=None (the active document) and save=False. Closing a dirty document with no explicit target therefore silently discards its unsaved changes. Whatever window the user or another client last activated is the one that gets closed. The same active-document default caused the reported incident: sw_save_as(doc=None) saved and renamed another agent\u0027s unsaved assembly to AsmTest (lines 367-385; a native save without as_copy renames the open document).",
+        "fix":  "For the destructive or identity-changing tools (sw_close_document, sw_save_as with a native extension and as_copy=False, sw_close_all), make doc required, or refuse doc=None when the active document is dirty. In sw_close_document, add discard_changes: bool = False and raise (\u0027X has unsaved changes; pass save=true or discard_changes=true\u0027) when the document is dirty and neither is set."
+    },
+    {
+        "file":  "solidworks_mcp/tools/documents.py",
+        "line":  396,
+        "severity":  "medium",
+        "problem":  "sw_save_as overwrites any existing file at the target path without asking (\u0027existing files are overwritten\u0027). It reads before = mtime and then calls SaveAs regardless. One wrong path from the model, such as a project folder that already holds bracket.SLDPRT, irrecoverably replaces the user\u0027s file. This includes a part file that an open assembly references but has not loaded.",
+        "fix":  "Add overwrite: Annotated[bool, Field(description=\u0027Replace an existing file\u0027)] = False. If target.exists() and not overwrite, raise SolidWorksError naming the file and saying to pass overwrite=true or pick another path. Also refuse when the target path equals GetPathName() of another open document."
+    },
+    {
+        "file":  "solidworks_mcp/swcom.py",
+        "line":  74,
+        "severity":  "medium",
+        "problem":  "run_com/sw_tool wait on the single COM thread with no timeout and no way to detect a dialog. If any call blocks on a modal dialog, every later tool call queues behind it forever and the client only sees hangs. Examples: a MsgBox in sw_run_macro, an API in sw_run_python that opens UI, a missing-reference or \u0027file not found\u0027 prompt on SetSuppression2 or resolve, or a license or recovery dialog during launch. A cancelled call does not free the thread either, because the running job keeps going.",
+        "fix":  "In the sw_tool wrapper, await asyncio.wait_for(asyncio.shield(fut), timeout) with a generous timeout (for example 120 s, longer for rebuild-heavy tools). On timeout, list the visible #32770 or modal windows owned by sw.GetProcessID() (reuse _VbaDialogGuard._dialogs without the title filter) and raise a ToolError naming the dialog title and text so the model can ask the user to close it. Keep a \u0027busy since / blocked by\u0027 flag so later calls fail fast with the same message instead of queueing silently."
+    },
+    {
+        "file":  "solidworks_mcp/swcom.py",
+        "line":  189,
+        "severity":  "medium",
+        "problem":  "app() defaults to launch=True. active_doc() and doc_by_name() call it, so every tool except sw_status silently starts SolidWorks through Dispatch(PROGID) when it is not reachable, including read-only tools like sw_list_documents. This relaunches SolidWorks after the user deliberately closed it. A cold start can then block the COM thread for minutes on license, Document Recovery or \u0027what\u0027s new\u0027 dialogs. If SolidWorks runs at a different integrity level (elevated), GetActiveObject fails and a second instance is spawned.",
+        "fix":  "Change the default to app(launch=False) and pass launch=True only from sw_connect. The resulting SolidWorksError already tells the model to call sw_connect(launch=True)."
+    },
+    {
+        "file":  "solidworks_mcp/tools/drawing.py",
+        "line":  664,
+        "severity":  "medium",
+        "problem":  "When sw_set_sheet(paper=...) changes the paper size of a sheet that has any format, it silently replaces that format with SolidWorks\u0027 stock ISO or landscape format (_standard_format). _setup_sheet then passes RemoveModifiedNotes=True because the format path changed (line 227). On a user\u0027s drawing with a company title block, this throws away the custom border and title block and deletes edited title-block notes. Nothing in the result says this happened. sw_create_drawing has the same swap at line 412, but only on a brand-new drawing, so it does no harm there.",
+        "fix":  "In sw_set_sheet, keep the current format unless sheet_format is given explicitly. If the old format clearly does not fit the new paper, raise or warn (\u0027sheet has format X; pass sheet_format=\u003cpath\u003e or \"none\"\u0027), and do not auto-substitute a stock format. Pass RemoveModifiedNotes=True only when the caller explicitly changes the format, and report the old and new format in the result."
+    },
+    {
+        "file":  "solidworks_mcp/tools/sketch.py",
+        "line":  374,
+        "severity":  "low",
+        "problem":  "Two sketch tools leave state behind after an error. (1) In _draw, sw_sketch_polyline creates its lines one by one. If any CreateLine returns None, the tool raises \u0027did not create the polyline\u0027, but the lines already created stay in the sketch without being reported. A retry then duplicates geometry. (2) In sw_add_dimension (lines 779-782), when SetSystemValue3 does not return swSetValue_Successful, it raises but leaves the new driving dimension in the sketch at its old value.",
+        "fix":  "(1) In _draw, when some items are None, select the non-None ones (_cast(i, \u0027ISketchSegment\u0027).Select4(True, None)), call doc.EditDelete(), then raise, or list the created entity names in the error. (2) On a failed SetSystemValue3, delete the dimension the same way the driven-dimension branch does (disp.GetAnnotation().Select2 then EditDelete) before raising."
+    },
+    {
+        "file":  "solidworks_mcp/tools/assembly.py",
+        "line":  507,
+        "severity":  "low",
+        "problem":  "sw_check_interference sets TreatCoincidenceAsInterference and IncludeMultibodyPartInterferences on the IInterferenceDetectionMgr outside the try/finally that calls idm.Done(). If either property put raises a COM error, Done() never runs. SolidWorks would then be left in interference-detection mode with its PropertyManager open, which blocks later commands.",
+        "fix":  "Move the two property assignments inside the try block, so that once idm is obtained Done() always runs."
+    },
+    {
+        "file":  "solidworks_mcp/tools/documents.py",
+        "line":  496,
+        "severity":  "low",
+        "problem":  "In sw_close_all(save=True), only visible documents are saved. When nothing is kept, CloseAllDocuments(True) then unloads every hidden reference document regardless of its save flag. A hidden part that is dirty while its visible parent assembly is not (so _save/SaveReferenced never runs) is discarded even though save=true, and it is missing from unsaved_changes_discarded. Separately, closed.append(title) runs whether or not CloseDoc(title) succeeded. Drawings titled \u0027X - Sheet1\u0027 have no path fallback here, unlike sw_close_document.",
+        "fix":  "Before calling CloseAllDocuments, scan open_documents() for invisible documents with GetSaveFlag(). When save=True, save them with _save. Otherwise add them to unsaved_changes_discarded. After each CloseDoc, check whether the document is still open (and fall back to CloseDoc(path) as sw_close_document does) before appending it to closed."
+    },
+    {
+        "file":  "solidworks_mcp/tools/inspection.py",
+        "line":  441,
+        "severity":  "low",
+        "problem":  "sw_set_dimension, and likewise sw_add_equation at line 629, apply the change and then rebuild. If the rebuild fails, for example because the new value makes a feature fail, the model is left in its broken state with only rebuilt=false in the result. Nothing is rolled back, so a single bad value can leave rebuild errors across the user\u0027s part.",
+        "fix":  "If EditRebuild3 returns False, set the dimension back to old with SetSystemValue3 and rebuild again, then raise SolidWorksError that names the failing features (reuse documents._rebuild_problems logic in a private helper). Do this unless a keep_on_error=True flag is passed. For sw_add_equation, delete the added row (mgr.Delete(idx)) on a failed rebuild."
+    },
+    {
+        "file":  "tests/mcp_call.py",
+        "line":  59,
+        "severity":  "low",
+        "problem":  "In --script mode, later steps keep running after a step returns isError. This is how the reported incident happened: sw_new_document(assembly) failed, and the next step, sw_save_as with no doc, then saved and renamed whatever document was active (another agent\u0027s assembly), and later steps inserted components into it.",
+        "fix":  "Stop the script at the first error by default (break after failed |= err when err is set), with an opt-in --keep-going flag. Test scripts should also pass doc=\u003ctitle returned by sw_new_document\u003e explicitly on every step."
+    },
+    {
+        "file":  "solidworks_mcp/tools/features.py",
+        "line":  404,
+        "severity":  "medium",
+        "problem":  "sw_extrude sends draft_outward straight into Ddir1/Ddir2 of FeatureExtrusion2 and FeatureExtrusionThin2. In the SolidWorks API docs, Ddir1/Ddir2 = True means draft INWARD and False means outward. So the default (draft_outward=False) produces an outward draft, and draft_outward=True produces an inward one. Any extrude with draft_angle \u003e 0 tapers the wrong way and no error is raised. No live test exercised draft. This finding comes from the API documentation\u0027s parameter meaning; the arg count and order match makepy (23 and 30 args).",
+        "fix":  "In the `common` tuple, pass `not draft_outward` for Ddir1 and Ddir2: `..., draft, draft and two, not draft_outward, not draft_outward, ang, ...`. Check once live (draft_angle=5 on a box; compare the top and bottom face areas from sw_list_faces_edges)."
+    },
+    {
+        "file":  "solidworks_mcp/swcom.py",
+        "line":  253,
+        "severity":  "medium",
+        "problem":  "swcom.activate calls ActivateDoc3 with doc.GetTitle(). For a drawing, the title includes the active sheet (\"Draw1 - Sheet1\"). drawing._activate (drawing.py:98) exists because that title does not reliably resolve: it tries GetPathName(), then the title, then title.split(\u0027 - \u0027)[0]. swcom.activate has no such fallback. When ActivateDoc3 sets swGenericActivateError, it raises SolidWorksError. Every caller that passes doc=\u003cdrawing\u003e while another document is active is exposed: documents._activate (sw_activate_document, and sw_save_as to .pdf/.jpg/.tif, which activates first), view._target (sw_screenshot, sw_zoom_to_fit, sw_set_display_mode, sw_hide_show), sketch._target and assembly._assembly. documents._activate only catches the case where the doc did become active, so the call fails. This is inferred from the drawing module\u0027s workaround, not observed live in these modules.",
+        "fix":  "Make swcom.activate try names in turn, like drawing._activate: `for name in dict.fromkeys(n for n in (doc.GetPathName(), doc.GetTitle(), doc.GetTitle().rsplit(\u0027 - \u0027, 1)[0]) if n): _d, errors = app().ActivateDoc3(name, False, C.swDontRebuildActiveDoc, 0)`. Accept the first result where the active doc\u0027s key (path or title) matches the target, and raise only if none match. Then drawing._activate can simply delegate to it."
+    },
+    {
+        "file":  "solidworks_mcp/tools/inspection.py",
+        "line":  754,
+        "severity":  "low",
+        "problem":  "_describe_edge (used by sw_get_selection) computes the length as curve.GetLength3(UMinValue, UMaxValue) from the edge\u0027s ICurveParamData. features._edge_info (features.py:332-333) documents, and works around, the fact that SolidWorks reports a full-circle edge with an empty parameter range (UMin == UMax). inspection has no such workaround, so a selected full circular edge (e.g. a hole rim) is reported with length_mm = 0.",
+        "fix":  "Mirror the features logic: `u0, u1 = params.UMinValue, params.UMaxValue; if curve.IsCircle() and math.dist(params.StartPoint[:3], params.EndPoint[:3]) \u003c 1e-9 and abs(u1 - u0) \u003c 1e-12: u1 = u0 + 2 * math.pi`, then call GetLength3(u0, u1). Or use 2*pi*CircleParams[6] for closed circles."
+    }
+]

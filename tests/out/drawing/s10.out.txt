@@ -1,0 +1,140 @@
+﻿=== [0] sw_create_drawing {"model_path": "dwg_block", "paper": "A4", "views": "3_plus_iso", "projection": "first_angle", "scale": 0.5, "insert_dimensions": false} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A4",
+    "size_mm": [
+      297.0,
+      210.0
+    ],
+    "scale": "1:2",
+    "projection": "first_angle",
+    "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a4 - landscape.slddrt"
+  },
+  "views": {
+    "front": "Drawing View1",
+    "top": "Drawing View2",
+    "side": "Drawing View3",
+    "iso": "Drawing View4"
+  },
+  "dimensions_inserted": 0,
+  "next": "The drawing is unsaved: save it with sw_save_as (path ending .SLDDRW) and export a PDF with sw_save_as (path ending .PDF). Check the layout with sw_screenshot.",
+  "warnings": [
+    "The views do not fit the A4 sheet at 1:2: use a smaller scale or larger paper (sw_set_sheet), then sw_move_drawing_view."
+  ]
+}
+=== [1] sw_list_drawing_views {"doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "path": null,
+  "active_sheet": "Sheet1",
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "paper": "A4",
+      "size_mm": [
+        297.0,
+        210.0
+      ],
+      "scale": "1:2",
+      "projection": "first_angle",
+      "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a4 - landscape.slddrt",
+      "views": [
+        {
+          "name": "Drawing View1",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Front",
+          "scale": "1:2",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            89.55,
+            209.24
+          ],
+          "size_mm": [
+            68.4,
+            38.4
+          ],
+          "outline_mm": [
+            55.35,
+            190.04,
+            123.75,
+            228.44
+          ]
+        },
+        {
+          "name": "Drawing View2",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:2",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            89.55,
+            122.27
+          ],
+          "size_mm": [
+            68.4,
+            18.4
+          ],
+          "outline_mm": [
+            55.35,
+            113.07,
+            123.75,
+            131.47
+          ]
+        },
+        {
+          "name": "Drawing View3",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:2",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            187.95,
+            209.24
+          ],
+          "size_mm": [
+            18.4,
+            38.4
+          ],
+          "outline_mm": [
+            178.75,
+            190.04,
+            197.15,
+            228.44
+          ]
+        },
+        {
+          "name": "Drawing View4",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Isometric",
+          "scale": "1:1",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            187.95,
+            122.27
+          ],
+          "size_mm": [
+            107.39,
+            114.54
+          ],
+          "outline_mm": [
+            134.25,
+            65.0,
+            241.65,
+            179.54
+          ]
+        }
+      ]
+    }
+  ]
+}

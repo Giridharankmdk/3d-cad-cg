@@ -1,0 +1,5 @@
+[
+  ["sw_create_drawing", {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT", "paper": "A3", "views": "3_plus_iso", "insert_dimensions": true}],
+  ["sw_list_drawing_views", {}],
+  ["sw_screenshot", {}]
+]

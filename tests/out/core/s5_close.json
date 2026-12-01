@@ -1,0 +1,8 @@
+[
+ ["sw_open_document", {"path": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDASM"}],
+ ["sw_create_drawing", {"model_path": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDPRT", "views": "front_only", "insert_dimensions": false}],
+ ["sw_list_documents", {}, "always"],
+ ["sw_open_document", {"path": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDPRT"}],
+ ["sw_close_document", {"doc": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDASM"}, "always"],
+ ["sw_list_documents", {}, "always"]
+]

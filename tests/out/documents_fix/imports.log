@@ -1,0 +1,161 @@
+﻿=== [0] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.step"} -> ok
+{
+  "title": "df_box.SLDPRT",
+  "path": null,
+  "type": "part",
+  "dirty": true,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": [],
+  "imported_from": "STEP"
+}
+=== [1] sw_run_python {"code": "\nbodies = typed(doc, \"IPartDoc\").GetBodies2(-1, True) if doc.GetType() == 1 else None\nmp = typed(typed(doc.Extension, \"IModelDocExtension\").CreateMassProperty(), \"IMassProperty\")\nresult = {\"title\": doc.GetTitle(), \"bodies\": [typed(b, \"IBody2\").GetType() for b in (bodies or ())],\n          \"mass_kg\": mp.Mass if mp else None, \"vol_mm3\": mp.Volume * 1e9 if mp else None,\n          \"asm_tpl_pref\": sw.GetUserPreferenceStringValue(C.swDefaultTemplateAssembly)}\n", "doc": "df_box.SLDPRT"} -> ok
+{
+  "stdout": "",
+  "result": {
+    "title": "df_box.SLDPRT",
+    "bodies": [
+      0
+    ],
+    "mass_kg": 0.03,
+    "vol_mm3": 29999.999999999996,
+    "asm_tpl_pref": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"
+  },
+  "error": null
+}
+=== [2] sw_close_document {"doc": "df_box.SLDPRT", "discard_changes": true} -> ok
+{
+  "closed": "df_box.SLDPRT",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+=== [3] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.igs"} -> ok
+{
+  "title": "df_box.SLDPRT",
+  "path": null,
+  "type": "part",
+  "dirty": true,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": [],
+  "imported_from": "IGES"
+}
+=== [4] sw_run_python {"code": "\nbodies = typed(doc, \"IPartDoc\").GetBodies2(-1, True) if doc.GetType() == 1 else None\nmp = typed(typed(doc.Extension, \"IModelDocExtension\").CreateMassProperty(), \"IMassProperty\")\nresult = {\"title\": doc.GetTitle(), \"bodies\": [typed(b, \"IBody2\").GetType() for b in (bodies or ())],\n          \"mass_kg\": mp.Mass if mp else None, \"vol_mm3\": mp.Volume * 1e9 if mp else None,\n          \"asm_tpl_pref\": sw.GetUserPreferenceStringValue(C.swDefaultTemplateAssembly)}\n", "doc": "df_box.SLDPRT"} -> ok
+{
+  "stdout": "",
+  "result": {
+    "title": "df_box.SLDPRT",
+    "bodies": [
+      0
+    ],
+    "mass_kg": 0.03,
+    "vol_mm3": 29999.999999999996,
+    "asm_tpl_pref": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"
+  },
+  "error": null
+}
+=== [5] sw_close_document {"doc": "df_box.SLDPRT", "discard_changes": true} -> ok
+{
+  "closed": "df_box.SLDPRT",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+=== [6] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.x_t"} -> ok
+{
+  "title": "df_box.sldprt",
+  "path": null,
+  "type": "part",
+  "dirty": true,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": [],
+  "imported_from": "Parasolid"
+}
+=== [7] sw_run_python {"code": "\nbodies = typed(doc, \"IPartDoc\").GetBodies2(-1, True) if doc.GetType() == 1 else None\nmp = typed(typed(doc.Extension, \"IModelDocExtension\").CreateMassProperty(), \"IMassProperty\")\nresult = {\"title\": doc.GetTitle(), \"bodies\": [typed(b, \"IBody2\").GetType() for b in (bodies or ())],\n          \"mass_kg\": mp.Mass if mp else None, \"vol_mm3\": mp.Volume * 1e9 if mp else None,\n          \"asm_tpl_pref\": sw.GetUserPreferenceStringValue(C.swDefaultTemplateAssembly)}\n", "doc": "df_box.sldprt"} -> ok
+{
+  "stdout": "",
+  "result": {
+    "title": "df_box.sldprt",
+    "bodies": [
+      0
+    ],
+    "mass_kg": 0.03,
+    "vol_mm3": 29999.999999999996,
+    "asm_tpl_pref": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"
+  },
+  "error": null
+}
+=== [8] sw_close_document {"doc": "df_box.sldprt", "discard_changes": true} -> ok
+{
+  "closed": "df_box.sldprt",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+=== [9] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.x_b"} -> ok
+{
+  "title": "df_box.sldprt",
+  "path": null,
+  "type": "part",
+  "dirty": true,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": [],
+  "imported_from": "Parasolid"
+}
+=== [10] sw_run_python {"code": "\nbodies = typed(doc, \"IPartDoc\").GetBodies2(-1, True) if doc.GetType() == 1 else None\nmp = typed(typed(doc.Extension, \"IModelDocExtension\").CreateMassProperty(), \"IMassProperty\")\nresult = {\"title\": doc.GetTitle(), \"bodies\": [typed(b, \"IBody2\").GetType() for b in (bodies or ())],\n          \"mass_kg\": mp.Mass if mp else None, \"vol_mm3\": mp.Volume * 1e9 if mp else None,\n          \"asm_tpl_pref\": sw.GetUserPreferenceStringValue(C.swDefaultTemplateAssembly)}\n", "doc": "df_box.sldprt"} -> ok
+{
+  "stdout": "",
+  "result": {
+    "title": "df_box.sldprt",
+    "bodies": [
+      0
+    ],
+    "mass_kg": 0.03,
+    "vol_mm3": 29999.999999999996,
+    "asm_tpl_pref": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"
+  },
+  "error": null
+}
+=== [11] sw_close_document {"doc": "df_box.sldprt", "discard_changes": true} -> ok
+{
+  "closed": "df_box.sldprt",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+=== [12] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.step", "read_only": true} -> ERROR (expected)
+Error executing tool sw_open_document: read_only/configuration apply to native files only, not to a STEP import.
+=== [13] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.dxf"} -> ERROR (expected)
+Error executing tool sw_open_document: Can open native .sldprt/.sldasm/.slddrw files or import .step, .stp, .igs, .iges, .x_t, .x_b; got .dxf.
+=== [14] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\missing.step"} -> ERROR (expected)
+Error executing tool sw_open_document: File not found: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\documents_fix\missing.step
+=== [15] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+
+FAILURES: none

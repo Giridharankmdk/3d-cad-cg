@@ -1,0 +1,16 @@
+[
+  ["sw_open_document", {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_get_feature_tree", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT", "include_sketches": false}],
+  ["sw_get_material", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_get_mass_properties", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_get_bounding_box", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_list_dimensions", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_list_configurations", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_set_dimension", {"full_name": "D1@Boss-Extrude1", "value": 35, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_get_mass_properties", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_set_dimension", {"full_name": "D1@Nope", "value": 35, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_get_custom_properties", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_get_equations", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_get_selection", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}],
+  ["sw_close_document", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"}]
+]

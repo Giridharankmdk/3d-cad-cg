@@ -1,0 +1,9 @@
+[
+  ["sw_status", {}],
+  ["sw_hide_show", {"item": "all_annotations", "visible": false, "doc": "view_box.SLDDRW"}],
+  ["sw_hide_show", {"item": "all_annotations", "visible": true, "doc": "view_box.SLDDRW"}],
+  ["sw_hide_show", {"item": "planes", "visible": false, "doc": "view_box"}],
+  ["sw_hide_show", {"item": "planes", "visible": true, "doc": "view_box"}],
+  ["sw_set_display_mode", {"mode": "hidden_lines_removed", "doc": "view_box.SLDDRW"}],
+  ["sw_status", {}]
+]

@@ -1,0 +1,8 @@
+[
+  ["sw_extrude", {"depth": 20, "sketch": "Sketch1", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection_fix\\fix_dim.SLDPRT"}],
+  ["sw_fillet", {"radius": 5, "edge_points": [[0, 30, 20]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection_fix\\fix_dim.SLDPRT"}],
+  ["sw_list_dimensions", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection_fix\\fix_dim.SLDPRT"}],
+  ["sw_set_dimension", {"full_name": "D1@Fillet1", "value": 50, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection_fix\\fix_dim.SLDPRT"}],
+  ["sw_get_feature_tree", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection_fix\\fix_dim.SLDPRT", "include_sketches": false}],
+  ["sw_rebuild", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection_fix\\fix_dim.SLDPRT"}]
+]

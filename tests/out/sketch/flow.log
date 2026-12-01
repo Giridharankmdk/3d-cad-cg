@@ -1,0 +1,1243 @@
+﻿=== new part Part46
+=== [0] sw_set_view {"orientation": "front", "doc": "Part46"} -> ok
+{
+  "document": "Part46",
+  "orientation": "front",
+  "zoomed_to_fit": true
+}
+=== [1] sw_sketch_line {"x1": 0, "y1": 0, "x2": 10, "y2": 0, "doc": "Part46"} -> ERROR
+Error executing tool sw_sketch_line: No sketch is open for editing in 'Part46'. Call sw_create_sketch or sw_edit_sketch first.
+=== [2] sw_create_sketch {"plane": "Nope Plane", "doc": "Part46"} -> ERROR
+Error executing tool sw_create_sketch: Could not select PLANE 'Nope Plane'. Check the name with sw_list_features / sw_get_feature_tree.
+=== [3] sw_create_sketch {"plane": "Top Plane", "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== [4] sw_create_sketch {"plane": "Front Plane", "doc": "Part46"} -> ERROR
+Error executing tool sw_create_sketch: Sketch 'Sketch1' is still open. Close it with sw_close_sketch first.
+=== [5] sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 100, "height": 60, "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        -50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        30.0
+      ],
+      "end": [
+        50.0,
+        30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        30.0
+      ],
+      "length": 116.619038
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -50.0,
+        30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 116.619038
+    }
+  ]
+}
+=== [6] sw_sketch_circle {"cx": 30, "cy": 20, "radius": 10, "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        30.0,
+        20.0
+      ],
+      "radius": 10.0
+    }
+  ]
+}
+=== [7] sw_add_dimension {"entity_point": [0, 0], "entity_kind": "point", "second_point": [30, 20], "second_kind": "point", "text_point": [15, 45], "orientation": "horizontal", "value": 35, "doc": "Part46"} -> ok
+{
+  "name": "D1",
+  "full_name": "D1@Sketch1@Part46.Part",
+  "kind": "linear",
+  "value": 35.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "point [0.0, 0.0]",
+    "point [30.0, 20.0]"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [8] sw_add_dimension {"entity_point": [0, 0], "entity_kind": "point", "second_point": [35, 20], "second_kind": "point", "text_point": [60, 10], "orientation": "vertical", "value": 15, "doc": "Part46"} -> ok
+{
+  "name": "D2",
+  "full_name": "D2@Sketch1@Part46.Part",
+  "kind": "linear",
+  "value": 15.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "point [0.0, 0.0]",
+    "point [35.0, 20.0]"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [9] sw_add_dimension {"entity_point": [45, 15], "text_point": [60, 30], "value": 24, "doc": "Part46"} -> ok
+{
+  "name": "D3",
+  "full_name": "D3@Sketch1@Part46.Part",
+  "kind": "linear",
+  "value": 24.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Arc1"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [10] sw_add_dimension {"entity_point": [0, -30], "text_point": [0, -45], "value": 100, "doc": "Part46"} -> ok
+{
+  "name": "D4",
+  "full_name": "D4@Sketch1@Part46.Part",
+  "kind": "linear",
+  "value": 100.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Line1"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [11] sw_add_dimension {"entity_point": [-50, 0], "text_point": [-65, 0], "value": 60, "doc": "Part46"} -> ok
+{
+  "name": "D5",
+  "full_name": "D5@Sketch1@Part46.Part",
+  "kind": "linear",
+  "value": 60.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Line2"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [12] sw_add_sketch_relation {"relation": "coincident", "points": [[0, 0], [0, 0]], "kinds": ["point", "origin"], "doc": "Part46"} -> ok
+{
+  "relation": "coincident",
+  "id": "sgCOINCIDENT",
+  "picked": [
+    "point [0.0, 0.0]",
+    "origin"
+  ],
+  "relations": 12,
+  "sketch": "Sketch1",
+  "status": "fully_defined"
+}
+=== [13] sw_get_sketch_info {"doc": "Part46"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 7,
+  "status": "fully_defined",
+  "fully_defined": true,
+  "contours": {
+    "closed": 2,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "editing": true,
+  "plane": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        35.0,
+        15.0
+      ],
+      "radius": 12.0
+    },
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        -50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        30.0
+      ],
+      "end": [
+        50.0,
+        30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        30.0
+      ],
+      "length": 116.619038
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -50.0,
+        30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 116.619038
+    }
+  ],
+  "points": [
+    [
+      0.0,
+      0.0
+    ]
+  ]
+}
+=== [14] sw_add_dimension {"entity_point": [0, 30], "text_point": [0, 45], "value": 120, "doc": "Part46"} -> ERROR
+Error executing tool sw_add_dimension: D6@Sketch1@Part46.Part would be a driven (reference) dimension because the sketch is already constrained there (it was removed again). Remove the conflicting dimension/relation first, or omit value to add a reference dimension.
+=== [15] sw_list_dimensions {"doc": "Part46"} -> ok
+{
+  "document": "Part46",
+  "count": 5,
+  "dimensions": [
+    {
+      "full_name": "D1@Sketch1",
+      "value": 35.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D2@Sketch1",
+      "value": 15.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D3@Sketch1",
+      "value": 24.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "radial"
+    },
+    {
+      "full_name": "D4@Sketch1",
+      "value": 100.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D5@Sketch1",
+      "value": 60.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    }
+  ]
+}
+=== [16] sw_close_sketch {"doc": "Part46"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 7,
+  "status": "fully_defined",
+  "fully_defined": true,
+  "contours": {
+    "closed": 2,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== [17] sw_extrude {"depth": 10, "sketch": "Sketch1", "doc": "Part46"} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== [18] sw_get_mass_properties {"doc": "Part46"} -> ok
+{
+  "document": "Part46",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.0000554761,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.0554761,
+  "mass_g": 55.4761,
+  "volume_mm3": 55476.1066,
+  "surface_area_mm2": 15049.2036,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -2.854135,
+    5.0,
+    1.223201
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": false
+}
+=== [19] sw_create_sketch {"face_point": [-30, 0, 10], "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch2",
+  "on": "face at [-30.0, 0.0, 10.0] mm",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "normal": [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  },
+  "face_point_in_sketch": [
+    -30.0,
+    10.0
+  ]
+}
+=== [20] sw_sketch_polygon {"cx": -30, "cy": 0, "radius": 8, "sides": 6, "inscribed": false, "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -22.0,
+        4.618802
+      ],
+      "end": [
+        -30.0,
+        9.237604
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -30.0,
+        9.237604
+      ],
+      "end": [
+        -38.0,
+        4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -38.0,
+        4.618802
+      ],
+      "end": [
+        -38.0,
+        -4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -38.0,
+        -4.618802
+      ],
+      "end": [
+        -30.0,
+        -9.237604
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -30.0,
+        -9.237604
+      ],
+      "end": [
+        -22.0,
+        -4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -22.0,
+        -4.618802
+      ],
+      "end": [
+        -22.0,
+        4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": true,
+      "center": [
+        -30.0,
+        0.0
+      ],
+      "radius": 8.0
+    }
+  ]
+}
+=== [21] sw_get_sketch_info {"doc": "Part46"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 7,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "editing": true,
+  "plane": "planar face",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "normal": [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": true,
+      "center": [
+        -30.0,
+        0.0
+      ],
+      "radius": 8.0
+    },
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -22.0,
+        4.618802
+      ],
+      "end": [
+        -30.0,
+        9.237604
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -30.0,
+        9.237604
+      ],
+      "end": [
+        -38.0,
+        4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -38.0,
+        4.618802
+      ],
+      "end": [
+        -38.0,
+        -4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -38.0,
+        -4.618802
+      ],
+      "end": [
+        -30.0,
+        -9.237604
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -30.0,
+        -9.237604
+      ],
+      "end": [
+        -22.0,
+        -4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -22.0,
+        -4.618802
+      ],
+      "end": [
+        -22.0,
+        4.618802
+      ],
+      "length": 9.237604
+    }
+  ],
+  "points": []
+}
+=== [22] sw_close_sketch {"doc": "Part46"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 7,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== [23] sw_cut_extrude {"depth": 5, "sketch": "Sketch2", "doc": "Part46"} -> ok
+{
+  "feature": "Cut-Extrude1",
+  "type": "ICE",
+  "sketch": "Sketch2"
+}
+=== [24] sw_get_mass_properties {"doc": "Part46"} -> ok
+{
+  "document": "Part46",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.0000543676,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.0543676,
+  "mass_g": 54.3676,
+  "volume_mm3": 54367.5941,
+  "surface_area_mm2": 15326.3317,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -2.300652,
+    5.050973,
+    1.248141
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": false
+}
+=== [25] sw_edit_sketch {"name": "Sketch99", "doc": "Part46"} -> ERROR
+Error executing tool sw_edit_sketch: No sketch named 'Sketch99' in 'Part46'. Use sw_get_feature_tree to list the sketches.
+=== [26] sw_edit_sketch {"name": "Sketch1", "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 7,
+  "status": "fully_defined",
+  "fully_defined": true,
+  "contours": {
+    "closed": 2,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "plane": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== [27] sw_sketch_point {"x": -20, "y": -10} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        -20.0,
+        -10.0
+      ]
+    }
+  ]
+}
+=== [28] sw_close_sketch {"doc": "Part46"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 7,
+  "status": "fully_defined",
+  "fully_defined": true,
+  "contours": {
+    "closed": 2,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== [29] sw_get_sketch_info {"name": "Sketch99", "doc": "Part46"} -> ERROR
+Error executing tool sw_get_sketch_info: No sketch named 'Sketch99' in 'Part46'. Use sw_get_feature_tree to list the sketches.
+=== [30] sw_get_sketch_info {"name": "Sketch2", "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 7,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "editing": false,
+  "plane": "planar face",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "normal": [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": true,
+      "center": [
+        -30.0,
+        0.0
+      ],
+      "radius": 8.0
+    },
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -22.0,
+        4.618802
+      ],
+      "end": [
+        -30.0,
+        9.237604
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -30.0,
+        9.237604
+      ],
+      "end": [
+        -38.0,
+        4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -38.0,
+        4.618802
+      ],
+      "end": [
+        -38.0,
+        -4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -38.0,
+        -4.618802
+      ],
+      "end": [
+        -30.0,
+        -9.237604
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -30.0,
+        -9.237604
+      ],
+      "end": [
+        -22.0,
+        -4.618802
+      ],
+      "length": 9.237604
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -22.0,
+        -4.618802
+      ],
+      "end": [
+        -22.0,
+        4.618802
+      ],
+      "length": 9.237604
+    }
+  ],
+  "points": []
+}
+=== [31] sw_create_sketch {"plane": "right", "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch3",
+  "on": "Right Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  }
+}
+=== [32] sw_sketch_rectangle {"x1": 20, "y1": 40, "x2": 60, "y2": 70, "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch3",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        40.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        40.0
+      ],
+      "end": [
+        20.0,
+        70.0
+      ],
+      "length": 30.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        70.0
+      ],
+      "end": [
+        60.0,
+        70.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        70.0
+      ],
+      "length": 30.0
+    }
+  ]
+}
+=== [33] sw_sketch_fillet {"x": 60, "y": 70, "radius": 5, "doc": "Part46"} -> ok
+{
+  "sketch": "Sketch3",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        55.0,
+        65.0
+      ],
+      "radius": 5.0,
+      "start": [
+        55.0,
+        70.0
+      ],
+      "end": [
+        60.0,
+        65.0
+      ],
+      "direction": "cw",
+      "length": 7.853982
+    }
+  ]
+}
+=== [34] sw_sketch_fillet {"x": 20, "y": 40, "radius": 50, "doc": "Part46"} -> ERROR
+Error executing tool sw_sketch_fillet: SolidWorks did not create the fillet. Check the coordinates/sizes (zero-length or degenerate geometry is rejected).
+=== [35] sw_get_sketch_info {"doc": "Part46"} -> ok
+{
+  "sketch": "Sketch3",
+  "segments": 5,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "editing": true,
+  "plane": "Right Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        55.0,
+        65.0
+      ],
+      "radius": 5.0,
+      "start": [
+        55.0,
+        70.0
+      ],
+      "end": [
+        60.0,
+        65.0
+      ],
+      "direction": "cw",
+      "length": 7.853982
+    },
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        40.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        40.0
+      ],
+      "end": [
+        20.0,
+        70.0
+      ],
+      "length": 30.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        70.0
+      ],
+      "end": [
+        55.0,
+        70.0
+      ],
+      "length": 35.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        65.0
+      ],
+      "length": 25.0
+    }
+  ],
+  "points": []
+}
+=== [36] sw_screenshot {"doc": "Part46", "orientation": "isometric", "width": 1000, "height": 700} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\sketch\steps_flow_36_sw_screenshot_0.png]
+{
+  "document": "Part46",
+  "type": "part",
+  "orientation": "isometric",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1000,
+    598
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== [37] sw_close_sketch {"doc": "Part46"} -> ok
+{
+  "sketch": "Sketch3",
+  "segments": 5,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== [38] sw_close_sketch {"doc": "Part46"} -> ERROR
+Error executing tool sw_close_sketch: No sketch is open for editing in 'Part46'. Call sw_create_sketch or sw_edit_sketch first.
+=== closed Part46 {
+  "closed": "Part46",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+FAILED STEPS: 8

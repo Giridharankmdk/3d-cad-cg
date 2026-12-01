@@ -1,0 +1,10 @@
+[
+  ["sw_fillet", {"radius": 5, "edge_points": [[0, 10, -30]], "doc": "Part130"}],
+  ["sw_set_material", {"material": "6061 Alloy", "doc": "Part130"}],
+  ["sw_set_custom_property", {"name": "PartNo", "value": "BRK-001", "doc": "Part130"}],
+  ["sw_set_custom_property", {"name": "Description", "value": "Mounting bracket, 120x80x10 base, 60x10x50 wall", "doc": "Part130"}],
+  ["sw_get_custom_properties", {"doc": "Part130"}],
+  ["sw_get_mass_properties", {"doc": "Part130"}],
+  ["sw_get_feature_tree", {"doc": "Part130", "include_sketches": false}],
+  ["sw_rebuild", {"doc": "Part130"}]
+]

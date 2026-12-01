@@ -1,0 +1,9 @@
+[
+  ["sw_move_drawing_view", {"view": "Drawing View1", "x_mm": 95, "y_mm": 105, "doc": "bracket - Sheet1"}],
+  ["sw_move_drawing_view", {"view": "Drawing View2", "y_mm": 205, "doc": "bracket - Sheet1"}],
+  ["sw_move_drawing_view", {"view": "Drawing View3", "x_mm": 220, "doc": "bracket - Sheet1"}],
+  ["sw_move_drawing_view", {"view": "Drawing View4", "x_mm": 335, "y_mm": 200, "scale": 0.5, "doc": "bracket - Sheet1"}],
+  ["sw_add_note", {"text": "MATERIAL: 6061 ALLOY. BREAK SHARP EDGES. UNTOLERANCED DIMS +/-0.2", "x_mm": 20, "y_mm": 40, "doc": "bracket - Sheet1"}],
+  ["sw_list_drawing_views", {"doc": "bracket - Sheet1"}],
+  ["sw_screenshot", {"doc": "bracket - Sheet1"}]
+]

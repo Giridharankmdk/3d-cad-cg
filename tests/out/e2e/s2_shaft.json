@@ -1,0 +1,13 @@
+[
+  ["sw_new_document", {"doc_type": "part"}],
+  ["sw_create_sketch", {"plane": "Front Plane"}],
+  ["sw_sketch_centerline", {"x1": -5, "y1": 0, "x2": 75, "y2": 0}],
+  ["sw_sketch_polyline", {"points": [[0, 0], [0, 10], [40, 10], [40, 4], [70, 4], [70, 0]], "closed": true}],
+  ["sw_get_sketch_info", {}],
+  ["sw_close_sketch", {}],
+  ["sw_revolve", {}],
+  ["sw_set_material", {"material": "AISI 1045 Steel, cold drawn"}],
+  ["sw_get_mass_properties", {}],
+  ["sw_get_bounding_box", {}],
+  ["sw_screenshot", {"orientation": "isometric", "hide_reference_geometry": true}]
+]

@@ -1,0 +1,33 @@
+﻿uv : [10/14/26 10:49:11] INFO     Tool 'sw_add_mate' failed: "Error    server.py:453
+At line:1 char:371
++ ... tegration"; uv run python tests/mcp_call.py --script tests/out/e2e/s4 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/14/26 10:49...  server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             executing tool sw_add_mate: No face               
+                             at [90.0, 93.8298, 35.0126] mm                    
+                             (nearest face is 32.305 mm away).                 
+                             Use sw_list_component_faces_edges                 
+                             for assembly points that lie on each              
+                             component's faces. No edge at [90.0,              
+                             93.8298, 35.0126] mm (nearest edge                
+                             is 32.305 mm away). Use                           
+                             sw_list_component_faces_edges for                 
+                             assembly points that lie on each                  
+                             component's edges."                               
+=== [0] sw_add_mate {"mate_type": "concentric", "entity1": "shaft-1", "entity1_point": [110.0, 96.0151, 30.3477], "entity2": "bracket-1", "entity2_point": [53.6249, 3.3333, 31.6913], "doc": "Assem17"} -> ok
+{
+  "mate": "Concentric1",
+  "type": "concentric",
+  "status": "no_error",
+  "alignment": "anti_aligned",
+  "flipped": false
+}
+=== [1] sw_add_mate {"mate_type": "coincident", "entity1": "shaft-1", "entity1_point": [90.0, 93.8298, 35.0126], "entity2": "bracket-1", "entity2_point": [-9.3788, 10.0, 13.1665], "doc": "Assem17"} -> ERROR
+Error executing tool sw_add_mate: No face at [90.0, 93.8298, 35.0126] mm (nearest face is 32.305 mm away). Use sw_list_component_faces_edges for assembly points that lie on each component's faces. No edge at [90.0, 93.8298, 35.0126] mm (nearest edge is 32.305 mm away). Use sw_list_component_faces_edges for assembly points that lie on each component's edges.
+=== [2] sw_list_components skipped (step [1] failed; use --keep-going)
+=== [3] sw_list_mates skipped (step [1] failed; use --keep-going)
+=== [4] sw_check_interference skipped (step [1] failed; use --keep-going)
+=== [5] sw_get_mass_properties skipped (step [1] failed; use --keep-going)
+=== [6] sw_screenshot skipped (step [1] failed; use --keep-going)

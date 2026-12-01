@@ -1,0 +1,300 @@
+﻿=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part88",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT", "doc": "Part88"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "i_dimtypes",
+  "size_bytes": 23922,
+  "errors": [],
+  "warnings": []
+}
+=== sw_create_sketch {"plane": "Top Plane", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 100, "height": 60, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        -50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        30.0
+   
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== sw_hole {"diameter": 10, "face_point": [25, 20, 0], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "feature": "Hole1",
+  "type": "SketchHole",
+  "center": [
+    25.0,
+    20.0,
+    0.0
+  ]
+}
+=== sw_fillet {"radius": 3, "edge_points": [[-50, 10, -30]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "feature": "Fillet1",
+  "type": "Fillet",
+  "items": 1
+}
+=== sw_create_sketch {"plane": "Front Plane", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "sketch": "Sketch3",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": 0, "cy": 50, "radius": 8, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "sketch": "Sketch3",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        50.0
+      ],
+      "radius": 8.0
+    }
+  ]
+}
+=== sw_add_dimension {"entity_point": [8, 50], "text_point": [20, 60], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "name": "D1",
+  "full_name": "D1@Sketch3@i_dimtypes.Part",
+  "kind": "linear",
+  "value": 16.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Arc1"
+  ],
+  "sketch": "Sketch3",
+  "status": "under_defined"
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "sketch": "Sketch3",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_run_python {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT", "code": "out = []\nf = typed(doc.FirstFeature(), 'IFeature')\nwhile f is not None:\n    subs = [f]\n    s = typed(f.GetFirstSubFeature(), 'IFeature')\n    while s is not None:\n        subs.append(s); s = typed(s.GetNextSubFeature(), 'IFeature')\n    for g in subs:\n        dd = typed(g.GetFirstDisplayDimension(), 'IDisplayDimension')\n        while dd is not None:\n            dm = typed(dd.GetDimension2(0), 'IDimension')\n            out.append([g.Name, dm.Name, dm.FullName, dm.SystemValue, dd.GetType(), dd.Type2, dd.Diametric, dm.GetType()])\n            dd = typed(g.GetNextDisplayDimension(dd), 'IDisplayDimension')\n    f = typed(f.GetNextFeature(), 'IFeature')\nresult = out"} -> ok
+{
+  "stdout": "",
+  "result": [
+    [
+      "Boss-Extrude1",
+      "D1",
+      "D1@Boss-Extrude1@i_dimtypes.Part",
+      0.02,
+      2,
+      2,
+      false,
+      0
+    ],
+    [
+      "Hole1",
+      "D1",
+      "D1@Sketch2@i_dimtypes.Part",
+      0.010000000000000002,
+      5,
+      6,
+      true,
+      0
+    ],
+    [
+      "Sketch2",
+      "D1",
+      "D1@Sketch2@i_dimtypes.Part",
+      0.010000000000000002,
+      5,
+      6,
+      true,
+      0
+    ],
+    [
+      "Fillet1",
+      "D1",
+      "D1@Fillet1@i_dimtypes.Part",
+      0.003,
+      5,
+      5,
+      false,
+      0
+    ],
+    [
+      "Sketch3",
+      "D1",
+      "D1@Sketch3@i_dimtypes.Part",
+      0.016,
+      5,
+      6,
+      true,
+      0
+    ]
+  ],
+  "error": null
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "document": "i_dimtypes",
+  "count": 5,
+  "dimensions": [
+    {
+      "full_name": "D1@Boss-Extrude1",
+      "value": 20.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    },
+    {
+      "full_name": "D1@Hole1",
+      "value": 10.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "radial"
+    },
+    {
+      "full_name": "D1@Sketch2",
+      "value": 10.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "radial"
+    },
+    {
+      "full_name": "D1@Fillet1",
+      "value": 3.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "radial"
+    },
+    {
+      "full_name": "D1@Sketch3",
+      "value": 16.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "radial"
+    }
+  ]
+}
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_dimtypes.SLDPRT"} -> ok
+{
+  "closed": "i_dimtypes",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

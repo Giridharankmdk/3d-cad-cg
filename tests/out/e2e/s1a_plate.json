@@ -1,0 +1,11 @@
+[
+  ["sw_new_document", {"doc_type": "part"}],
+  ["sw_create_sketch", {"plane": "Top Plane"}],
+  ["sw_sketch_center_rectangle", {"cx": 0, "cy": 0, "width": 120, "height": 80}],
+  ["sw_add_dimension", {"entity_point": [0, 40], "text_point": [0, 50], "value": 120}],
+  ["sw_add_dimension", {"entity_point": [60, 0], "text_point": [72, 0], "value": 80}],
+  ["sw_get_sketch_info", {}],
+  ["sw_close_sketch", {}],
+  ["sw_extrude", {"depth": 10}],
+  ["sw_get_bounding_box", {}]
+]

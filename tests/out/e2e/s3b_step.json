@@ -1,0 +1,5 @@
+[
+  ["sw_get_mass_properties", {"doc": "bracket.SLDPRT"}],
+  ["sw_close_document", {"doc": "bracket.SLDPRT", "discard_changes": true}, "always"],
+  ["sw_list_documents", {}, "always"]
+]

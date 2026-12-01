@@ -1,0 +1,17 @@
+[
+  ["sw_run_python", {"code": "doc.ClearSelection2(True)\nselect(doc, '', 'EDGE', x=mm(36), y=0, z=mm(20))\nselect(doc, '', 'EDGE', x=0, y=mm(-30), z=mm(20), append=True)\nselect(doc, '', 'EDGE', x=mm(70), y=mm(28.535534), z=mm(18.535534), append=True)\nresult = 'ok'", "doc": "fix_dim"}],
+  ["sw_get_selection", {"doc": "fix_dim"}, "always"],
+  ["sw_run_python", {"code": "doc.ClearSelection2(True)", "doc": "fix_dim"}, "always"],
+  ["sw_list_configurations", {"doc": "fix_dim"}, "always"],
+  ["sw_set_dimension", {"full_name": "D2@Sketch2", "value": 22, "doc": "fix_dim"}, "always"],
+  ["sw_set_dimension", {"full_name": "D2@Sketch2", "value": 200, "all_configurations": true, "doc": "fix_dim"}, "always"],
+  ["sw_list_dimensions", {"feature": "Cut-Extrude1", "doc": "fix_dim"}, "always"],
+  ["sw_activate_configuration", {"name": "Default", "doc": "fix_dim"}, "always"],
+  ["sw_list_dimensions", {"feature": "Cut-Extrude1", "doc": "fix_dim"}, "always"],
+  ["sw_set_dimension", {"full_name": "D2@Sketch2", "value": 26, "all_configurations": true, "doc": "fix_dim"}, "always"],
+  ["sw_activate_configuration", {"name": "Alt", "doc": "fix_dim"}, "always"],
+  ["sw_list_dimensions", {"feature": "Cut-Extrude1", "doc": "fix_dim"}, "always"],
+  ["sw_set_dimension", {"full_name": "D1@Boss-Extrude1", "value": 25, "rebuild": false, "doc": "fix_dim"}, "always"],
+  ["sw_rebuild", {"doc": "fix_dim"}, "always"],
+  ["sw_screenshot", {"doc": "fix_dim"}, "always"]
+]

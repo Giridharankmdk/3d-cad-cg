@@ -1,0 +1,10 @@
+[
+  ["sw_create_sketch", {"face_point": [0, 10, 0], "doc": "Part130"}],
+  ["sw_sketch_rectangle", {"x1": -30, "y1": 30, "x2": 30, "y2": 40, "doc": "Part130"}],
+  ["sw_add_dimension", {"entity_point": [0, 30], "text_point": [0, 22], "value": 60, "doc": "Part130"}],
+  ["sw_add_dimension", {"entity_point": [30, 35], "text_point": [38, 35], "value": 10, "doc": "Part130"}],
+  ["sw_close_sketch", {"doc": "Part130"}],
+  ["sw_extrude", {"depth": 50, "doc": "Part130"}],
+  ["sw_get_bounding_box", {"doc": "Part130"}],
+  ["sw_list_faces_edges", {"doc": "Part130", "kind": "edges"}]
+]

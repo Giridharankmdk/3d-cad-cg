@@ -1,0 +1,10 @@
+[
+  ["sw_create_drawing", {"model_path": "Part19"}],
+  ["sw_close_document", {"doc": "Part19"}],
+  ["sw_list_drawing_views", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT"}],
+  ["sw_open_document", {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW"}],
+  ["sw_list_drawing_views", {"doc": "dwg_block.SLDDRW"}],
+  ["sw_close_document", {"doc": "dwg_block.SLDDRW"}],
+  ["sw_close_document", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT"}],
+  ["sw_list_documents", {}]
+]

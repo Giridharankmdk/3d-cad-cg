@@ -1,0 +1,525 @@
+﻿=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part66",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT", "doc": "Part66"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "f_misc",
+  "size_bytes": 23631,
+  "errors": [],
+  "warnings": []
+}
+=== sw_create_sketch {"plane": "Top Plane", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 100, "height": 60, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        -50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        30.0
+   
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT", "plane": "Top Plane"} -> ok
+{
+  "sketch": "Sketch2",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 20, "height": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -10.0,
+        -10.0
+      ],
+      "end": [
+        10.0,
+        -10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -10.0,
+        -10.0
+      ],
+      "end": [
+        -10.0,
+        10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -10.0,
+        10.0
+    
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 10, "reverse": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude2",
+  "type": "ICE",
+  "sketch": "Sketch2"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "document": "f_misc",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000124,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.124,
+  "mass_g": 124.0,
+  "volume_mm3": 124000.0,
+  "surface_area_mm2": 19200.0,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.0,
+    9.516129,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": false
+}
+VOLUME 124000.0  expected 124000.00  MATCH
+=== sw_fillet {"radius": 1, "features": ["Boss-Extrude2"], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "feature": "Fillet1",
+  "type": "Fillet",
+  "items": 5
+}
+fillet items {'feature': 'Fillet1', 'type': 'Fillet', 'items': 5}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "document": "f_misc",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000123992,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.123992,
+  "mass_g": 123.992,
+  "volume_mm3": 123992.018,
+  "surface_area_mm2": 19115.633,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.0,
+    9.518358,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": fa
+VOLUME 123992.018
+=== sw_fillet {"radius": 2, "face_points": [[50, 10, 0]], "tangent_propagation": false, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "feature": "Fillet2",
+  "type": "Fillet",
+  "items": 1
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "document": "f_misc",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000123858,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.123858,
+  "mass_g": 123.858,
+  "volume_mm3": 123857.83,
+  "surface_area_mm2": 18976.0541,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.053718,
+    9.517842,
+    -0.000017
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overr
+VOLUME 123857.83
+=== sw_chamfer {"distance": 2, "distance2": 4, "edge_points": [[-50, 20, 0], [-50, 0, 0]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "feature": "Chamfer1",
+  "type": "Chamfer",
+  "items": 2
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "document": "f_misc",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000123378,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.123378,
+  "mass_g": 123.378,
+  "volume_mm3": 123377.83,
+  "surface_area_mm2": 18776.7104,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.136706,
+    9.514669,
+    -0.000017
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+uv : [10/13/26 17:43:29] INFO     Tool 'sw_fillet' failed: 'Error      server.py:453
+At line:48 char:144
++ ... c','asm') { uv run python tests/out/features/drive.py $sc 2>&1 | Out- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/13/26 17:43...  server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             executing tool sw_fillet: Fillet                  
+                             failed. The radius may be too large               
+                             for the adjacent faces, or a point                
+                             did not land on the intended                      
+                             edge/face (check with                             
+                             sw_list_faces_edges).'                            
+[10/13/26 17:43:30] INFO     Tool 'sw_chamfer' failed: "Error     server.py:453
+                             executing tool sw_chamfer: No open                
+                             document named 'Part1xx'."                        
+  "mass_overri
+VOLUME 123377.83
+=== sw_list_faces_edges {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT", "kind": "faces"} -> ok
+{
+  "document": "f_misc",
+  "body_index": 0,
+  "body_count": 1,
+  "face_count": 37,
+  "edge_count": 78,
+  "faces": [
+    {
+      "index": 0,
+      "type": "plane",
+      "area_mm2": 5279.4336,
+      "point": [
+        35.6667,
+        0.0,
+        3.0
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "feature": "Boss-Extrude1"
+    },
+    {
+      "index": 1,
+      "type": "plane",
+      "area_mm2": 896.0,
+      "point": [
+        50.0,
+        7.3333,
+        9.3333
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "feature": "Boss-
+front [{'index': 4, 'type': 'plane', 'area_mm2': 1952.0, 'point': [16.0, 6.6667, 30.0], 'normal': [-0.0, -0.0, 1.0], 'feature': 'Boss-Extrude1'}, {'index': 7, 'type': 'plane', 'area_mm2': 144.0, 'point': [3.0, -3.6667, 10.0], 'normal': [0.0, 0.0, 1.0], 'feature': 'Boss-Extrude2'}]
+=== sw_chamfer {"distance": 1, "face_points": [[16.0, 6.6667, 30.0]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "feature": "Chamfer2",
+  "type": "Chamfer",
+  "items": 1
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "document": "f_misc",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.00012327,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.12327,
+  "mass_g": 123.27,
+  "volume_mm3": 123270.271,
+  "surface_area_mm2": 18649.0163,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.140179,
+    9.514273,
+    -0.025838
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridd
+VOLUME 123270.271
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT", "plane": "Front Plane"} -> ok
+{
+  "sketch": "Sketch3",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": 100, "cy": 0, "radius": 10, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "sketch": "Sketch3",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        100.0,
+        0.0
+      ],
+      "radius": 10.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "sketch": "Sketch3",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 10, "merge": false, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude3",
+  "type": "ICE",
+  "sketch": "Sketch3"
+}
+=== sw_list_faces_edges {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT", "body_index": 1, "verify": true} -> ok
+{
+  "document": "f_misc",
+  "body_index": 1,
+  "body_count": 2,
+  "face_count": 3,
+  "edge_count": 2,
+  "faces": [
+    {
+      "index": 0,
+      "type": "cylinder",
+      "area_mm2": 628.3185,
+      "point": [
+        103.9195,
+        9.1999,
+        6.6667
+      ],
+      "radius": 10.0,
+      "axis": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "axis_origin": [
+        100.0,
+        0.0,
+        10.0
+      ],
+      "feature": "Boss-Extrude3",
+      "selectable": true
+    },
+    {
+      "index": 1,
+      "type": "plane",
+      "area_mm2": 314.1593,
+      "point": [
+        102.7
+   face {'index': 0, 'type': 'cylinder', 'area_mm2': 628.3185, 'point': [103.9195, 9.1999, 6.6667], 'radius': 10.0, 'axis': [-0.0, -0.0, -1.0], 'axis_origin': [100.0, 0.0, 10.0], 'feature': 'Boss-Extrude3', 'selectable': True}
+   face {'index': 1, 'type': 'plane', 'area_mm2': 314.1593, 'point': [102.7311, -6.0682, 10.0], 'normal': [0.0, 0.0, 1.0], 'feature': 'Boss-Extrude3', 'selectable': True}
+   face {'index': 2, 'type': 'plane', 'area_mm2': 314.1593, 'point': [102.7311, 6.0682, 0.0], 'normal': [-0.0, -0.0, -1.0], 'feature': 'Boss-Extrude3', 'selectable': True}
+   edge {'index': 0, 'type': 'circle', 'length': 62.8319, 'midpoint': [90.0, 0.0, 10.0], 'center': [100.0, 0.0, 10.0], 'axis': [0.0, 0.0, 1.0], 'radius': 10.0, 'selectable': True}
+   edge {'index': 1, 'type': 'circle', 'length': 62.8319, 'midpoint': [90.0, 0.0, 0.0], 'center': [100.0, 0.0, 0.0], 'axis': [0.0, 0.0, 1.0], 'radius': 10.0, 'selectable': True}
+=== sw_screenshot {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+[image C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\features\misc_25_sw_screenshot.png]
+{
+  "document": "f_misc",
+  "type": "part",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== sw_fillet {"radius": 30, "edge_points": [[0, 20, -30]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_fillet: Fillet failed. The radius may be too large for the adjacent faces, or a point did not land on the intended edge/face (check with sw_list_faces_edges).
+=== sw_chamfer {"distance": 1, "edge_points": [[0, 20, -30]], "doc": "Part1xx"} -> EXPECTED-ERR
+Error executing tool sw_chamfer: No open document named 'Part1xx'.
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_misc.SLDPRT"} -> ok
+{
+  "closed": "f_misc",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

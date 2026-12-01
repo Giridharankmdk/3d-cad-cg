@@ -1,0 +1,16 @@
+[
+  ["sw_edit_sketch", {"name": "Sketch1", "doc": "bracket"}],
+  ["sw_add_sketch_relation", {"relation": "coincident", "points": [[0, 0], [0, 0]], "kinds": ["point", "origin"], "doc": "bracket"}],
+  ["sw_close_sketch", {"doc": "bracket"}],
+  ["sw_edit_sketch", {"name": "Sketch2", "doc": "bracket"}],
+  ["sw_add_dimension", {"entity_point": [50, 30], "entity_kind": "point", "second_point": [0, 0], "second_kind": "origin", "orientation": "horizontal", "text_point": [25, 50], "value": 50, "doc": "bracket"}],
+  ["sw_add_dimension", {"entity_point": [50, 30], "entity_kind": "point", "second_point": [0, 0], "second_kind": "origin", "orientation": "vertical", "text_point": [70, 15], "value": 30, "doc": "bracket"}],
+  ["sw_add_dimension", {"entity_point": [50, 30], "entity_kind": "point", "second_point": [-50, 30], "second_kind": "point", "orientation": "horizontal", "text_point": [0, 55], "value": 100, "doc": "bracket"}],
+  ["sw_add_dimension", {"entity_point": [50, 30], "entity_kind": "point", "second_point": [50, -30], "second_kind": "point", "orientation": "vertical", "text_point": [75, 0], "value": 60, "doc": "bracket"}],
+  ["sw_add_dimension", {"entity_point": [-50, -30], "entity_kind": "point", "second_point": [-50, 30], "second_kind": "point", "orientation": "vertical", "text_point": [-75, 0], "value": 60, "doc": "bracket"}],
+  ["sw_add_dimension", {"entity_point": [-50, -30], "entity_kind": "point", "second_point": [50, -30], "second_kind": "point", "orientation": "horizontal", "text_point": [0, -55], "value": 100, "doc": "bracket"}],
+  ["sw_close_sketch", {"doc": "bracket"}],
+  ["sw_rebuild", {"doc": "bracket"}],
+  ["sw_get_mass_properties", {"doc": "bracket"}],
+  ["sw_save", {"doc": "bracket"}]
+]

@@ -1,0 +1,12 @@
+[
+ ["sw_activate_document", {"doc": "bracket.SLDASM"}],
+ ["sw_screenshot", {"doc": "bracket.SLDPRT", "width": 400, "height": 300}],
+ ["sw_activate_document", {"doc": "bracket.SLDASM"}],
+ ["sw_create_sketch", {"plane": "Top Plane", "doc": "bracket.SLDPRT"}],
+ ["sw_close_sketch", {"doc": "bracket.SLDPRT"}],
+ ["sw_insert_component", {"path": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDPRT", "doc": "bracket"}],
+ ["sw_list_components", {"doc": "bracket"}],
+ ["sw_get_mass_properties", {"doc": "bracket"}],
+ ["sw_list_documents", {}],
+ ["sw_list_documents", {}, "always"]
+]

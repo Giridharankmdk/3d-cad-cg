@@ -1,0 +1,433 @@
+﻿=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part54",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT", "doc": "Part54"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "f_applied",
+  "size_bytes": 24584,
+  "errors": [],
+  "warnings": []
+}
+=== sw_create_sketch {"plane": "Top Plane", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 100, "height": 60, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        -50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        30.0
+   
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== sw_fillet {"radius": 5, "edge_points": [[-50, 10, -30]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "feature": "Fillet1",
+  "type": "Fillet",
+  "items": 1
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "document": "f_applied",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000119893,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.119893,
+  "mass_g": 119.893,
+  "volume_mm3": 119892.699,
+  "surface_area_mm2": 18346.3495,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.043749,
+    10.0,
+    0.02585
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridd
+VOLUME 119892.699  expected 119892.70  MATCH
+=== sw_chamfer {"distance": 2, "edge_points": [[0, 20, 30]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "feature": "Chamfer1",
+  "type": "Chamfer",
+  "items": 1
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "document": "f_applied",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000119693,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.119693,
+  "mass_g": 119.693,
+  "volume_mm3": 119692.699,
+  "surface_area_mm2": 18225.1923,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.043822,
+    9.984405,
+    -0.023122
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_ov
+VOLUME 119692.699  expected 119692.70  MATCH
+=== sw_hole {"diameter": 10, "face_point": [20, 20, 0], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "feature": "Hole1",
+  "type": "SketchHole",
+  "center": [
+    20.0,
+    20.0,
+    0.0
+  ]
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "document": "f_applied",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000118122,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.118122,
+  "mass_g": 118.122,
+  "volume_mm3": 118121.903,
+  "surface_area_mm2": 18696.4312,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.221557,
+    9.984197,
+    -0.023429
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_o
+VOLUME 118121.903  expected 118121.90  MATCH
+=== sw_hole {"diameter": 6, "face_point": [-20, 20, 10], "depth": 8, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "feature": "Hole2",
+  "type": "SketchHole",
+  "center": [
+    -20.0,
+    20.0,
+    10.0
+  ]
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "document": "f_applied",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000117896,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.117896,
+  "mass_g": 117.896,
+  "volume_mm3": 117895.708,
+  "surface_area_mm2": 18847.2276,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.18361,
+    9.972655,
+    -0.04266
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_ove
+VOLUME 117895.708  expected 117895.71  MATCH
+=== sw_hole {"diameter": 4, "face_point": [30, 0, -15], "depth": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "feature": "Hole3",
+  "type": "SketchHole",
+  "center": [
+    30.0,
+    0.0,
+    -15.0
+  ]
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "document": "f_applied",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000117833,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.117833,
+  "mass_g": 117.833,
+  "volume_mm3": 117832.876,
+  "surface_area_mm2": 18910.0595,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.199705,
+    9.97664,
+    -0.034684
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_ov
+VOLUME 117832.876  expected 117832.88  MATCH
+uv : [10/13/26 17:24:24] INFO     Tool 'sw_fillet' failed: 'Error      server.py:453
+At line:1 char:371
++ ... tegration"; uv run python tests/out/features/drive.py applied 2>&1 |  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/13/26 17:24...  server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             executing tool sw_fillet: No edge at              
+                             [0.0, 50.0, 0.0] mm (nearest edge is              
+                             33.541 mm away). Use                              
+                             sw_list_faces_edges to get points                 
+                             that lie on edges.'                               
+[10/13/26 17:24:25] INFO     Tool 'sw_fillet' failed: 'Error      server.py:453
+                             executing tool sw_fillet: Nothing                 
+                             selected: pass edge_points,                       
+                             face_points or features.'                         
+                    INFO     Tool 'sw_hole' rejected arguments:   server.py:450
+                             ['face_point']                                    
+[10/13/26 17:24:27] INFO     Tool 'sw_chamfer' failed: 'Error     server.py:453
+                             executing tool sw_chamfer: No edge                
+                             at [50.0, 20.0, 30.0] mm (nearest                 
+                             edge is 1.414 mm away). Use                       
+                             sw_list_faces_edges to get points                 
+                             that lie on edges.'                               
+=== sw_list_faces_edges {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT", "kind": "faces", "verify": true} -> ok
+{
+  "document": "f_applied",
+  "body_index": 0,
+  "body_count": 1,
+  "face_count": 13,
+  "edge_count": 24,
+  "faces": [
+    {
+      "index": 0,
+      "type": "plane",
+      "area_mm2": 1198.0,
+      "point": [
+        50.0,
+        6.6667,
+        9.3333
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "feature": "Boss-Extrude1",
+      "selectable": true
+    },
+    {
+      "index": 1,
+      "type": "plane",
+      "area_mm2": 1900.0,
+      "point": [
+        -13.3333,
+        13.3333,
+        -30.0
+      ],
+      "normal": [
+        -0.0,
+        -0.0,
+        -
+   face {'index': 0, 'type': 'plane', 'area_mm2': 1198.0, 'point': [50.0, 6.6667, 9.3333], 'normal': [1.0, -0.0, -0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 1, 'type': 'plane', 'area_mm2': 1900.0, 'point': [-13.3333, 13.3333, -30.0], 'normal': [-0.0, -0.0, -1.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 2, 'type': 'plane', 'area_mm2': 1098.0, 'point': [-50.0, 12.6667, -6.6667], 'normal': [-1.0, 0.0, -0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 3, 'type': 'plane', 'area_mm2': 1800.0, 'point': [-16.6667, 12.0, 30.0], 'normal': [-0.0, -0.0, 1.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 4, 'type': 'plane', 'area_mm2': 5687.8208, 'point': [-5.0, 20.0, -17.6667], 'normal': [-0.0, 1.0, -0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 5, 'type': 'plane', 'area_mm2': 5903.5288, 'point': [-28.3333, 0.0, 1.6667], 'normal': [0.0, -1.0, 0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 6, 'type': 'cylinder', 'area_mm2': 157.0796, 'point': [-49.9238, 6.6667, -25.8693], 'radius': 5.0, 'axis': [-0.0, -1.0, 0.0], 'axis_origin': [-45.0, 20.0, -25.0], 'feature': 'Fillet1', 'selectable': True}
+   face {'index': 7, 'type': 'plane', 'area_mm2': 282.8427, 'point': [16.6667, 18.6667, 29.3333], 'normal': [-0.0, 0.707107, 0.707107], 'feature': 'Chamfer1', 'selectable': True}
+   face {'index': 8, 'type': 'cylinder', 'area_mm2': 628.3185, 'point': [21.7091, 6.6667, 4.6988], 'radius': 5.0, 'axis': [-0.0, 1.0, -0.0], 'axis_origin': [20.0, 0.0, 0.0], 'feature': 'Hole1', 'selectable': True}
+   face {'index': 9, 'type': 'cylinder', 'area_mm2': 150.7964, 'point': [-21.2685, 14.6667, 12.7186], 'radius': 3.0, 'axis': [-0.0, 1.0, -0.0], 'axis_origin': [-20.0, 12.0, 10.0], 'feature': 'Hole2', 'selectable': True}
+   face {'index': 10, 'type': 'plane', 'area_mm2': 28.2743, 'point': [-20.7588, 12.0, 11.832], 'normal': [0.0, 1.0, 0.0], 'feature': 'Hole2', 'selectable': True}
+   face {'index': 11, 'type': 'cylinder', 'area_mm2': 62.8319, 'point': [29.1544, 3.3333, -16.8124], 'radius': 2.0, 'axis': [-0.0, -1.0, -0.0], 'axis_origin': [30.0, 5.0, -15.0], 'feature': 'Hole3', 'selectable': True}
+   face {'index': 12, 'type': 'plane', 'area_mm2': 12.5664, 'point': [29.4941, 5.0, -16.2213], 'normal': [0.0, -1.0, 0.0], 'feature': 'Hole3', 'selectable': True}
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "document": "f_applied",
+  "features": [
+    {
+      "name": "Material <not specified>",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfile
+=== sw_screenshot {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+[image C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\features\applied_18_sw_screenshot.png]
+{
+  "document": "f_applied",
+  "type": "part",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== sw_fillet {"radius": 1, "edge_points": [[0, 50, 0]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_fillet: No edge at [0.0, 50.0, 0.0] mm (nearest edge is 33.541 mm away). Use sw_list_faces_edges to get points that lie on edges.
+=== sw_fillet {"radius": 1, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_fillet: Nothing selected: pass edge_points, face_points or features.
+=== sw_hole {"diameter": 5, "face_point": [0, 0], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_hole: 1 validation error for sw_holeArguments
+face_point
+  List should have at least 3 items after validation, not 2 [type=too_short, input_value=[0, 0], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/too_short
+=== sw_chamfer {"distance": 1, "edge_points": [[50, 20, 30]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_chamfer: No edge at [50.0, 20.0, 30.0] mm (nearest edge is 1.414 mm away). Use sw_list_faces_edges to get points that lie on edges.
+=== sw_list_documents {} -> ok
+{
+  "active": "f_applied",
+  "count": 6,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "view_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\view\\view_box.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "AsmTest
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_applied.SLDPRT"} -> ok
+{
+  "closed": "f_applied",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

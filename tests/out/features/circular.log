@@ -1,0 +1,586 @@
+﻿=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part65",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT", "doc": "Part65"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "f_circular",
+  "size_bytes": 24174,
+  "errors": [],
+  "warnings": []
+}
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT", "plane": "Top Plane"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": 0, "cy": 0, "radius": 40, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        0.0
+      ],
+      "radius": 40.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 10, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== sw_list_faces_edges {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT", "verify": true} -> ok
+{
+  "document": "f_circular",
+  "body_index": 0,
+  "body_count": 1,
+  "face_count": 3,
+  "edge_count": 2,
+  "faces": [
+    {
+      "index": 0,
+      "type": "cylinder",
+      "area_mm2": 2513.2741,
+      "point": [
+        -36.4451,
+        6.6667,
+        -16.485
+      ],
+      "radius": 40.0,
+      "axis": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "axis_origin": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "feature": "Boss-Extrude1",
+      "selectable": true
+    },
+    {
+      "index": 1,
+      "type": "plane",
+      "area_mm2": 5026.5482,
+      "point": [
+        
+   face {'index': 0, 'type': 'cylinder', 'area_mm2': 2513.2741, 'point': [-36.4451, 6.6667, -16.485], 'radius': 40.0, 'axis': [-0.0, -1.0, -0.0], 'axis_origin': [0.0, 10.0, 0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 1, 'type': 'plane', 'area_mm2': 5026.5482, 'point': [-24.0323, 10.0, -11.4483], 'normal': [0.0, 1.0, 0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 2, 'type': 'plane', 'area_mm2': 5026.5482, 'point': [24.0323, 0.0, -11.4483], 'normal': [-0.0, -1.0, -0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   edge {'index': 0, 'type': 'circle', 'length': 251.3274, 'midpoint': [0.0, 10.0, -40.0], 'center': [0.0, 10.0, 0.0], 'axis': [0.0, 1.0, 0.0], 'radius': 40.0, 'selectable': True}
+   edge {'index': 1, 'type': 'circle', 'length': 251.3274, 'midpoint': [0.0, 0.0, -40.0], 'center': [0.0, 0.0, 0.0], 'axis': [0.0, 1.0, 0.0], 'radius': 40.0, 'selectable': True}
+=== sw_hole {"diameter": 6, "face_point": [25, 10, 0], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "Hole1",
+  "type": "SketchHole",
+  "center": [
+    25.0,
+    10.0,
+    0.0
+  ]
+}
+=== sw_reference_axis {"face_point": [40, 5, 0], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "Axis1",
+  "type": "RefAxis"
+}
+=== sw_circular_pattern {"features": ["Hole1"], "count": 6, "axis": "Axis1", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "CirPattern1",
+  "type": "CirPattern"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "document": "f_circular",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000048569,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.048569,
+  "mass_g": 48.569,
+  "volume_mm3": 48569.0224,
+  "surface_area_mm2": 13358.052,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.0,
+    5.0,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": false
+VOLUME 48569.0224  expected 48569.02  MATCH
+=== sw_hole {"diameter": 4, "face_point": [15, 10, 0], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "Hole2",
+  "type": "SketchHole",
+  "center": [
+    15.0,
+    10.0,
+    0.0
+  ]
+}
+=== sw_circular_pattern {"features": ["Hole2"], "count": 4, "axis_point": [40, 5, 0], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "CirPattern2",
+  "type": "CirPattern"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "document": "f_circular",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.0000480664,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.0480664,
+  "mass_g": 48.0664,
+  "volume_mm3": 48066.3676,
+  "surface_area_mm2": 13760.1758,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.0,
+    5.0,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": f
+VOLUME 48066.3676  expected 48066.37  MATCH
+=== sw_list_faces_edges {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT", "kind": "faces"} -> ok
+{
+  "document": "f_circular",
+  "body_index": 0,
+  "body_count": 1,
+  "face_count": 13,
+  "edge_count": 22,
+  "faces": [
+    {
+      "index": 0,
+      "type": "cylinder",
+      "area_mm2": 2513.2741,
+      "point": [
+        -30.0415,
+        3.3333,
+        26.4103
+      ],
+      "radius": 40.0,
+      "axis": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "axis_origin": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "feature": "Boss-Extrude1"
+    },
+    {
+      "index": 1,
+      "type": "plane",
+      "area_mm2": 4806.6368,
+      "point": [
+        25.6625,
+        10.0,
+ 
+HOLES [(-25.0, 0.0, 3.0), (-15.0, 0.0, 2.0), (-12.5, -21.65, 3.0), (-12.5, 21.65, 3.0), (-0.0, -15.0, 2.0), (0.0, 0.0, 40.0), (0.0, 15.0, 2.0), (12.5, -21.65, 3.0), (12.5, 21.65, 3.0), (15.0, 0.0, 2.0), (25.0, 0.0, 3.0)]
+=== sw_screenshot {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+[image C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\features\circular_15_sw_screenshot.png]
+{
+  "document": "f_circular",
+  "type": "part",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges"
+uv : [10/13/26 17:41:33] INFO     Tool 'sw_delete_feature' failed:     server.py:453
+At line:1 char:371
++ ... tegration"; uv run python tests/out/features/drive.py circular 2>&1 | ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/13/26 17:41...  server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             "Error executing tool                             
+                             sw_delete_feature: No feature named               
+                             'Chamfer1' in 'f_circular'. Use                   
+                             sw_get_feature_tree to see the                    
+                             names."                                           
+}
+=== sw_circular_pattern {"features": ["Hole1"], "count": 3, "angle": 90, "equal_spacing": false, "axis": "Axis1", "reverse": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "CirPattern3",
+  "type": "CirPattern"
+}
+=== sw_delete_feature {"name": "Hole1", "delete_children": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "deleted": "Hole1",
+  "also_removed": [
+    "Sketch2",
+    "CirPattern1",
+    "CirPattern3"
+  ],
+  "children": [
+    "CirPattern3",
+    "CirPattern1"
+  ],
+  "children_kept": []
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "document": "f_circular",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.0000497628,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.0497628,
+  "mass_g": 49.7628,
+  "volume_mm3": 49762.8276,
+  "surface_area_mm2": 12968.4945,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.0,
+    5.0,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": f
+VOLUME 49762.8276  expected 49762.83  MATCH
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT", "plane": "Top Plane"} -> ok
+{
+  "sketch": "Sketch4",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": 0, "cy": 0, "radius": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "sketch": "Sketch4",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        0.0
+      ],
+      "radius": 5.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "sketch": "Sketch4",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_cut_extrude {"end_condition": "through_all", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "Cut-Extrude2",
+  "type": "ICE",
+  "sketch": "Sketch4",
+  "reversed": true,
+  "note": "Nothing to cut in the requested direction, so the cut was made in the opposite direction."
+}
+=== sw_delete_feature {"name": "Cut-Extrude2", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "deleted": "Cut-Extrude2",
+  "also_removed": [
+    "Sketch4"
+  ],
+  "children": [],
+  "children_kept": []
+}
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT", "plane": "Top Plane"} -> ok
+{
+  "sketch": "Sketch5",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": 0, "cy": 0, "radius": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "sketch": "Sketch5",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        0.0
+      ],
+      "radius": 5.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "sketch": "Sketch5",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_cut_extrude {"end_condition": "through_all", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "Cut-Extrude4",
+  "type": "ICE",
+  "sketch": "Sketch5",
+  "reversed": true,
+  "note": "Nothing to cut in the requested direction, so the cut was made in the opposite direction."
+}
+=== sw_chamfer {"distance": 1, "edge_points": [[5, 10, 0]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "feature": "Chamfer1",
+  "type": "Chamfer",
+  "items": 1
+}
+=== sw_delete_feature {"name": "Cut-Extrude4", "delete_absorbed": false, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "deleted": "Cut-Extrude4",
+  "also_removed": [
+    "Chamfer1"
+  ],
+  "children": [
+    "Chamfer1"
+  ],
+  "children_kept": []
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "document": "f_circular",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.0000497628,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.0497628,
+  "mass_g": 49.7628,
+  "volume_mm3": 49762.8276,
+  "surface_area_mm2": 12968.4945,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.0,
+    5.0,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": f
+VOLUME 49762.8276  expected 49762.83  MATCH
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "document": "f_circular",
+  "features": [
+    {
+      "name": "Material <not specified>",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfil
+TREE [('Material <not specified>', False, None), ('Front Plane', False, None), ('Top Plane', False, None), ('Right Plane', False, None), ('Origin', False, None), ('Boss-Extrude1', False, None), ('Axis1', False, None), ('Hole2', False, None), ('CirPattern2', False, None), ('Sketch5', False, None)]
+=== sw_delete_feature {"name": "Chamfer1", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> !!ERROR
+Error executing tool sw_delete_feature: No feature named 'Chamfer1' in 'f_circular'. Use sw_get_feature_tree to see the names.
+=== sw_delete_feature {"name": "Axis1", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "deleted": "Axis1",
+  "also_removed": [],
+  "children": [],
+  "children_kept": []
+}
+=== sw_delete_feature {"name": "Hole2", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "deleted": "Hole2",
+  "also_removed": [
+    "Sketch3",
+    "CirPattern2"
+  ],
+  "children": [
+    "CirPattern2"
+  ],
+  "children_kept": []
+}
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "document": "f_circular",
+  "features": [
+    {
+      "name": "Material <not specified>",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfil
+TREE [('Material <not specified>', False), ('Front Plane', False), ('Top Plane', False), ('Right Plane', False), ('Origin', False), ('Boss-Extrude1', False), ('Sketch5', False)]
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_circular.SLDPRT"} -> ok
+{
+  "closed": "f_circular",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

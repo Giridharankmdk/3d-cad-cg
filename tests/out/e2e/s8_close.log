@@ -1,0 +1,33 @@
+﻿=== [0] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT", "discard_changes": true} -> ok
+{
+  "closed": "bracket",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false,
+  "references_discarded": []
+}
+=== [1] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\shaft.SLDPRT", "discard_changes": true} -> ok
+{
+  "closed": "shaft",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false,
+  "references_discarded": []
+}
+=== [2] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}

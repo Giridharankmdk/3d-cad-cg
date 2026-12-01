@@ -1,0 +1,4 @@
+[
+  ["sw_api_help", {"query": "GetScene|GetP2SFileName|GetBuildNumbers2"}],
+  ["sw_run_python", {"doc": "script_box", "code": "ext = typed(doc.Extension, 'IModelDocExtension')\nscene = typed(ext.GetScene(), 'ISwScene')\nr1 = scene.GetP2SFileName('')\nr2 = sw.GetBuildNumbers2('', '', '')\nresult = {'single_byref_void': [type(r1).__name__, r1], 'three_byref_void': [type(r2).__name__, r2]}"}]
+]

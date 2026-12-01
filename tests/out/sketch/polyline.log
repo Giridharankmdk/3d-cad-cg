@@ -1,0 +1,434 @@
+﻿=== new part Part39
+=== [0] sw_create_sketch {"plane": "Front Plane", "doc": "Part39"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [1] sw_sketch_polyline {"points": [[-80, 0], [-40, 0], [-60, 30]], "closed": true, "doc": "Part39"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -80.0,
+        0.0
+      ],
+      "end": [
+        -40.0,
+        0.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        0.0
+      ],
+      "end": [
+        -60.0,
+        30.0
+      ],
+      "length": 36.055513
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        30.0
+      ],
+      "end": [
+        -80.0,
+        0.0
+      ],
+      "length": 36.055513
+    }
+  ]
+}
+=== [2] sw_get_sketch_info {"doc": "Part39"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 3,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "editing": true,
+  "plane": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -80.0,
+        0.0
+      ],
+      "end": [
+        -40.0,
+        0.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        0.0
+      ],
+      "end": [
+        -60.0,
+        30.0
+      ],
+      "length": 36.055513
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        30.0
+      ],
+      "end": [
+        -80.0,
+        0.0
+      ],
+      "length": 36.055513
+    }
+  ],
+  "points": []
+}
+=== [3] sw_sketch_rectangle {"x1": 0, "y1": 0, "x2": 40, "y2": 30, "doc": "Part39"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        0.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        0.0,
+        30.0
+      ],
+      "length": 30.0
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        30.0
+      ],
+      "end": [
+        40.0,
+        30.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line7",
+      "type": "line",
+      "construction": false,
+      "start": [
+        40.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        30.0
+      ],
+      "length": 30.0
+    }
+  ]
+}
+=== [4] sw_sketch_polyline {"points": [[60, 0], [100, 0], [100, 20], [80, 20], [80, 40], [60, 40]], "doc": "Part39"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line8",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        0.0
+      ],
+      "end": [
+        100.0,
+        0.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line9",
+      "type": "line",
+      "construction": false,
+      "start": [
+        100.0,
+        0.0
+      ],
+      "end": [
+        100.0,
+        20.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line10",
+      "type": "line",
+      "construction": false,
+      "start": [
+        100.0,
+        20.0
+      ],
+      "end": [
+        80.0,
+        20.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line11",
+      "type": "line",
+      "construction": false,
+      "start": [
+        80.0,
+        20.0
+      ],
+      "end": [
+        80.0,
+        40.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line12",
+      "type": "line",
+      "construction": false,
+      "start": [
+        80.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        40.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line13",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        0.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [5] sw_sketch_polyline {"points": [[0, -20], [20, -30], [40, -20]], "closed": false, "doc": "Part39"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line14",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        -20.0
+      ],
+      "end": [
+        20.0,
+        -30.0
+      ],
+      "length": 22.36068
+    },
+    {
+      "name": "Line15",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        -30.0
+      ],
+      "end": [
+        40.0,
+        -20.0
+      ],
+      "length": 22.36068
+    }
+  ]
+}
+=== [6] sw_get_sketch_info {"doc": "Part39", "max_entities": 1} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 15,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "mixed_open_and_closed"
+  },
+  "editing": true,
+  "plane": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -80.0,
+        0.0
+      ],
+      "end": [
+        -40.0,
+        0.0
+      ],
+      "length": 40.0
+    }
+  ],
+  "points": [
+    [
+      -60.0,
+      30.0
+    ]
+  ],
+  "truncated": true
+}
+=== [7] sw_screenshot {"doc": "Part39", "orientation": "front", "width": 900, "height": 600} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\sketch\steps_polyline_07_sw_screenshot_0.png]
+{
+  "document": "Part39",
+  "type": "part",
+  "orientation": "front",
+  "zoomed_to_fit": true,
+  "image_px": [
+    900,
+    538
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== [8] sw_close_sketch {"doc": "Part39"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 15,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "mixed_open_and_closed"
+  },
+  "closed": true
+}
+=== closed Part39 {
+  "closed": "Part39",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+FAILED STEPS: 0

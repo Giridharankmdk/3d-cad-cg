@@ -1,0 +1,85 @@
+﻿=== [0] sw_create_drawing {"model_path": "dwg_block", "paper": "A4", "views": "3_plus_iso", "projection": "first_angle"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A4",
+    "size_mm": [
+      297.0,
+      210.0
+    ],
+    "scale": "1:2",
+    "projection": "first_angle",
+    "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a4 - landscape.slddrt"
+  },
+  "views": {
+    "front": "Drawing View1",
+    "top": "Drawing View2",
+    "side": "Drawing View3",
+    "iso": "Drawing View4"
+  },
+  "dimensions_inserted": 2,
+  "next": "The drawing is unsaved: save it with sw_save_as (path ending .SLDDRW) and export a PDF with sw_save_as (path ending .PDF). Check the layout with sw_screenshot."
+}
+=== [1] sw_screenshot {"doc": "dwg_block - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\01_sw_screenshot_0.png]
+{
+  "document": "dwg_block - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}
+=== [2] sw_close_document {"doc": "dwg_block - Sheet1"} -> ok
+{
+  "closed": "dwg_block - Sheet1",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+=== [3] sw_create_drawing {"model_path": "dwg_block", "paper": "A4 portrait", "views": "standard_3"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A4 portrait",
+    "size_mm": [
+      210.0,
+      297.0
+    ],
+    "scale": "1:1",
+    "projection": "third_angle",
+    "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a4 - iso.slddrt"
+  },
+  "views": {
+    "front": "Drawing View1",
+    "top": "Drawing View2",
+    "side": "Drawing View3"
+  },
+  "dimensions_inserted": 2,
+  "next": "The drawing is unsaved: save it with sw_save_as (path ending .SLDDRW) and export a PDF with sw_save_as (path ending .PDF). Check the layout with sw_screenshot."
+}
+=== [4] sw_screenshot {"doc": "dwg_block - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\04_sw_screenshot_0.png]
+{
+  "document": "dwg_block - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}
+=== [5] sw_close_document {"doc": "dwg_block - Sheet1"} -> ok
+{
+  "closed": "dwg_block - Sheet1",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

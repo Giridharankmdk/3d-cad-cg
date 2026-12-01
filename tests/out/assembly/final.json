@@ -1,0 +1,13 @@
+[
+  ["sw_save_as", {"doc": "Assem3", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmFinal.SLDASM"}],
+  ["sw_insert_component", {"doc": "AsmFinal", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT", "x": 0, "y": 0, "z": 0}],
+  ["sw_insert_component", {"doc": "AsmFinal", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT", "x": 80, "y": 20, "z": 10, "configuration": "Long"}],
+  ["sw_insert_component", {"doc": "AsmFinal", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT", "configuration": "Bogus"}],
+  ["sw_add_mate", {"doc": "AsmFinal", "mate_type": "concentric", "entity_type1": "FACE", "entity1_point": [90, 35, 10], "entity_type2": "FACE", "entity2_point": [10, 5, 0]}],
+  ["sw_add_mate", {"doc": "AsmFinal", "mate_type": "distance", "value": 5, "entity1": "Top Plane@AsmTestPin-1@AsmFinal", "entity2": "Top Plane@AsmTestPlate-1@AsmFinal", "alignment": "aligned"}],
+  ["sw_add_mate", {"doc": "AsmFinal", "mate_type": "coincident", "entity1": "Top Plane@AsmTestPin-1@AsmFinal", "entity2": "Top Plane@AsmTestPlate-1@AsmFinal"}],
+  ["sw_list_mates", {"doc": "AsmFinal"}],
+  ["sw_list_components", {"doc": "AsmFinal"}],
+  ["sw_check_interference", {"doc": "AsmFinal"}],
+  ["sw_screenshot", {"doc": "AsmFinal", "orientation": "isometric"}]
+]

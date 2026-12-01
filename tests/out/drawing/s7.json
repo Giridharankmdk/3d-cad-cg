@@ -1,0 +1,8 @@
+[
+  ["sw_set_sheet", {"paper": "A3", "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a3 - iso.slddrt", "doc": "dwg_block - Sheet1"}],
+  ["sw_set_sheet", {"paper": "A2", "doc": "dwg_block - Sheet1"}],
+  ["sw_move_drawing_view", {"view": "Drawing View1", "x_mm": 150, "y_mm": 200, "doc": "dwg_block - Sheet1"}],
+  ["sw_move_drawing_view", {"view": "Drawing View2", "x_mm": 400, "y_mm": 330, "doc": "dwg_block - Sheet1"}],
+  ["sw_move_drawing_view", {"view": "Drawing View4", "scale": 1, "x_mm": 700, "y_mm": 380, "doc": "dwg_block - Sheet1"}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}]
+]

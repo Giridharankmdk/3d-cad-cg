@@ -1,0 +1,235 @@
+﻿=== sw_get_mass_properties {"doc": "definitely_not_open.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_get_mass_properties: No open document named 'definitely_not_open.SLDPRT'.
+=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part99",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT", "doc": "Part99"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "i_empty",
+  "size_bytes": 23533,
+  "errors": [],
+  "warnings": []
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_get_mass_properties: i_empty has no solid volume (no solid bodies, or all suppressed).
+=== sw_get_bounding_box {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_get_bounding_box: i_empty has no geometry to measure.
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> ok
+{
+  "document": "i_empty",
+  "features": [
+    {
+      "name": "Material <not specified>",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfileFeature",
+      "suppressed": false,
+      "has_error": false
+    }
+  ]
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> ok
+{
+  "document": "i_empty",
+  "count": 0,
+  "dimensions": []
+}
+=== sw_get_equations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> ok
+{
+  "document": "i_empty",
+  "equations": []
+}
+=== sw_get_material {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> ok
+{
+  "document": "i_empty",
+  "configuration": "Default",
+  "material": null,
+  "database": null
+}
+=== sw_get_selection {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> ok
+{
+  "document": "i_empty",
+  "count": 0,
+  "selection": []
+}
+=== sw_set_dimension {"full_name": "D1@Sketch1", "value": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_set_dimension: No dimension 'D1@Sketch1' in i_empty. Use sw_list_dimensions for names like 'D1@Sketch1'.
+=== sw_set_feature_suppression {"feature": "Front Plane", "suppressed": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> !!ERROR
+Error executing tool sw_set_feature_suppression: SolidWorks could not suppress 'Front Plane' (the default planes, origin and system folders can't be suppressed).
+=== sw_new_document {"doc_type": "drawing", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Drawing.drwdot"} -> ok
+{
+  "title": "Draw21 - Sheet1",
+  "type": "drawing",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Drawing.drwdot",
+  "sheet": {
+    "name": "Sheet1",
+    "paper_size": "A3",
+    "width_mm": 420.0,
+    "height_mm": 297.0
+  }
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW", "doc": "Draw21 - Sheet1"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW",
+  "format": "SOLIDWORKS drawing",
+  "title": "i_draw - Sheet1",
+  "size_bytes": 17567,
+  "errors": [],
+  "warnings": []
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW"} -> EXPECTED-ERR
+Error executing tool sw_get_mass_properties: i_draw - Sheet1 (drawing) is not a part or assembly.
+=== sw_get_bounding_box {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW"} -> EXPECTED-ERR
+Error executing tool sw_get_bounding_box: i_draw - Sheet1 (drawing) is not a part or assembly.
+=== sw_list_configurations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW"} -> EXPECTED-ERR
+Error executing tool sw_list_configurations: i_draw - Sheet1 (drawing) is not a part or assembly.
+=== sw_get_material {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW"} -> EXPECTED-ERR
+Error executing tool sw_get_material: i_draw - Sheet1 (drawing) is not a part; materials apply to parts only.
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW"} -> ok
+{
+  "document": "i_draw - Sheet1",
+  "features": [
+    {
+      "name": "Sheet1",
+      "type": "DrSheet",
+      "suppressed": false,
+      "has_error": false,
+      "children": [
+        {
+          "name": "Plane1",
+          "type": "RefPlane",
+          "suppressed": false,
+          "has_error": false
+        },
+        {
+          "name": "Sketch1",
+          "type": "ProfileFeature",
+          "suppressed": false,
+          "has_error": false
+        },
+        {
+          "name": "Detail Folder1",
+          "type": "DetailFolder",
+          "suppressed": false,
+          "has_error": false
+        }
+      ]
+    }
+  ]
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW"} -> ok
+{
+  "document": "i_draw - Sheet1",
+  "count": 0,
+  "dimensions": []
+}
+=== sw_get_custom_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW"} -> ok
+{
+  "document": "i_draw - Sheet1",
+  "configuration": null,
+  "properties": []
+}
+=== sw_status {} -> ok
+{
+  "running": true,
+  "revision": "26.1.0",
+  "open_documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true
+    },
+    {
+      "title": "view_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\view\\view_box.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true
+    },
+    {
+      "title": "AsmTestPlate",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false
+    },
+    {
+      "title": "AsmTestPin",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": false
+    },
+    {
+      "title": "i_empty",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true
+    },
+    {
+      "title": "AsmTest",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTest.SLDASM",
+      "type": "assembly",
+      "dirty": true,
+      "visible": true
+    },
+    {
+      "title": "i_draw - Sheet1",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW",
+      "type": "drawing",
+      "dirty": false,
+      "visible": true
+    }
+  ],
+  "active_document": {
+    "title": "i_draw - Sheet1",
+    "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW",
+    "type": "drawing",
+    "dirty": false,
+    "visible": true
+  }
+}
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_empty.SLDPRT"} -> ok
+{
+  "closed": "i_empty",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false
+}
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_draw.SLDDRW"} -> ok
+{
+  "closed": "i_draw - Sheet1",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false
+}

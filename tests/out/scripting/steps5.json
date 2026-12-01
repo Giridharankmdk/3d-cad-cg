@@ -1,0 +1,5 @@
+[
+  ["sw_run_macro", {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\scripting\\does_not_exist.swp", "module": "Module1"}],
+  ["sw_run_macro", {"path": "D:\\Apps\\SOLIDWORKS\\sldBenchmarking\\Macro\\testmacro.swp", "module": "Utils", "procedure": "NoSuchProc_xyz"}],
+  ["sw_run_python", {"code": "result = sw.RevisionNumber()"}]
+]

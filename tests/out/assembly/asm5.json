@@ -1,0 +1,18 @@
+[
+  ["sw_fix_component", {"doc": "AsmMine", "name": "AsmTestPin-2"}],
+  ["sw_list_components", {"doc": "AsmMine", "top_level_only": true}],
+  ["sw_fix_component", {"doc": "AsmMine", "name": "AsmTestPin-2@AsmMine", "fixed": false}],
+  ["sw_move_component", {"doc": "AsmMine", "name": "AsmTestPlate-1", "x": 10, "y": 0, "z": 0}],
+  ["sw_suppress_component", {"doc": "AsmMine", "name": "AsmTestPin-2"}],
+  ["sw_list_components", {"doc": "AsmMine"}],
+  ["sw_list_mates", {"doc": "AsmMine"}],
+  ["sw_check_interference", {"doc": "AsmMine", "treat_coincidence_as_interference": true}],
+  ["sw_suppress_component", {"doc": "AsmMine", "name": "AsmTestPin-2", "suppressed": false}],
+  ["sw_suppress_component", {"doc": "AsmMine", "name": "NoSuch-1"}],
+  ["sw_insert_component", {"doc": "AsmMine", "path": "C:\\nope\\missing.SLDPRT"}],
+  ["sw_insert_component", {"doc": "AsmMine", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT", "configuration": "NoSuchConfig"}],
+  ["sw_add_mate", {"doc": "AsmMine", "mate_type": "distance", "value": 5, "entity1": "Top Plane@AsmTestPin-1@AsmMine", "entity2": "Top Plane@AsmTestPlate-1@AsmMine"}],
+  ["sw_add_mate", {"doc": "AsmMine", "mate_type": "concentric", "entity1": "Top Plane@AsmTestPin-1@AsmMine", "entity2": "Right Plane@AsmTestPlate-1@AsmMine"}],
+  ["sw_list_mates", {"doc": "AsmMine"}],
+  ["sw_list_components", {"doc": "AsmMine", "top_level_only": true}]
+]

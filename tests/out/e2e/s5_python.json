@@ -1,0 +1,9 @@
+[
+ [
+  "sw_run_python",
+  {
+   "code": "\nfrom collections import Counter\npart = typed(doc, \"IPartDoc\")\nbodies = part.GetBodies2(C.swSolidBody, True) or ()\nb = typed(bodies[0], \"IBody2\")\nfaces = typed_list(b.GetFaces(), \"IFace2\")\nkinds = Counter()\nloops = 0\nfor f in faces:\n    s = typed(f.GetSurface(), \"ISurface\")\n    kinds[\"plane\" if s.IsPlane() else \"cylinder\" if s.IsCylinder() else \"other\"] += 1\n    loops += f.GetLoopCount()\nF, E = b.GetFaceCount(), b.GetEdgeCount()\nV = len(b.GetVertices() or ())\nrings = sum(typed(e, \"IEdge\").GetStartVertex() is None for e in b.GetEdges() or ())   # closed circles: no vertex\nshells = 1\ngenus = shells - (V + rings - E + 2 * F - loops) // 2     # Euler-Poincare, one virtual vertex per ring edge\nresult = {\"document\": doc.GetTitle(), \"solid_bodies\": len(bodies), \"faces\": F, \"edges\": E, \"vertices\": V,\n          \"ring_edges\": rings, \"loops\": loops, \"face_types\": dict(kinds), \"genus_through_holes\": genus}\n",
+   "doc": "bracket"
+  }
+ ]
+]

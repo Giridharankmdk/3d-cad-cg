@@ -1,0 +1,446 @@
+﻿=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part93",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT", "doc": "Part93"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "i_asmpart",
+  "size_bytes": 23504,
+  "errors": [],
+  "warnings": []
+}
+=== sw_create_sketch {"plane": "Top Plane", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 100, "height": 60, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        -50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        30.0
+   
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== sw_set_material {"material": "ABS", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "configuration": "Default",
+  "material": "ABS",
+  "database": "SOLIDWORKS Materials",
+  "density_kg_m3": 1020.0
+}
+=== sw_save {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "title": "i_asmpart",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT",
+  "size_bytes": 56914,
+  "warnings": []
+}
+=== sw_new_document {"doc_type": "assembly", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"} -> ok
+{
+  "title": "Assem8",
+  "type": "assembly",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM", "doc": "Assem8"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM",
+  "format": "SOLIDWORKS assembly",
+  "title": "i_asm",
+  "size_bytes": 23345,
+  "errors": [],
+  "warnings": []
+}
+=== sw_insert_component {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "assembly": "i_asm",
+  "name": "i_asmpart-1",
+  "select_id": "i_asmpart-1@i_asm",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": true,
+  "constraint": "fully_constrained",
+  "origin_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_insert_component {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT", "x": 200, "y": 0, "z": 0, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "assembly": "i_asm",
+  "name": "i_asmpart-2",
+  "select_id": "i_asmpart-2@i_asm",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": false,
+  "constraint": "under_constrained",
+  "origin_mm": [
+    200.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "features": [
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfileFeature",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "i_asmpart-1",
+      "type": "Reference",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "i_asmpart-2",
+      "type": "Reference",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Mates",
+      "type": "MateGroup",
+      "suppressed": false,
+      "has_error": false
+    }
+  ]
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "mass_kg": 0.2448,
+  "mass_g": 244.8,
+  "volume_mm3": 240000.0,
+  "surface_area_mm2": 36800.0,
+  "density_kg_m3": 1020.0,
+  "center_of_mass_mm": [
+    100.0,
+    10.0,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0000816,
+    0.00266016,
+    0.00272544
+  ],
+  "mass_overridden": false
+}
+=== sw_get_bounding_box {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "min_mm": [
+    -50.0,
+    0.0,
+    -30.0
+  ],
+  "max_mm": [
+    250.0,
+    20.0,
+    30.0
+  ],
+  "size_mm": [
+    300.0,
+    20.0,
+    60.0
+  ],
+  "center_mm": [
+    100.0,
+    10.0,
+    0.0
+  ],
+  "method": "approximate (assembly box)"
+}
+=== sw_list_configurations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "active": "Default",
+  "configurations": [
+    {
+      "name": "Default",
+      "active": true,
+      "description": "Default",
+      "parent": null
+    }
+  ]
+}
+=== sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "count": 0,
+  "dimensions": []
+}
+=== sw_set_custom_property {"name": "Project", "value": "MCP", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "configuration": null,
+  "name": "Project",
+  "type": "text",
+  "value": "MCP",
+  "resolved_value": "MCP"
+}
+=== sw_get_custom_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "configuration": null,
+  "properties": [
+    {
+      "name": "Project",
+      "type": "text",
+      "value": "MCP",
+      "resolved_value": "MCP"
+    }
+  ]
+}
+=== sw_get_material {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> EXPECTED-ERR
+Error executing tool sw_get_material: i_asm is a assembly; materials apply to parts only.
+=== sw_set_material {"material": "ABS", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> EXPECTED-ERR
+Error executing tool sw_set_material: i_asm is a assembly; materials apply to parts only.
+=== sw_get_equations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "equations": []
+}
+=== sw_run_python {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM", "code": "doc.ClearSelection2(True)\next = typed(doc.Extension, 'IModelDocExtension')\nt = doc.GetTitle().split('.')[0]\nr = [ext.SelectByID2(f'i_asmpart-2@{t}', 'COMPONENT', 0, 0, 0, True, 0, None, 0)]\nr.append(ext.SelectByRay(0.2, 0.1, 0.0, 0, -1, 0, 0.0005, 2, True, 0, 0))\nresult = r"} -> ok
+{
+  "stdout": "",
+  "result": [
+    true,
+    true
+  ],
+  "error": null
+}
+=== sw_get_selection {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "count": 2,
+  "selection": [
+    {
+      "index": 1,
+      "type": "swSelCOMPONENTS",
+      "name": "i_asmpart-2",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"
+    },
+    {
+      "index": 2,
+      "type": "swSelFACES",
+      "area_mm2": 6000.0,
+      "feature": "Boss-Extrude1",
+      "surface": "plane",
+      "normal": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "component": "i_asmpart-2",
+      "pick_point_mm": [
+        200.0,
+        20.0,
+        0.0
+      ]
+    }
+  ]
+}
+=== sw_set_feature_suppression {"feature": "i_asmpart-2", "suppressed": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "feature": "i_asmpart-2",
+  "suppressed": false
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "mass_kg": 0.1224,
+  "mass_g": 122.4,
+  "volume_mm3": 120000.0,
+  "surface_area_mm2": 18400.0,
+  "density_kg_m3": 1020.0,
+  "center_of_mass_mm": [
+    0.0,
+    10.0,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0000408,
+    0.00010608,
+    0.00013872
+  ],
+  "mass_overridden": false
+}
+=== sw_set_feature_suppression {"feature": "i_asmpart-2", "suppressed": false, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "document": "i_asm",
+  "feature": "i_asmpart-2",
+  "suppressed": false
+}
+=== sw_run_python {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM", "code": "doc.ClearSelection2(True); result = 1"} -> ok
+{
+  "stdout": "",
+  "result": 1,
+  "error": null
+}
+=== sw_screenshot {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM", "orientation": "isometric"} -> ok
+[image C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\inspection\asm_28_sw_screenshot.png]
+{
+  "document": "i_asm",
+  "type": "assembly",
+  "orientation": "isometric",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asm.SLDASM"} -> ok
+{
+  "closed": "i_asm",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "closed": "i_asmpart",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false
+}

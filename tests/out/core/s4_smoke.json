@@ -1,0 +1,14 @@
+[
+ ["sw_connect", {}],
+ ["sw_activate_document", {"doc": "bracket.SLDPRT"}],
+ ["sw_add_note", {"text": "CORE TEST", "x_mm": 60, "y_mm": 40, "doc": "bracket"}],
+ ["sw_list_faces_edges", {"doc": "bracket.SLDPRT"}],
+ ["sw_fillet", {"radius": 2, "edge_points": [[30, 0, 10]], "doc": "bracket.SLDPRT"}],
+ ["sw_screenshot", {"doc": "bracket.SLDPRT", "orientation": "isometric", "width": 500, "height": 400}],
+ ["sw_get_feature_tree", {"doc": "bracket.SLDPRT"}],
+ ["sw_create_drawing", {"model_path": "bracket", "views": "front_only", "insert_dimensions": false}],
+ ["sw_close_document", {"doc": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDDRW"}, "always"],
+ ["sw_close_document", {"doc": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDASM"}, "always"],
+ ["sw_close_document", {"doc": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDPRT"}, "always"],
+ ["sw_list_documents", {}, "always"]
+]

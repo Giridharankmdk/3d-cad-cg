@@ -1,0 +1,61 @@
+﻿=== [0] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.step"} -> ok
+{
+  "title": "bracket.SLDPRT",
+  "path": null,
+  "type": "part",
+  "dirty": true,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": [],
+  "imported_from": "STEP",
+  "note": "Imported, not saved yet: save it with sw_save_as(path=...)."
+}
+=== [1] sw_list_documents {} -> ok
+{
+  "active": "bracket.SLDPRT",
+  "count": 4,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "bracket",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "shaft",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\shaft.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "bracket.SLDPRT",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}

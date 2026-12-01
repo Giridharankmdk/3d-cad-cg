@@ -1,0 +1,1420 @@
+﻿=== new part Part42
+=== [0] sw_create_sketch {"plane": "front", "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [1] sw_sketch_rectangle {"x1": 0, "y1": 0, "x2": 40, "y2": 30, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        0.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        0.0,
+        30.0
+      ],
+      "length": 30.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        30.0
+      ],
+      "end": [
+        40.0,
+        30.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        40.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        30.0
+      ],
+      "length": 30.0
+    }
+  ]
+}
+=== [2] sw_sketch_center_rectangle {"cx": 100, "cy": 0, "width": 40, "height": 20, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": false,
+      "start": [
+        80.0,
+        -10.0
+      ],
+      "end": [
+        120.0,
+        -10.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": false,
+      "start": [
+        80.0,
+        -10.0
+      ],
+      "end": [
+        80.0,
+        10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line7",
+      "type": "line",
+      "construction": false,
+      "start": [
+        80.0,
+        10.0
+      ],
+      "end": [
+        120.0,
+        10.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line8",
+      "type": "line",
+      "construction": false,
+      "start": [
+        120.0,
+        -10.0
+      ],
+      "end": [
+        120.0,
+        10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line9",
+      "type": "line",
+      "construction": true,
+      "start": [
+        80.0,
+        -10.0
+      ],
+      "end": [
+        120.0,
+        10.0
+      ],
+      "length": 44.72136
+    },
+    {
+      "name": "Line10",
+      "type": "line",
+      "construction": true,
+      "start": [
+        80.0,
+        10.0
+      ],
+      "end": [
+        120.0,
+        -10.0
+      ],
+      "length": 44.72136
+    }
+  ]
+}
+=== [3] sw_sketch_circle {"cx": 0, "cy": 80, "radius": 10, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        80.0
+      ],
+      "radius": 10.0
+    }
+  ]
+}
+=== [4] sw_sketch_arc {"cx": 60, "cy": 80, "x1": 75, "y1": 80, "x2": 60, "y2": 95, "direction": "ccw", "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc2",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        60.0,
+        80.0
+      ],
+      "radius": 15.0,
+      "start": [
+        75.0,
+        80.0
+      ],
+      "end": [
+        60.0,
+        95.0
+      ],
+      "direction": "ccw",
+      "length": 23.561945
+    }
+  ]
+}
+=== [5] sw_sketch_arc {"cx": 100, "cy": 80, "x1": 115, "y1": 80, "x2": 100, "y2": 95, "direction": "cw", "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc3",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        100.0,
+        80.0
+      ],
+      "radius": 15.0,
+      "start": [
+        115.0,
+        80.0
+      ],
+      "end": [
+        100.0,
+        95.0
+      ],
+      "direction": "cw",
+      "length": 70.685835
+    }
+  ]
+}
+=== [6] sw_sketch_three_point_arc {"x1": 140, "y1": 80, "x2": 170, "y2": 80, "x3": 155, "y3": 90, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc4",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        155.0,
+        73.75
+      ],
+      "radius": 16.25,
+      "start": [
+        140.0,
+        80.0
+      ],
+      "end": [
+        170.0,
+        80.0
+      ],
+      "direction": "cw",
+      "length": 38.220169
+    }
+  ]
+}
+=== [7] sw_sketch_polygon {"cx": 0, "cy": -60, "radius": 15, "sides": 6, "inscribed": true, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line11",
+      "type": "line",
+      "construction": false,
+      "start": [
+        15.0,
+        -60.0
+      ],
+      "end": [
+        7.5,
+        -47.009619
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line12",
+      "type": "line",
+      "construction": false,
+      "start": [
+        7.5,
+        -47.009619
+      ],
+      "end": [
+        -7.5,
+        -47.009619
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line13",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -7.5,
+        -47.009619
+      ],
+      "end": [
+        -15.0,
+        -60.0
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line14",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -15.0,
+        -60.0
+      ],
+      "end": [
+        -7.5,
+        -72.990381
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line15",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -7.5,
+        -72.990381
+      ],
+      "end": [
+        7.5,
+        -72.990381
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line16",
+      "type": "line",
+      "construction": false,
+      "start": [
+        7.5,
+        -72.990381
+      ],
+      "end": [
+        15.0,
+        -60.0
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Arc5",
+      "type": "circle",
+      "construction": true,
+      "center": [
+        0.0,
+        -60.0
+      ],
+      "radius": 15.0
+    }
+  ]
+}
+=== [8] sw_sketch_polygon {"cx": 60, "cy": -60, "radius": 15, "sides": 6, "inscribed": false, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line17",
+      "type": "line",
+      "construction": false,
+      "start": [
+        75.0,
+        -51.339746
+      ],
+      "end": [
+        60.0,
+        -42.679492
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line18",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        -42.679492
+      ],
+      "end": [
+        45.0,
+        -51.339746
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line19",
+      "type": "line",
+      "construction": false,
+      "start": [
+        45.0,
+        -51.339746
+      ],
+      "end": [
+        45.0,
+        -68.660254
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line20",
+      "type": "line",
+      "construction": false,
+      "start": [
+        45.0,
+        -68.660254
+      ],
+      "end": [
+        60.0,
+        -77.320508
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line21",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        -77.320508
+      ],
+      "end": [
+        75.0,
+        -68.660254
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line22",
+      "type": "line",
+      "construction": false,
+      "start": [
+        75.0,
+        -68.660254
+      ],
+      "end": [
+        75.0,
+        -51.339746
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Arc6",
+      "type": "circle",
+      "construction": true,
+      "center": [
+        60.0,
+        -60.0
+      ],
+      "radius": 15.0
+    }
+  ]
+}
+=== [9] sw_sketch_slot {"x1": 100, "y1": -60, "x2": 140, "y2": -60, "width": 10, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "slot": {
+    "width": 10.0,
+    "length": 40.0
+  }
+}
+=== [10] sw_sketch_point {"x": 200, "y": 0, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        200.0,
+        0.0
+      ]
+    }
+  ]
+}
+=== [11] sw_sketch_spline {"points": [[200, 20], [210, 40], [230, 30], [250, 50]], "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Spline1",
+      "type": "spline",
+      "construction": false,
+      "points": [
+        [
+          200.0,
+          20.0
+        ],
+        [
+          210.0,
+          40.0
+        ],
+        [
+          230.0,
+          30.0
+        ],
+        [
+          250.0,
+          50.0
+        ]
+      ]
+    }
+  ]
+}
+=== [12] sw_sketch_polyline {"points": [[-80, 0], [-40, 0], [-60, 30]], "closed": true, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line26",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -80.0,
+        0.0
+      ],
+      "end": [
+        -40.0,
+        0.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line27",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        0.0
+      ],
+      "end": [
+        -60.0,
+        30.0
+      ],
+      "length": 36.055513
+    },
+    {
+      "name": "Line28",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        30.0
+      ],
+      "end": [
+        -80.0,
+        0.0
+      ],
+      "length": 36.055513
+    }
+  ]
+}
+=== [13] sw_sketch_line {"x1": -80, "y1": -40, "x2": -40, "y2": -40, "construction": true, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line29",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -80.0,
+        -40.0
+      ],
+      "end": [
+        -40.0,
+        -40.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [14] sw_sketch_centerline {"x1": -80, "y1": -50, "x2": -40, "y2": -50, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line30",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -80.0,
+        -50.0
+      ],
+      "end": [
+        -40.0,
+        -50.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [15] sw_sketch_fillet {"x": 40, "y": 30, "radius": 5, "doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc9",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        35.0,
+        25.0
+      ],
+      "radius": 5.0,
+      "start": [
+        35.0,
+        30.0
+      ],
+      "end": [
+        40.0,
+        25.0
+      ],
+      "direction": "cw",
+      "length": 7.853982
+    }
+  ]
+}
+=== [16] sw_sketch_line {"x1": 5, "y1": 5, "x2": 5, "y2": 5, "doc": "Part42"} -> ERROR
+Error executing tool sw_sketch_line: SolidWorks did not create the line. Check the coordinates/sizes (zero-length or degenerate geometry is rejected).
+=== [17] sw_sketch_fillet {"x": 500, "y": 500, "radius": 5, "doc": "Part42"} -> ERROR
+Error executing tool sw_sketch_fillet: No sketch point within 0.5 mm of sketch point [500.0, 500.0] mm. Pick a point lying on the entity (e.g. a line's midpoint, a circle's quadrant, an endpoint or centre); sw_get_sketch_info lists the geometry.
+=== [18] sw_get_sketch_info {"doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 40,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "open_contours"
+  },
+  "editing": true,
+  "plane": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        80.0
+      ],
+      "radius": 10.0
+    },
+    {
+      "name": "Arc2",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        60.0,
+        80.0
+      ],
+      "radius": 15.0,
+      "start": [
+        75.0,
+        80.0
+      ],
+      "end": [
+        60.0,
+        95.0
+      ],
+      "direction": "ccw",
+      "length": 23.561945
+    },
+    {
+      "name": "Arc3",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        100.0,
+        80.0
+      ],
+      "radius": 15.0,
+      "start": [
+        115.0,
+        80.0
+      ],
+      "end": [
+        100.0,
+        95.0
+      ],
+      "direction": "cw",
+      "length": 70.685835
+    },
+    {
+      "name": "Arc4",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        155.0,
+        73.75
+      ],
+      "radius": 16.25,
+      "start": [
+        140.0,
+        80.0
+      ],
+      "end": [
+        170.0,
+        80.0
+      ],
+      "direction": "cw",
+      "length": 38.220169
+    },
+    {
+      "name": "Arc5",
+      "type": "circle",
+      "construction": true,
+      "center": [
+        0.0,
+        -60.0
+      ],
+      "radius": 15.0
+    },
+    {
+      "name": "Arc6",
+      "type": "circle",
+      "construction": true,
+      "center": [
+        60.0,
+        -60.0
+      ],
+      "radius": 15.0
+    },
+    {
+      "name": "Arc7",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        100.0,
+        -60.0
+      ],
+      "radius": 5.0,
+      "start": [
+        100.0,
+        -55.0
+      ],
+      "end": [
+        100.0,
+        -65.0
+      ],
+      "direction": "ccw",
+      "length": 15.707963
+    },
+    {
+      "name": "Arc8",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        140.0,
+        -60.0
+      ],
+      "radius": 5.0,
+      "start": [
+        140.0,
+        -65.0
+      ],
+      "end": [
+        140.0,
+        -55.0
+      ],
+      "direction": "ccw",
+      "length": 15.707963
+    },
+    {
+      "name": "Arc9",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        35.0,
+        25.0
+      ],
+      "radius": 5.0,
+      "start": [
+        35.0,
+        30.0
+      ],
+      "end": [
+        40.0,
+        25.0
+      ],
+      "direction": "cw",
+      "length": 7.853982
+    },
+    {
+      "name": "Line23",
+      "type": "line",
+      "construction": true,
+      "start": [
+        100.0,
+        -60.0
+      ],
+      "end": [
+        140.0,
+        -60.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        0.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        0.0,
+        30.0
+      ],
+      "length": 30.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        0.0,
+        30.0
+      ],
+      "end": [
+        35.0,
+        30.0
+      ],
+      "length": 35.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        40.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        25.0
+      ],
+      "length": 25.0
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": false,
+      "start": [
+        80.0,
+        -10.0
+      ],
+      "end": [
+        120.0,
+        -10.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": false,
+      "start": [
+        80.0,
+        -10.0
+      ],
+      "end": [
+        80.0,
+        10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line7",
+      "type": "line",
+      "construction": false,
+      "start": [
+        80.0,
+        10.0
+      ],
+      "end": [
+        120.0,
+        10.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line8",
+      "type": "line",
+      "construction": false,
+      "start": [
+        120.0,
+        -10.0
+      ],
+      "end": [
+        120.0,
+        10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line9",
+      "type": "line",
+      "construction": true,
+      "start": [
+        80.0,
+        -10.0
+      ],
+      "end": [
+        120.0,
+        10.0
+      ],
+      "length": 44.72136
+    },
+    {
+      "name": "Line10",
+      "type": "line",
+      "construction": true,
+      "start": [
+        80.0,
+        10.0
+      ],
+      "end": [
+        120.0,
+        -10.0
+      ],
+      "length": 44.72136
+    },
+    {
+      "name": "Line11",
+      "type": "line",
+      "construction": false,
+      "start": [
+        15.0,
+        -60.0
+      ],
+      "end": [
+        7.5,
+        -47.009619
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line12",
+      "type": "line",
+      "construction": false,
+      "start": [
+        7.5,
+        -47.009619
+      ],
+      "end": [
+        -7.5,
+        -47.009619
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line13",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -7.5,
+        -47.009619
+      ],
+      "end": [
+        -15.0,
+        -60.0
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line14",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -15.0,
+        -60.0
+      ],
+      "end": [
+        -7.5,
+        -72.990381
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line15",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -7.5,
+        -72.990381
+      ],
+      "end": [
+        7.5,
+        -72.990381
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line16",
+      "type": "line",
+      "construction": false,
+      "start": [
+        7.5,
+        -72.990381
+      ],
+      "end": [
+        15.0,
+        -60.0
+      ],
+      "length": 15.0
+    },
+    {
+      "name": "Line17",
+      "type": "line",
+      "construction": false,
+      "start": [
+        75.0,
+        -51.339746
+      ],
+      "end": [
+        60.0,
+        -42.679492
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line18",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        -42.679492
+      ],
+      "end": [
+        45.0,
+        -51.339746
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line19",
+      "type": "line",
+      "construction": false,
+      "start": [
+        45.0,
+        -51.339746
+      ],
+      "end": [
+        45.0,
+        -68.660254
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line20",
+      "type": "line",
+      "construction": false,
+      "start": [
+        45.0,
+        -68.660254
+      ],
+      "end": [
+        60.0,
+        -77.320508
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line21",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        -77.320508
+      ],
+      "end": [
+        75.0,
+        -68.660254
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line22",
+      "type": "line",
+      "construction": false,
+      "start": [
+        75.0,
+        -68.660254
+      ],
+      "end": [
+        75.0,
+        -51.339746
+      ],
+      "length": 17.320508
+    },
+    {
+      "name": "Line24",
+      "type": "line",
+      "construction": false,
+      "start": [
+        100.0,
+        -55.0
+      ],
+      "end": [
+        140.0,
+        -55.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line25",
+      "type": "line",
+      "construction": false,
+      "start": [
+        100.0,
+        -65.0
+      ],
+      "end": [
+        140.0,
+        -65.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line26",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -80.0,
+        0.0
+      ],
+      "end": [
+        -40.0,
+        0.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line27",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        0.0
+      ],
+      "end": [
+        -60.0,
+        30.0
+      ],
+      "length": 36.055513
+    },
+    {
+      "name": "Line28",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        30.0
+      ],
+      "end": [
+        -80.0,
+        0.0
+      ],
+      "length": 36.055513
+    },
+    {
+      "name": "Line29",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -80.0,
+        -40.0
+      ],
+      "end": [
+        -40.0,
+        -40.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line30",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -80.0,
+        -50.0
+      ],
+      "end": [
+        -40.0,
+        -50.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Spline1",
+      "type": "spline",
+      "construction": false,
+      "points": [
+        [
+          200.0,
+          20.0
+        ],
+        [
+          210.0,
+          40.0
+        ],
+        [
+          230.0,
+          30.0
+        ],
+        [
+          250.0,
+          50.0
+        ]
+      ]
+    }
+  ],
+  "points": [
+    [
+      100.0,
+      0.0
+    ],
+    [
+      120.0,
+      -60.0
+    ],
+    [
+      200.0,
+      0.0
+    ]
+  ]
+}
+=== [19] sw_screenshot {"doc": "Part42", "orientation": "front", "width": 1000, "height": 700} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\sketch\steps_entities_19_sw_screenshot_0.png]
+{
+  "document": "Part42",
+  "type": "part",
+  "orientation": "front",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1000,
+    598
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== [20] sw_close_sketch {"doc": "Part42"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 40,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "open_contours"
+  },
+  "closed": true
+}
+=== [21] sw_get_sketch_info {"name": "Sketch1", "doc": "Part42", "max_entities": 3} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 40,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "open_contours"
+  },
+  "editing": false,
+  "plane": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        80.0
+      ],
+      "radius": 10.0
+    },
+    {
+      "name": "Arc2",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        60.0,
+        80.0
+      ],
+      "radius": 15.0,
+      "start": [
+        75.0,
+        80.0
+      ],
+      "end": [
+        60.0,
+        95.0
+      ],
+      "direction": "ccw",
+      "length": 23.561945
+    },
+    {
+      "name": "Arc3",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        100.0,
+        80.0
+      ],
+      "radius": 15.0,
+      "start": [
+        115.0,
+        80.0
+      ],
+      "end": [
+        100.0,
+        95.0
+      ],
+      "direction": "cw",
+      "length": 70.685835
+    }
+  ],
+  "points": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      35.0,
+      25.0
+    ],
+    [
+      0.0,
+      30.0
+    ]
+  ],
+  "truncated": true
+}
+=== closed Part42 {
+  "closed": "Part42",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+FAILED STEPS: 2

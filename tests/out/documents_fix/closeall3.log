@@ -1,0 +1,506 @@
+﻿=== [0] sw_new_document {"doc_type": "drawing", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Drawing.drwdot"} -> ok
+{
+  "title": "Draw30 - Sheet1",
+  "type": "drawing",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Drawing.drwdot",
+  "sheet": {
+    "name": "Sheet1",
+    "paper_size": "A3",
+    "width_mm": 420.0,
+    "height_mm": 297.0
+  }
+}
+=== [1] sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part128",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== [2] sw_run_python {"code": "\ndoc.ClearSelection2(True)\nselect(doc, \"Front Plane\", \"PLANE\")\nsm = typed(doc.SketchManager, \"ISketchManager\")\nsm.InsertSketch(True); sm.AddToDB = True\nsm.CreateCenterRectangle(0, 0, 0, mm(25), mm(15), 0)\nsm.AddToDB = False; sm.InsertSketch(True)\ndoc.ClearSelection2(True)\nselect(doc, \"Sketch1\", \"SKETCH\")\nfm = typed(doc.FeatureManager, \"IFeatureManager\")\nf = typed(fm.FeatureExtrusion2(True, False, False, 0, 0, mm(20), 0, False, False, False, False, 0, 0,\n      False, False, False, False, True, True, True, 0, 0, False), \"IFeature\")\nresult = f.Name if f else None\n", "doc": "Part128"} -> ok
+{
+  "stdout": "",
+  "result": "Boss-Extrude1",
+  "error": null
+}
+=== [3] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM"} -> ok
+{
+  "title": "df_asm",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+  "type": "assembly",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": []
+}
+=== [4] sw_run_python {"code": "doc.SetSaveFlag(); result = bool(doc.GetSaveFlag())", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "stdout": "",
+  "result": true,
+  "error": null
+}
+=== [5] sw_list_documents {} -> ok
+{
+  "active": "df_asm",
+  "count": 5,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "Part128",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_asm",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+      "type": "assembly",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    },
+    {
+      "title": "Draw30 - Sheet1",
+      "path": null,
+      "type": "drawing",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": null,
+      "active": false
+    }
+  ]
+}
+=== [6] sw_list_documents {} -> ok
+{
+  "active": "df_asm",
+  "count": 5,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "Part128",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_asm",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+      "type": "assembly",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    },
+    {
+      "title": "Draw30 - Sheet1",
+      "path": null,
+      "type": "drawing",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": null,
+      "active": false
+    }
+  ]
+}
+=== [7] sw_close_all {"exclude": ["Part1"]} -> ok
+{
+  "closed": [
+    "Draw30 - Sheet1",
+    "df_asm",
+    "Part128"
+  ],
+  "saved": [],
+  "kept_open": [
+    "Part1"
+  ],
+  "unsaved_changes_discarded": [
+    "Part128",
+    "df_box"
+  ],
+  "still_open": [
+    "Part1"
+  ]
+}
+=== [8] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [9] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM"} -> ok
+{
+  "title": "df_asm",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+  "type": "assembly",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": []
+}
+=== [10] sw_run_python {"code": "doc.SetSaveFlag(); result = bool(doc.GetSaveFlag())", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "stdout": "",
+  "result": true,
+  "error": null
+}
+=== [11] sw_list_documents {} -> ok
+{
+  "active": "df_asm",
+  "count": 3,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_asm",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+      "type": "assembly",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [12] sw_close_all {"save": true, "exclude": ["Part1"]} -> ok
+{
+  "closed": [
+    "df_asm"
+  ],
+  "saved": [
+    "df_box"
+  ],
+  "kept_open": [
+    "Part1"
+  ],
+  "unsaved_changes_discarded": [],
+  "still_open": [
+    "Part1"
+  ]
+}
+=== [13] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [14] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM"} -> ok
+{
+  "title": "df_asm",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+  "type": "assembly",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": []
+}
+=== [15] sw_run_python {"code": "doc.SetSaveFlag(); result = bool(doc.GetSaveFlag())", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "stdout": "",
+  "result": true,
+  "error": null
+}
+=== [16] sw_run_python {"code": "result = list(doc.GetDependencies2(True, False, False) or ())", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM"} -> ok
+{
+  "stdout": "",
+  "result": [
+    "df_box",
+    "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"
+  ],
+  "error": null
+}
+=== [17] sw_list_documents {} -> ok
+{
+  "active": "df_asm",
+  "count": 3,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_asm",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+      "type": "assembly",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [18] sw_close_all {"save": true, "exclude": ["Part1", "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM"]} -> ok
+{
+  "closed": [],
+  "saved": [],
+  "kept_open": [
+    "Part1",
+    "df_asm"
+  ],
+  "unsaved_changes_discarded": [],
+  "still_open": [
+    "Part1",
+    "df_asm"
+  ]
+}
+=== [19] sw_list_documents {} -> ok
+{
+  "active": "df_asm",
+  "count": 3,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_box",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_asm",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+      "type": "assembly",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [20] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM"} -> ERROR (expected)
+Error executing tool sw_close_document: Unsaved changes in its hidden references df_box. Pass save=true to keep them or discard_changes=true to close without saving.
+=== [21] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM", "discard_changes": true} -> ok
+{
+  "closed": "df_asm",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false,
+  "references_discarded": [
+    "df_box"
+  ]
+}
+=== [22] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [23] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM"} -> ok
+{
+  "title": "df_asm",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+  "type": "assembly",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": []
+}
+=== [24] sw_run_python {"code": "doc.SetSaveFlag(); result = bool(doc.GetSaveFlag())", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "stdout": "",
+  "result": true,
+  "error": null
+}
+=== [25] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM", "save": true} -> ok
+{
+  "closed": "df_asm",
+  "saved": true,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false,
+  "references_discarded": []
+}
+=== [26] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [27] sw_new_document {"doc_type": "drawing", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Drawing.drwdot"} -> ok
+{
+  "title": "Draw31 - Sheet1",
+  "type": "drawing",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Drawing.drwdot",
+  "sheet": {
+    "name": "Sheet1",
+    "paper_size": "A3",
+    "width_mm": 420.0,
+    "height_mm": 297.0
+  }
+}
+=== [28] sw_close_document {"doc": "Draw31", "discard_changes": true} -> ok
+{
+  "closed": "Draw31 - Sheet1",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false,
+  "references_discarded": []
+}
+=== [29] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+
+FAILURES: none

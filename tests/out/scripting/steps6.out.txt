@@ -1,0 +1,7 @@
+﻿=== [0] sw_run_macro {"path": "tests/out/scripting/macro_test.swb", "module": "macro_test"} -> ok
+{
+  "ok": true,
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\scripting\\macro_test.swb",
+  "module": "macro_test",
+  "procedure": "main"
+}

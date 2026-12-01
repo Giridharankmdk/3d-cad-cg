@@ -1,0 +1,130 @@
+﻿=== [0] sw_set_feature_suppression {"feature": "Concentric2", "suppressed": true, "doc": "Assem17"} -> ok
+{
+  "document": "Assem17",
+  "feature": "Concentric2",
+  "suppressed": true
+}
+=== [1] sw_move_component {"name": "shaft-1", "x": 2, "relative": true, "doc": "Assem17"} -> ok
+{
+  "component": "shaft-1",
+  "fixed": false,
+  "origin_mm": [
+    52.0,
+    50.0,
+    30.0
+  ],
+  "axes": {
+    "x": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "y": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [2] sw_check_interference {"doc": "Assem17"} -> ok
+{
+  "interference_count": 1,
+  "total_volume_mm3": 158.3173,
+  "interferences": [
+    {
+      "components": [
+        "bracket-1",
+        "shaft-1"
+      ],
+      "volume_mm3": 158.3173
+    }
+  ]
+}
+=== [3] sw_set_feature_suppression {"feature": "Concentric2", "suppressed": false, "doc": "Assem17"} -> ok
+{
+  "document": "Assem17",
+  "feature": "Concentric2",
+  "suppressed": false
+}
+=== [4] sw_rebuild {"doc": "Assem17"} -> ok
+{
+  "title": "Assem17",
+  "forced": false,
+  "ok": true,
+  "status": "rebuilt",
+  "problems": []
+}
+=== [5] sw_list_components {"doc": "Assem17"} -> ok
+{
+  "name": "bracket-1",
+  "select_id": "bracket-1@Assem17",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": true,
+  "constraint": "fully_constrained",
+  "origin_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+{
+  "name": "shaft-1",
+  "select_id": "shaft-1@Assem17",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\shaft.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": false,
+  "constraint": "under_constrained",
+  "origin_mm": [
+    50.0,
+    50.0,
+    30.0
+  ],
+  "axes": {
+    "x": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "y": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [6] sw_check_interference {"doc": "Assem17"} -> ok
+{
+  "interference_count": 0,
+  "total_volume_mm3": 0,
+  "interferences": []
+}

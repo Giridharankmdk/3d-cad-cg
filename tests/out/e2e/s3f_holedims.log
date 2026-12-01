@@ -1,0 +1,238 @@
+﻿=== [0] sw_edit_sketch {"name": "Sketch1", "doc": "bracket"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "plane": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== [1] sw_add_sketch_relation {"relation": "coincident", "points": [[0, 0], [0, 0]], "kinds": ["point", "origin"], "doc": "bracket"} -> ok
+{
+  "relation": "coincident",
+  "id": "sgCOINCIDENT",
+  "picked": [
+    "point [0.0, 0.0]",
+    "origin"
+  ],
+  "relations": 9,
+  "sketch": "Sketch1",
+  "status": "fully_defined"
+}
+=== [2] sw_close_sketch {"doc": "bracket"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "fully_defined",
+  "fully_defined": true,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== [3] sw_edit_sketch {"name": "Sketch2", "doc": "bracket"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 4,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 4,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "plane": "planar face",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      10.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== [4] sw_add_dimension {"entity_point": [50, 30], "entity_kind": "point", "second_point": [0, 0], "second_kind": "origin", "orientation": "horizontal", "text_point": [25, 50], "value": 50, "doc": "bracket"} -> ok
+{
+  "name": "D2",
+  "full_name": "D2@Sketch2",
+  "kind": "linear",
+  "value": 50.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "point [50.0, 30.0]",
+    "origin"
+  ],
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [5] sw_add_dimension {"entity_point": [50, 30], "entity_kind": "point", "second_point": [0, 0], "second_kind": "origin", "orientation": "vertical", "text_point": [70, 15], "value": 30, "doc": "bracket"} -> ok
+{
+  "name": "D3",
+  "full_name": "D3@Sketch2",
+  "kind": "linear",
+  "value": 30.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "point [50.0, 30.0]",
+    "origin"
+  ],
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [6] sw_add_dimension {"entity_point": [50, 30], "entity_kind": "point", "second_point": [-50, 30], "second_kind": "point", "orientation": "horizontal", "text_point": [0, 55], "value": 100, "doc": "bracket"} -> ok
+{
+  "name": "D4",
+  "full_name": "D4@Sketch2",
+  "kind": "linear",
+  "value": 100.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "point [50.0, 30.0]",
+    "point [-50.0, 30.0]"
+  ],
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [7] sw_add_dimension {"entity_point": [50, 30], "entity_kind": "point", "second_point": [50, -30], "second_kind": "point", "orientation": "vertical", "text_point": [75, 0], "value": 60, "doc": "bracket"} -> ok
+{
+  "name": "D5",
+  "full_name": "D5@Sketch2",
+  "kind": "linear",
+  "value": 60.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "point [50.0, 30.0]",
+    "point [50.0, -30.0]"
+  ],
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [8] sw_add_dimension {"entity_point": [-50, -30], "entity_kind": "point", "second_point": [-50, 30], "second_kind": "point", "orientation": "vertical", "text_point": [-75, 0], "value": 60, "doc": "bracket"} -> ok
+{
+  "name": "D6",
+  "full_name": "D6@Sketch2",
+  "kind": "linear",
+  "value": 60.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "point [-50.0, -30.0]",
+    "point [-50.0, 30.0]"
+  ],
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [9] sw_add_dimension {"entity_point": [-50, -30], "entity_kind": "point", "second_point": [50, -30], "second_kind": "point", "orientation": "horizontal", "text_point": [0, -55], "value": 100, "doc": "bracket"} -> ok
+{
+  "name": "D7",
+  "full_name": "D7@Sketch2",
+  "kind": "linear",
+  "value": 100.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "point [-50.0, -30.0]",
+    "point [50.0, -30.0]"
+  ],
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [10] sw_close_sketch {"doc": "bracket"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 4,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 4,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== [11] sw_rebuild {"doc": "bracket"} -> ok
+{
+  "title": "bracket",
+  "forced": false,
+  "ok": true,
+  "status": "rebuilt",
+  "problems": []
+}
+=== [12] sw_get_mass_properties {"doc": "bracket"} -> ok
+{
+  "document": "bracket",
+  "material": "6061 Alloy",
+  "mass_kg": 0.33564,
+  "mass_g": 335.64,
+  "volume_mm3": 124311.283,
+  "surface_area_mm2": 30685.1548,
+  "density_kg_m3": 2700.0,
+  "center_of_mass_mm": [
+    0.0,
+    12.255729,
+    -8.521331
+  ],
+  "principal_moments_kg_m2": [
+    0.000283839,
+    0.000370478,
+    0.000557377
+  ],
+  "mass_overridden": false
+}
+=== [13] sw_save {"doc": "bracket"} -> ok
+{
+  "title": "bracket",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+  "size_bytes": 88195,
+  "warnings": []
+}

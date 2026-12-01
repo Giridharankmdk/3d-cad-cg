@@ -1,0 +1,16 @@
+[
+  ["sw_run_python", {"doc": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/scripting/script_box.SLDPRT", "code": "result = doc.GetTitle()"}],
+  ["sw_run_python", {"code": "sw._oleobj_.Invoke(987654, 0, 1, 1)"}],
+  ["sw_api_help", {"query": "FeatureExtrusion", "max_results": 6}],
+  ["sw_api_help", {"query": "SelectByID2"}],
+  ["sw_api_help", {"query": "swEndCond"}],
+  ["sw_api_help", {"query": "RunMacro2"}],
+  ["sw_api_help", {"query": "^(ClearSelection2|ForceRebuild3|ShowNamedView2|EditRebuild3|InsertSketch|GetPartBox|SetUserPreferenceToggle|GetCurrentFileName)$"}],
+  ["sw_api_help", {"query": "", "interface": "MassProperty", "max_results": 5}],
+  ["sw_api_help", {"query": "Save", "interface": "IModelDocExtension"}],
+  ["sw_api_help", {"query": "", "interface": "IFeatureMgr"}],
+  ["sw_api_help", {"query": ""}],
+  ["sw_api_help", {"query": "Volume", "max_results": 3}],
+  ["sw_api_help", {"query": "zzqqxx_nothing"}],
+  ["sw_api_help", {"query": "swRunMacroError"}]
+]

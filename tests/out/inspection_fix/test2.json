@@ -1,0 +1,18 @@
+[
+  ["sw_run_python", {"code": "doc.ClearSelection2(True); select(doc, '', 'EDGE', mm(26), 0, mm(20)); select(doc, '', 'EDGE', 0, mm(-30), mm(20), append=True); result = 'ok'", "doc": "fix_dim"}],
+  ["sw_get_selection", {"doc": "fix_dim"}],
+  ["sw_run_python", {"code": "doc.ClearSelection2(True)", "doc": "fix_dim"}],
+  ["sw_set_dimension", {"full_name": "D2@Sketch2", "value": 200, "doc": "fix_dim"}, "always"],
+  ["sw_list_dimensions", {"feature": "Cut-Extrude1", "doc": "fix_dim"}, "always"],
+  ["sw_rebuild", {"doc": "fix_dim"}, "always"],
+  ["sw_set_dimension", {"full_name": "D2@Sketch2", "value": 200, "keep_on_error": true, "doc": "fix_dim"}, "always"],
+  ["sw_set_dimension", {"full_name": "D2@Sketch2", "value": 25, "doc": "fix_dim"}, "always"],
+  ["sw_add_equation", {"equation": "\"D2@Sketch2\" = 250", "doc": "fix_dim"}, "always"],
+  ["sw_get_equations", {"doc": "fix_dim"}, "always"],
+  ["sw_list_dimensions", {"feature": "Cut-Extrude1", "doc": "fix_dim"}, "always"],
+  ["sw_add_equation", {"equation": "\"D2@Sketch2\" = 30", "doc": "fix_dim"}, "always"],
+  ["sw_add_equation", {"equation": "\"Width\" = 40", "doc": "fix_dim"}, "always"],
+  ["sw_get_equations", {"doc": "fix_dim"}, "always"],
+  ["sw_list_dimensions", {"feature": "Cut-Extrude1", "doc": "fix_dim"}, "always"],
+  ["sw_rebuild", {"doc": "fix_dim"}, "always"]
+]

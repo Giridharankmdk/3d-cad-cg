@@ -1,0 +1,10 @@
+[
+  ["sw_set_display_mode", {"mode": "shaded_with_edges", "doc": "view_box"}],
+  ["sw_screenshot", {"doc": "view_box", "orientation": "front", "width": 800, "height": 600}],
+  ["sw_screenshot", {"doc": "view_box", "orientation": "isometric"}],
+  ["sw_screenshot", {"doc": "view_box", "orientation": "right", "width": 600, "height": 900}],
+  ["sw_screenshot", {"doc": "view_box", "orientation": "top", "width": 2000, "height": 2000}],
+  ["sw_screenshot", {"doc": "view_box.SLDDRW"}],
+  ["sw_screenshot", {"doc": "view_asm", "orientation": "dimetric"}],
+  ["sw_screenshot_views", {"doc": "view_box"}]
+]

@@ -1,0 +1,11 @@
+[
+  ["sw_add_mate", {"mate_type": "concentric", "entity1": "shaft-1", "entity1_point": [46.0151, -10.0, 30.3477], "entity2": "bracket-1", "entity2_point": [53.6249, 3.3333, 31.6913], "doc": "Assem17"}],
+  ["sw_add_mate", {"mate_type": "coincident", "entity1": "shaft-1", "entity1_point": [43.8298, 10.0, 35.0126], "entity2": "bracket-1", "entity2_point": [-9.3788, 10.0, 13.1665], "doc": "Assem17"}],
+  ["sw_list_components", {"doc": "Assem17"}],
+  ["sw_list_mates", {"doc": "Assem17"}],
+  ["sw_rebuild", {"doc": "Assem17"}],
+  ["sw_check_interference", {"doc": "Assem17"}],
+  ["sw_get_mass_properties", {"doc": "Assem17"}],
+  ["sw_screenshot", {"doc": "Assem17", "orientation": "isometric", "hide_reference_geometry": true}],
+  ["sw_screenshot", {"doc": "Assem17", "orientation": "front", "hide_reference_geometry": true}]
+]

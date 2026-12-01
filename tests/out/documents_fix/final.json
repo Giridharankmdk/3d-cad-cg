@@ -1,0 +1,14 @@
+[
+  ["sw_open_document", {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"}],
+  ["sw_activate_document", {"doc": "df_box"}],
+  ["sw_rebuild", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "force": true}],
+  ["sw_save", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"}],
+  ["sw_save_as", {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.pdf", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "overwrite": true}],
+  ["sw_close_document", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"}, "always"],
+  ["sw_open_document", {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.x_t"}],
+  ["sw_save_as", {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_imp.SLDPRT", "doc": "df_box.sldprt", "overwrite": true}],
+  ["sw_list_documents", {}],
+  ["sw_close_document", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_imp.SLDPRT", "discard_changes": true}, "always"],
+  ["sw_close_document", {"doc": "df_box.sldprt", "discard_changes": true}, "always"],
+  ["sw_list_documents", {}, "always"]
+]

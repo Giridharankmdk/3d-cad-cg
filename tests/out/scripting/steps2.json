@@ -1,0 +1,7 @@
+[
+  ["sw_run_python", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\scripting\\script_box.SLDPRT", "code": "mp = typed(typed(doc.Extension, 'IModelDocExtension').CreateMassProperty(), 'IMassProperty')\nfeats = []\nf = typed(doc.FirstFeature(), 'IFeature')\nwhile f is not None:\n    feats.append((f.Name, f.GetTypeName2()))\n    f = typed(f.GetNextFeature(), 'IFeature')\nprint('volume m3', mp.Volume)\nresult = {'title': doc.GetTitle(), 'volume_mm3': round(mp.Volume * 1e9, 3), 'features': feats[-3:]}"}],
+  ["sw_run_python", {"doc": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/scripting/script_box.SLDPRT", "code": "result = doc.GetTitle()"}],
+  ["sw_run_python", {"doc": "script_box", "code": "result = doc.GetTitle()"}],
+  ["sw_run_python", {"code": "sw._oleobj_.Invoke(987654, 0, 1, 1)"}],
+  ["sw_run_python", {"code": "print('x' * 30000)"}]
+]

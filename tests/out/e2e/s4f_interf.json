@@ -1,0 +1,9 @@
+[
+  ["sw_set_feature_suppression", {"feature": "Concentric2", "suppressed": true, "doc": "Assem17"}],
+  ["sw_move_component", {"name": "shaft-1", "x": 2, "relative": true, "doc": "Assem17"}],
+  ["sw_check_interference", {"doc": "Assem17"}],
+  ["sw_set_feature_suppression", {"feature": "Concentric2", "suppressed": false, "doc": "Assem17"}, "always"],
+  ["sw_rebuild", {"doc": "Assem17"}, "always"],
+  ["sw_list_components", {"doc": "Assem17"}, "always"],
+  ["sw_check_interference", {"doc": "Assem17"}, "always"]
+]

@@ -1,0 +1,19 @@
+[
+  ["sw_set_sheet", {"scale": 0.5, "doc": "dwg_block - Sheet1"}],
+  ["sw_set_sheet", {"projection": "first_angle", "doc": "dwg_block - Sheet1"}],
+  ["sw_list_drawing_views", {"doc": "dwg_block - Sheet1"}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}],
+  ["sw_set_sheet", {"paper": "A2", "doc": "dwg_block - Sheet1"}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}],
+  ["sw_set_sheet", {"sheet_format": "none", "paper": "A4", "doc": "dwg_block - Sheet1"}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}],
+  ["sw_set_sheet", {"doc": "dwg_block - Sheet1"}],
+  ["sw_set_sheet", {"sheet_format": "C:\\nope\\x.slddrt", "doc": "dwg_block - Sheet1"}],
+  ["sw_move_drawing_view", {"view": "Nope", "x_mm": 10, "doc": "dwg_block - Sheet1"}],
+  ["sw_add_note", {"text": "x", "x_mm": 1, "y_mm": 1, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT"}],
+  ["sw_add_note", {"text": "x", "x_mm": 1, "y_mm": 1, "view": "Nope", "doc": "dwg_block - Sheet1"}],
+  ["sw_create_drawing", {"model_path": "C:\\nope\\missing.SLDPRT"}],
+  ["sw_add_drawing_view", {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT", "orientation": "*Sideways", "x_mm": 1, "y_mm": 1, "doc": "dwg_block - Sheet1"}],
+  ["sw_insert_model_dimensions", {"views": ["Nope"], "doc": "dwg_block - Sheet1"}],
+  ["sw_list_drawing_views", {"doc": "dwg_block - Sheet1"}]
+]

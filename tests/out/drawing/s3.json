@@ -1,0 +1,5 @@
+[
+  ["sw_close_document", {"doc": "dwg_block - Sheet1"}],
+  ["sw_create_drawing", {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT", "insert_dimensions": false}],
+  ["sw_list_drawing_views", {"doc": "dwg_block"}]
+]

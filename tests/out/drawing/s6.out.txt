@@ -1,0 +1,387 @@
+﻿=== [0] sw_set_sheet {"scale": 0.5, "doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A4",
+    "size_mm": [
+      297.0,
+      210.0
+    ],
+    "scale": "1:2",
+    "projection": "first_angle",
+    "sheet_format": null
+  }
+}
+=== [1] sw_set_sheet {"projection": "first_angle", "doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A4",
+    "size_mm": [
+      297.0,
+      210.0
+    ],
+    "scale": "1:2",
+    "projection": "first_angle",
+    "sheet_format": null
+  }
+}
+=== [2] sw_list_drawing_views {"doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "path": null,
+  "active_sheet": "Sheet1",
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "paper": "A4",
+      "size_mm": [
+        297.0,
+        210.0
+      ],
+      "scale": "1:2",
+      "projection": "first_angle",
+      "sheet_format": null,
+      "views": [
+        {
+          "name": "Drawing View1",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Front",
+          "scale": "1:2",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            147.14,
+            105.82
+          ],
+          "size_mm": [
+            68.4,
+            38.4
+          ],
+          "outline_mm": [
+            112.94,
+            86.62,
+            181.34,
+            125.02
+          ]
+        },
+        {
+          "name": "Drawing View2",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:2",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            147.14,
+            215.62
+          ],
+          "size_mm": [
+            68.4,
+            18.4
+          ],
+          "outline_mm": [
+            112.94,
+            206.43,
+            181.34,
+            224.82
+          ]
+        },
+        {
+          "name": "Drawing View3",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:2",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            283.37,
+            105.82
+          ],
+          "size_mm": [
+            18.4,
+            38.4
+          ],
+          "outline_mm": [
+            274.17,
+            86.62,
+            292.56,
+            125.02
+          ]
+        },
+        {
+          "name": "Drawing View4",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Isometric",
+          "scale": "1:2",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            300.0,
+            230.0
+          ],
+          "size_mm": [
+            57.9,
+            61.47
+          ],
+          "outline_mm": [
+            271.05,
+            199.26,
+            328.95,
+            260.74
+          ]
+        },
+        {
+          "name": "Drawing View5",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Back",
+          "scale": "1:2",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            360.0,
+            120.0
+          ],
+          "size_mm": [
+            68.4,
+            38.4
+          ],
+          "outline_mm": [
+            325.8,
+            100.8,
+            394.2,
+            139.2
+          ]
+        }
+      ]
+    }
+  ]
+}
+=== [3] sw_screenshot {"doc": "dwg_block - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\03_sw_screenshot_0.png]
+{
+  "document": "dwg_block - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}
+=== [4] sw_set_sheet {"paper": "A2", "doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A2",
+    "size_mm": [
+      594.0,
+      420.0
+    ],
+    "scale": "1:2",
+    "projection": "first_angle",
+    "sheet_format": null
+  }
+}
+=== [5] sw_screenshot {"doc": "dwg_block - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\05_sw_screenshot_0.png]
+{
+  "document": "dwg_block - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}
+=== [6] sw_set_sheet {"sheet_format": "none", "paper": "A4", "doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A4",
+    "size_mm": [
+      297.0,
+      210.0
+    ],
+    "scale": "1:2",
+    "projection": "first_angle",
+    "sheet_format": null
+  }
+}
+=== [7] sw_screenshot {"doc": "dwg_block - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\07_sw_screenshot_0.png]
+{
+  "document": "dwg_block - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}
+=== [8] sw_set_sheet {"doc": "dwg_block - Sheet1"} -> ERROR
+Error executing tool sw_set_sheet: Nothing to change: give scale, paper, projection and/or sheet_format.
+=== [9] sw_set_sheet {"sheet_format": "C:\\nope\\x.slddrt", "doc": "dwg_block - Sheet1"} -> ERROR
+Error executing tool sw_set_sheet: Sheet format not found: 'C:\\nope\\x.slddrt' (expected an existing .SLDDRT file).
+=== [10] sw_move_drawing_view {"view": "Nope", "x_mm": 10, "doc": "dwg_block - Sheet1"} -> ERROR
+Error executing tool sw_move_drawing_view: No drawing view named 'Nope'. Views: ['Drawing View1', 'Drawing View2', 'Drawing View3', 'Drawing View4', 'Drawing View5'].
+=== [11] sw_add_note {"text": "x", "x_mm": 1, "y_mm": 1, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT"} -> ERROR
+Error executing tool sw_add_note: 'dwg_block' is a part, not a drawing. Create one with sw_create_drawing or open a .SLDDRW.
+=== [12] sw_add_note {"text": "x", "x_mm": 1, "y_mm": 1, "view": "Nope", "doc": "dwg_block - Sheet1"} -> ERROR
+Error executing tool sw_add_note: No drawing view named 'Nope' (see sw_list_drawing_views).
+=== [13] sw_create_drawing {"model_path": "C:\\nope\\missing.SLDPRT"} -> ERROR
+Error executing tool sw_create_drawing: Model file not found: 'C:\\nope\\missing.SLDPRT'. Pass the full path of a saved .SLDPRT/.SLDASM.
+=== [14] sw_add_drawing_view {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT", "orientation": "*Sideways", "x_mm": 1, "y_mm": 1, "doc": "dwg_block - Sheet1"} -> ERROR
+Error executing tool sw_add_drawing_view: 1 validation error for sw_add_drawing_viewArguments
+orientation
+  Input should be '*Front', '*Top', '*Right', '*Isometric', '*Back', '*Bottom', '*Left', '*Trimetric' or '*Dimetric' [type=literal_error, input_value='*Sideways', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+=== [15] sw_insert_model_dimensions {"views": ["Nope"], "doc": "dwg_block - Sheet1"} -> ERROR
+Error executing tool sw_insert_model_dimensions: Could not select drawing view 'Nope' (see sw_list_drawing_views).
+=== [16] sw_list_drawing_views {"doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "path": null,
+  "active_sheet": "Sheet1",
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "paper": "A4",
+      "size_mm": [
+        297.0,
+        210.0
+      ],
+      "scale": "1:2",
+      "projection": "first_angle",
+      "sheet_format": null,
+      "views": [
+        {
+          "name": "Drawing View1",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Front",
+          "scale": "1:2",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            147.14,
+            105.82
+          ],
+          "size_mm": [
+            68.4,
+            38.4
+          ],
+          "outline_mm": [
+            112.94,
+            86.62,
+            181.34,
+            125.02
+          ]
+        },
+        {
+          "name": "Drawing View2",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:2",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            147.14,
+            215.62
+          ],
+          "size_mm": [
+            68.4,
+            18.4
+          ],
+          "outline_mm": [
+            112.94,
+            206.43,
+            181.34,
+            224.82
+          ]
+        },
+        {
+          "name": "Drawing View3",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:2",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            283.37,
+            105.82
+          ],
+          "size_mm": [
+            18.4,
+            38.4
+          ],
+          "outline_mm": [
+            274.17,
+            86.62,
+            292.56,
+            125.02
+          ]
+        },
+        {
+          "name": "Drawing View4",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Isometric",
+          "scale": "1:2",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            300.0,
+            230.0
+          ],
+          "size_mm": [
+            57.9,
+            61.47
+          ],
+          "outline_mm": [
+            271.05,
+            199.26,
+            328.95,
+            260.74
+          ]
+        },
+        {
+          "name": "Drawing View5",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Back",
+          "scale": "1:2",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            360.0,
+            120.0
+          ],
+          "size_mm": [
+            68.4,
+            38.4
+          ],
+          "outline_mm": [
+            325.8,
+            100.8,
+            394.2,
+            139.2
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+﻿uv : [10/14/26 10:51:50] INFO     Tool 'sw_add_mate' failed: "Error    server.py:453
+At line:1 char:371
++ ... tegration"; uv run python tests/mcp_call.py --script tests/out/e2e/s6 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/14/26 10:51...  server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             executing tool sw_add_mate: No face               
+                             at [90.0, 93.8298, 35.0126] mm                    
+                             (nearest face is 53.291 mm away).                 
+                             Use sw_list_component_faces_edges                 
+                             for assembly points that lie on each              
+                             component's faces; re-list after a                
+                             mate or move, since points of a                   
+                             component that moved since the                    
+                             listing are stale. No edge at [90.0,              
+                             93.8298, 35.0126] mm (nearest edge                
+                             is 53.291 mm away). Use                           
+                             sw_list_component_faces_edges for                 
+                             assembly points that lie on each                  
+                             component's edges; re-list after a                
+                             mate or move, since points of a                   
+                             component that moved since the                    
+                             listing are stale."                               
+=== [0] sw_add_mate {"mate_type": "coincident", "entity1": "shaft-1", "entity1_point": [90.0, 93.8298, 35.0126], "entity2": "bracket-1", "entity2_point": [-9.3788, 10.0, 13.1665], "doc": "assembly"} -> ERROR
+Error executing tool sw_add_mate: No face at [90.0, 93.8298, 35.0126] mm (nearest face is 53.291 mm away). Use sw_list_component_faces_edges for assembly points that lie on each component's faces; re-list after a mate or move, since points of a component that moved since the listing are stale. No edge at [90.0, 93.8298, 35.0126] mm (nearest edge is 53.291 mm away). Use sw_list_component_faces_edges for assembly points that lie on each component's edges; re-list after a mate or move, since points of a component that moved since the listing are stale.
+=== [1] sw_list_mates {"doc": "assembly"} -> ok
+{
+  "name": "Concentric2",
+  "type": "concentric",
+  "alignment": "aligned",
+  "flipped": false,
+  "suppressed": false,
+  "entities": [
+    {
+      "component": "bracket-1",
+      "geometry": "cylinder",
+      "point_mm": [
+        50.0,
+        0.0,
+        30.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius_mm": 4.0
+    },
+    {
+      "component": "shaft-1",
+      "geometry": "cylinder",
+      "point_mm": [
+        50.0,
+        55.0,
+        30.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius_mm": 4.0
+    }
+  ]
+}
+{
+  "name": "Coincident1",
+  "type": "coincident",
+  "alignment": "anti_aligned",
+  "flipped": false,
+  "suppressed": false,
+  "entities": [
+    {
+      "component": "bracket-1",
+      "geometry": "plane",
+      "point_mm": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "component": "shaft-1",
+      "geometry": "plane",
+      "point_mm": [
+        60.0,
+        10.0,
+        30.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    }
+  ]
+}
+=== [2] sw_list_documents {} -> ok
+{
+  "active": "assembly",
+  "count": 4,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "bracket",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "shaft",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\shaft.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "assembly",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\assembly.SLDASM",
+      "type": "assembly",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [3] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\assembly.SLDASM"} -> ok
+{
+  "closed": "assembly",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false,
+  "references_discarded": []
+}
+=== [4] sw_list_documents {} -> ok
+{
+  "active": "bracket",
+  "count": 3,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "bracket",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    },
+    {
+      "title": "shaft",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\shaft.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+﻿=== [0] sw_run_python {"code": "\ndrw = typed(doc, \"IDrawingDoc\")\nv = typed(drw.GetFirstView(), \"IView\")\nwhile v is not None and v.GetName2() != \"Drawing View3\":\n    v = typed(v.GetNextView(), \"IView\")\nout = []\nfor d in v.GetDisplayDimensions() or ():\n    dd = typed(d, \"IDisplayDimension\")\n    dim = typed(dd.GetDimension2(0), \"IDimension\")\n    ann = typed(dd.GetAnnotation(), \"IAnnotation\")\n    name, val = dim.FullName, round(dim.SystemValue * 1000, 3)\n    before = [round(c * 1000, 1) for c in ann.GetPosition()[:2]]\n    target = {5.0: (232, 112), 10.0: (275, 80)}.get(val)   # R5 inside the L, 10 right of the plate\n    if target:\n        ann.SetPosition2(mm(target[0]), mm(target[1]), 0)\n    out.append({\"dim\": name, \"value\": val, \"before_mm\": before,\n                \"after_mm\": [round(c * 1000, 1) for c in ann.GetPosition()[:2]]})\ndoc.GraphicsRedraw2()\nresult = out\n", "doc": "bracket - Sheet1"} -> ok
+{
+  "stdout": "",
+  "result": [
+    {
+      "dim": "D1@Boss-Extrude1@bracket.Part",
+      "value": 10.0,
+      "before_mm": [
+        270.0,
+        61.5
+      ],
+      "after_mm": [
+        275.0,
+        80.0
+      ]
+    },
+    {
+      "dim": "D1@Boss-Extrude2@bracket.Part",
+      "value": 50.0,
+      "before_mm": [
+        270.0,
+        110.0
+      ],
+      "after_mm": [
+        270.0,
+        110.0
+      ]
+    },
+    {
+      "dim": "D1@Fillet1@bracket.Part",
+      "value": 5.0,
+      "before_mm": [
+        276.0,
+        59.0
+      ],
+      "after_mm": [
+        232.0,
+        112.0
+      ]
+    }
+  ],
+  "error": null
+}
+=== [1] sw_screenshot {"doc": "bracket - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\01_sw_screenshot_0.png]
+{
+  "document": "bracket - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}

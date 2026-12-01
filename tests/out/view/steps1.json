@@ -1,0 +1,6 @@
+[
+  ["sw_screenshot", {"doc": "view_box"}],
+  ["sw_screenshot", {"doc": "view_box", "orientation": "front", "width": 800, "height": 600}],
+  ["sw_screenshot", {"doc": "view_box", "orientation": "isometric", "width": 600, "height": 900, "hide_reference_geometry": true}],
+  ["sw_status", {}]
+]

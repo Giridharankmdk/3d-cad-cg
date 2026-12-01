@@ -1,0 +1,11 @@
+[
+  ["sw_screenshot", {"doc": "dwg_block"}],
+  ["sw_add_drawing_view", {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT", "orientation": "*Back", "x_mm": 360, "y_mm": 120, "scale": 0.5, "doc": "dwg_block"}],
+  ["sw_move_drawing_view", {"view": "Drawing View4", "x_mm": 300, "y_mm": 230, "doc": "dwg_block"}],
+  ["sw_move_drawing_view", {"view": "Drawing View5", "use_sheet_scale": true, "doc": "dwg_block"}],
+  ["sw_add_note", {"text": "ALL EDGES DEBURRED", "x_mm": 30, "y_mm": 60, "text_height_mm": 5, "doc": "dwg_block"}],
+  ["sw_add_note", {"text": "VIEW A", "x_mm": 120, "y_mm": 160, "view": "Drawing View1", "doc": "dwg_block"}],
+  ["sw_insert_model_dimensions", {"views": ["Drawing View5"], "doc": "dwg_block"}],
+  ["sw_list_drawing_views", {"doc": "dwg_block"}],
+  ["sw_screenshot", {"doc": "dwg_block"}]
+]

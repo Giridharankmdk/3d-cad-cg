@@ -1,0 +1,6 @@
+[
+  ["sw_list_dimensions", {"doc": "Part130"}],
+  ["sw_set_dimension", {"full_name": "D1@Boss-Extrude2", "value": 60, "doc": "Part130"}],
+  ["sw_get_mass_properties", {"doc": "Part130"}],
+  ["sw_get_bounding_box", {"doc": "Part130"}]
+]

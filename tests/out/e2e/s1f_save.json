@@ -1,0 +1,13 @@
+[
+  ["sw_set_dimension", {"full_name": "D1@Sketch2", "value": 10, "doc": "Part130"}],
+  ["sw_get_mass_properties", {"doc": "Part130"}],
+  ["sw_set_dimension", {"full_name": "D1@Sketch2", "value": 8, "doc": "Part130"}],
+  ["sw_set_dimension", {"full_name": "D1@Boss-Extrude2", "value": 50, "doc": "Part130"}],
+  ["sw_get_mass_properties", {"doc": "Part130"}],
+  ["sw_screenshot", {"doc": "Part130", "orientation": "isometric", "hide_reference_geometry": true}],
+  ["sw_screenshot", {"doc": "Part130", "orientation": "front", "hide_reference_geometry": true}],
+  ["sw_save_as", {"doc": "Part130", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT", "overwrite": true}],
+  ["sw_save_as", {"doc": "bracket", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.step", "overwrite": true}],
+  ["sw_save_as", {"doc": "bracket", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.stl", "overwrite": true}],
+  ["sw_list_documents", {}]
+]

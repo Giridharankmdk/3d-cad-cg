@@ -1,0 +1,31 @@
+﻿=== [0] sw_run_macro {"path": "tests/out/scripting/macro_test.swb", "module": "m"} -> ok
+{
+  "ok": true,
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\scripting\\macro_test.swb",
+  "module": "m",
+  "procedure": "main"
+}
+=== [1] sw_run_macro {"path": "tests/out/scripting/macro_err.swb", "module": "m"} -> ERROR
+Error executing tool sw_run_macro: Macro macro_err.swb (m.main) hit a VBA error, dialog closed: Run-time error '11': Division by zero | Run-time error '11': Division by zero
+=== [2] sw_run_macro {"path": "tests/out/scripting/macro_test.swb", "module": "m"} -> ok
+{
+  "ok": true,
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\scripting\\macro_test.swb",
+  "module": "m",
+  "procedure": "main"
+}
+=== [3] sw_run_macro {"path": "tests/out/scripting/macro_syntax.swb", "module": "m"} -> ERROR
+Error executing tool sw_run_macro: RunMacro2 failed for m.main in macro_syntax.swb: no error code (the macro was stopped, e.g. by a run-time error or End).
+=== [4] sw_run_macro {"path": "tests/out/scripting/macro_test.swb", "module": "m"} -> ok
+{
+  "ok": true,
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\scripting\\macro_test.swb",
+  "module": "m",
+  "procedure": "main"
+}
+=== [5] sw_run_python {"code": "result = sw.RevisionNumber()"} -> ok
+{
+  "stdout": "",
+  "result": "26.1.0",
+  "error": null
+}

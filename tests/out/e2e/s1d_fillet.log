@@ -1,0 +1,140 @@
+﻿=== [0] sw_fillet {"radius": 5, "edge_points": [[0, 10, -30]], "doc": "Part130"} -> ok
+{
+  "feature": "Fillet1",
+  "type": "Fillet",
+  "items": 1
+}
+=== [1] sw_set_material {"material": "6061 Alloy", "doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "configuration": "Default",
+  "material": "6061 Alloy",
+  "database": "SOLIDWORKS Materials",
+  "density_kg_m3": 2700.0
+}
+=== [2] sw_set_custom_property {"name": "PartNo", "value": "BRK-001", "doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "configuration": null,
+  "name": "PartNo",
+  "type": "text",
+  "value": "BRK-001",
+  "resolved_value": "BRK-001"
+}
+=== [3] sw_set_custom_property {"name": "Description", "value": "Mounting bracket, 120x80x10 base, 60x10x50 wall", "doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "configuration": null,
+  "name": "Description",
+  "type": "text",
+  "value": "Mounting bracket, 120x80x10 base, 60x10x50 wall",
+  "resolved_value": "Mounting bracket, 120x80x10 base, 60x10x50 wall"
+}
+=== [4] sw_get_custom_properties {"doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "configuration": null,
+  "properties": [
+    {
+      "name": "PartNo",
+      "type": "text",
+      "value": "BRK-001",
+      "resolved_value": "BRK-001"
+    },
+    {
+      "name": "Description",
+      "type": "text",
+      "value": "Mounting bracket, 120x80x10 base, 60x10x50 wall",
+      "resolved_value": "Mounting bracket, 120x80x10 base, 60x10x50 wall"
+    }
+  ]
+}
+=== [5] sw_get_mass_properties {"doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "material": "6061 Alloy",
+  "mass_kg": 0.33564,
+  "mass_g": 335.64,
+  "volume_mm3": 124311.283,
+  "surface_area_mm2": 30685.1548,
+  "density_kg_m3": 2700.0,
+  "center_of_mass_mm": [
+    0.0,
+    12.255729,
+    -8.521331
+  ],
+  "principal_moments_kg_m2": [
+    0.000283839,
+    0.000370478,
+    0.000557377
+  ],
+  "mass_overridden": false
+}
+=== [6] sw_get_feature_tree {"doc": "Part130", "include_sketches": false} -> ok
+{
+  "document": "Part130",
+  "features": [
+    {
+      "name": "6061 Alloy",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfileFeature",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Boss-Extrude1",
+      "type": "Extrusion",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Cut-Extrude1",
+      "type": "ICE",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Boss-Extrude2",
+      "type": "ICE",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Fillet1",
+      "type": "Fillet",
+      "suppressed": false,
+      "has_error": false
+    }
+  ]
+}
+=== [7] sw_rebuild {"doc": "Part130"} -> ok
+{
+  "title": "Part130",
+  "forced": false,
+  "ok": true,
+  "status": "rebuilt",
+  "problems": []
+}

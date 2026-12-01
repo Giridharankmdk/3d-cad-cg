@@ -1,0 +1,325 @@
+﻿=== [0] sw_new_document {"doc_type": "part"} -> ok
+{
+  "title": "Part130",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== [1] sw_create_sketch {"plane": "Top Plane"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== [2] sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 120, "height": 80} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        -40.0
+      ],
+      "end": [
+        60.0,
+        -40.0
+      ],
+      "length": 120.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        -40.0
+      ],
+      "end": [
+        -60.0,
+        40.0
+      ],
+      "length": 80.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        40.0
+      ],
+      "length": 120.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        -40.0
+      ],
+      "end": [
+        60.0,
+        40.0
+      ],
+      "length": 80.0
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -60.0,
+        -40.0
+      ],
+      "end": [
+        60.0,
+        40.0
+      ],
+      "length": 144.222051
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -60.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        -40.0
+      ],
+      "length": 144.222051
+    }
+  ]
+}
+=== [3] sw_add_dimension {"entity_point": [0, 40], "text_point": [0, 50], "value": 120} -> ok
+{
+  "name": "D1",
+  "full_name": "D1@Sketch1",
+  "kind": "linear",
+  "value": 120.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Line3"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [4] sw_add_dimension {"entity_point": [60, 0], "text_point": [72, 0], "value": 80} -> ok
+{
+  "name": "D2",
+  "full_name": "D2@Sketch1",
+  "kind": "linear",
+  "value": 80.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Line4"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [5] sw_get_sketch_info {} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "editing": true,
+  "plane": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        -40.0
+      ],
+      "end": [
+        60.0,
+        -40.0
+      ],
+      "length": 120.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        -40.0
+      ],
+      "end": [
+        -60.0,
+        40.0
+      ],
+      "length": 80.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -60.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        40.0
+      ],
+      "length": 120.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        -40.0
+      ],
+      "end": [
+        60.0,
+        40.0
+      ],
+      "length": 80.0
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -60.0,
+        -40.0
+      ],
+      "end": [
+        60.0,
+        40.0
+      ],
+      "length": 144.222051
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": true,
+      "start": [
+        -60.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        -40.0
+      ],
+      "length": 144.222051
+    }
+  ],
+  "points": [
+    [
+      0.0,
+      0.0
+    ]
+  ]
+}
+=== [6] sw_close_sketch {} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== [7] sw_extrude {"depth": 10} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== [8] sw_get_bounding_box {} -> ok
+{
+  "document": "Part130",
+  "min_mm": [
+    -60.0,
+    0.0,
+    -40.0
+  ],
+  "max_mm": [
+    60.0,
+    10.0,
+    40.0
+  ],
+  "size_mm": [
+    120.0,
+    10.0,
+    80.0
+  ],
+  "center_mm": [
+    0.0,
+    5.0,
+    0.0
+  ],
+  "method": "exact (solid body extreme points)"
+}

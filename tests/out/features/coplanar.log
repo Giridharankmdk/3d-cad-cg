@@ -1,0 +1,332 @@
+﻿=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part67",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT", "doc": "Part67"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "f_coplanar",
+  "size_bytes": 24472,
+  "errors": [],
+  "warnings": []
+}
+=== sw_create_sketch {"plane": "Top Plane", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 100, "height": 60, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        -50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        30.0
+   
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT", "plane": "Top Plane"} -> ok
+{
+  "sketch": "Sketch2",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": -30, "cy": 0, "width": 20, "height": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        -10.0
+      ],
+      "end": [
+        -20.0,
+        -10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        -10.0
+      ],
+      "end": [
+        -40.0,
+        10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        10.0
+   
+=== sw_sketch_center_rectangle {"cx": 30, "cy": 0, "width": 20, "height": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Line7",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        -10.0
+      ],
+      "end": [
+        40.0,
+        -10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line8",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        -10.0
+      ],
+      "end": [
+        20.0,
+        10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line9",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        10.0
+      ],
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 12,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 2,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 30, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude2",
+  "type": "ICE",
+  "sketch": "Sketch2"
+}
+=== sw_list_faces_edges {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT", "kind": "faces", "verify": true} -> ok
+{
+  "document": "f_coplanar",
+  "body_index": 0,
+  "body_count": 1,
+  "face_count": 16,
+  "edge_count": 36,
+  "faces": [
+    {
+      "index": 0,
+      "type": "plane",
+      "area_mm2": 5200.0,
+      "point": [
+        -6.6667,
+        20.0,
+        -23.3333
+      ],
+      "normal": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "feature": "Boss-Extrude1",
+      "selectable": true
+    },
+    {
+      "index": 1,
+      "type": "plane",
+      "area_mm2": 1200.0,
+      "point": [
+        50.0,
+        13.3333,
+        -10.0
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        -0
+   face {'index': 0, 'type': 'plane', 'area_mm2': 5200.0, 'point': [-6.6667, 20.0, -23.3333], 'normal': [-0.0, 1.0, -0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 1, 'type': 'plane', 'area_mm2': 1200.0, 'point': [50.0, 13.3333, -10.0], 'normal': [1.0, -0.0, -0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 2, 'type': 'plane', 'area_mm2': 2000.0, 'point': [-16.6667, 13.3333, -30.0], 'normal': [-0.0, -0.0, -1.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 3, 'type': 'plane', 'area_mm2': 1200.0, 'point': [-50.0, 13.3333, 10.0], 'normal': [-1.0, 0.0, -0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 4, 'type': 'plane', 'area_mm2': 2000.0, 'point': [16.6667, 13.3333, 30.0], 'normal': [-0.0, -0.0, 1.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 5, 'type': 'plane', 'area_mm2': 6000.0, 'point': [-16.6667, 0.0, 10.0], 'normal': [0.0, -1.0, 0.0], 'feature': 'Boss-Extrude1', 'selectable': True}
+   face {'index': 6, 'type': 'plane', 'area_mm2': 200.0, 'point': [-20.0, 23.3333, -3.3333], 'normal': [1.0, -0.0, -0.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+   face {'index': 7, 'type': 'plane', 'area_mm2': 200.0, 'point': [-33.3333, 23.3333, -10.0], 'normal': [-0.0, -0.0, -1.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+   face {'index': 8, 'type': 'plane', 'area_mm2': 200.0, 'point': [-40.0, 23.3333, 3.3333], 'normal': [-1.0, 0.0, -0.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+   face {'index': 9, 'type': 'plane', 'area_mm2': 200.0, 'point': [-26.6667, 23.3333, 10.0], 'normal': [-0.0, -0.0, 1.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+   face {'index': 10, 'type': 'plane', 'area_mm2': 400.0, 'point': [-33.3333, 30.0, -3.3333], 'normal': [-0.0, 1.0, -0.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+uv : [10/13/26 17:45:25] INFO     Tool 'sw_hole' failed: 'Error        server.py:453
+At line:15 char:66
++ ... enarios.py; uv run python tests/out/features/drive.py coplanar 2>&1 | ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/13/26 17:45...  server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             executing tool sw_hole: No face at                
+                             [0.0, 30.0, 0.0] mm (nearest face is              
+                             10.000 mm away). Use                              
+                             sw_list_faces_edges to get points                 
+                             that lie on faces.'                               
+[10/13/26 17:45:27] INFO     Tool 'sw_shell' failed: 'Error       server.py:453
+                             executing tool sw_shell: No face at               
+                             [0.0, 30.0, 0.0] mm (nearest face is              
+                             10.000 mm away). Use                              
+                             sw_list_faces_edges to get points                 
+                             that lie on faces.'                               
+   face {'index': 11, 'type': 'plane', 'area_mm2': 200.0, 'point': [40.0, 23.3333, -3.3333], 'normal': [1.0, -0.0, -0.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+   face {'index': 12, 'type': 'plane', 'area_mm2': 200.0, 'point': [26.6667, 23.3333, -10.0], 'normal': [-0.0, -0.0, -1.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+   face {'index': 13, 'type': 'plane', 'area_mm2': 200.0, 'point': [20.0, 23.3333, 3.3333], 'normal': [-1.0, 0.0, -0.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+   face {'index': 14, 'type': 'plane', 'area_mm2': 200.0, 'point': [33.3333, 23.3333, 10.0], 'normal': [-0.0, -0.0, 1.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+   face {'index': 15, 'type': 'plane', 'area_mm2': 400.0, 'point': [26.6667, 30.0, -3.3333], 'normal': [-0.0, 1.0, -0.0], 'feature': 'Boss-Extrude2', 'selectable': True}
+=== sw_hole {"diameter": 5, "face_point": [30, 30, 0], "depth": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "feature": "Hole1",
+  "type": "SketchHole",
+  "center": [
+    30.0,
+    30.0,
+    0.0
+  ]
+}
+=== sw_hole {"diameter": 5, "face_point": [-30, 30, 0], "depth": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "feature": "Hole2",
+  "type": "SketchHole",
+  "center": [
+    -30.0,
+    30.0,
+    0.0
+  ]
+}
+=== sw_hole {"diameter": 5, "face_point": [0, 30, 0], "depth": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_hole: No face at [0.0, 30.0, 0.0] mm (nearest face is 10.000 mm away). Use sw_list_faces_edges to get points that lie on faces.
+=== sw_shell {"thickness": 1, "face_points": [[0, 30, 0]], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_shell: No face at [0.0, 30.0, 0.0] mm (nearest face is 10.000 mm away). Use sw_list_faces_edges to get points that lie on faces.
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_coplanar.SLDPRT"} -> ok
+{
+  "closed": "f_coplanar",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

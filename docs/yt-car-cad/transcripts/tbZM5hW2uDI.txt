@@ -1,0 +1,220 @@
+# How to Make a Lamborghini Huracan in Solidworks | Solidworks Tutorial and Design Tree Breakdown
+# channel: How it's Designed   id: tbZM5hW2uDI  lang: en auto: True
+
+[00:00] [Music]
+[00:06] [Music]
+[00:09] [Applause]
+[00:15] hey what's going on everybody welcome
+[00:17] the house designed in this video series
+[00:20] I bring you something very special this
+[00:22] is gonna be the SolidWorks tutorial
+[00:26] design breakdown of the Lamborghini
+[00:29] Huracan so we're basically just gonna
+[00:33] dive into the design trees and see how
+[00:35] it was created with my design team so I
+[00:39] am really gonna enjoy showing this off
+[00:41] to you guys hopefully you learned
+[00:43] something definitely subscribe to the
+[00:45] channel to stay posted on future videos
+[00:48] and let's start with the body alright so
+[00:53] when we're gonna get started we're gonna
+[00:54] same as always
+[00:56] import the blueprint sketches into our
+[01:00] different planes
+[01:02] this will be the side plane using if you
+[01:05] just google image search Lamborghini
+[01:08] Huracan 4 for Mont a blueprint we should
+[01:11] be able to find this one on the
+[01:14] blueprints comm you can just use this as
+[01:18] a reference or some other ones so just
+[01:22] pick any of these as a reference for the
+[01:28] shapes front back top left so on and so
+[01:33] forth so that's exactly what we'll do
+[01:36] we'll draw our rectangle
+[01:40] to get the overall dimensions let's go
+[01:44] ahead and turn on these as well now we
+[02:03] have all of our views set up using the
+[02:07] top side in front planes we're importing
+[02:16] that sketch picture now we're gonna
+[02:26] begin with if you don't know how to
+[02:30] import a sketch picture see my other
+[02:33] videos where I explain how to do that
+[02:36] it's pretty simple we're gonna start
+[02:39] with the curves the projected curves on
+[02:43] the wheel wells
+[02:53] our first curve coming up here we got
+[03:03] our spline here using the back view and
+[03:12] then we'll get our sketch here on the
+[03:29] side view and then we'll project a 3d
+[03:37] curve using those two sketches just go
+[03:47] to curves project curve here select
+[03:51] those two sketches same thing for curve
+[03:57] two I can't on this front we got that
+[04:09] sideswipe
+[04:11] [Music]
+[04:16] now we're gonna select these two
+[04:18] vertices for our inner sketch and we'll
+[04:25] have to check it out
+[04:42] [Music]
+[04:55] [Music]
+[05:13] now we're gonna have a curve using our
+[05:16] reference points from these two vertices
+[05:31] I'm our previous sketches same thing
+[05:39] with curve for so now we have these 3d
+[05:50] lines here going and then we'll do our
+[05:54] first surface using those edges for my
+[06:01] curves
+[06:10] let's move forward
+[06:18] now we'll have same things back to
+[06:36] curves around the wheels
+[06:44] [Music]
+[06:57] sketch this profile from the back line
+[07:09] here meeting at the top here we've got
+[07:17] another spline curving around towards
+[07:21] the back construction line at the bottom
+[07:34] space now we got this curve
+[07:58] [Music]
+[08:07] these two sketches again back spline to
+[08:24] the side
+[08:27] [Music]
+[08:33] I got the other curve the other half
+[08:57] [Music]
+[08:59] curves and I using the inner inner arch
+[09:03] around the wheel and it's lie on the
+[09:15] front 10 on the other side
+[09:41] we'll do a curve from reference points
+[09:47] here using the two vertices from the
+[09:51] sketches another curve these two
+[10:19] reference points
+[10:19] [Music]
+[10:29] [Music]
+[10:32] these curves this curve here those
+[10:59] vertices on the other side I will do are
+[11:02] another boundary surface using the edges
+[11:23] from curves or sides
+[11:32] [Music]
+[11:40] [Music]
+[11:45] so you can see how we use the curves to
+[12:04] make that battery surface
+[12:12] [Music]
+[12:18] we're gonna get ready for curve twelve
+[12:24] [Music]
+[12:27] on the front so let's take a look at
+[12:30] these sketches we got one on the side
+[12:35] following this spline here for the front
+[12:42] arc on the hood and then we got another
+[12:50] sketch a different plane at the top
+[12:55] [Music]
+[12:57] going from outer part of the hood to the
+[13:01] front now give us here twelve now we'll
+[13:22] use reference points for these curves
+[13:30] got this for text there to the front
+[13:38] where this vertex is yeah other curve
+[13:59] from our curve 12 starting point to the
+[14:06] point on sketch 20
+[14:24] make it a boundary surface little show
+[14:33] let's write on visibility of sketch 20
+[14:47] will select direction one have sketched
+[14:54] 22 this outer curve Direction 2 we have
+[14:58] our curves that we created from vertices
+[15:01] [Music]
+[15:02] ok we're gonna trim back that surface to
+[15:27] make room for the windshield so on the
+[15:31] bottom plane sketch following the
+[15:37] picture lines we have this spline here
+[15:41] from the center to the edge here where
+[15:47] this sketches
+[15:48] [Music]
+[15:52] and we have another supplying down here
+[15:56] doing the same thing and we do a quick
+[16:04] surface trim usually at 23 through that
+[16:14] surface remove selections now we're
+[16:30] gonna do a split line to outline the
+[16:35] edge before the hood flips up or at the
+[16:38] trunk rather because the engines in the
+[16:40] back so let's do a sketch on this bottom
+[16:46] plane following this line here just a
+[16:53] better picture starting from edge
+[16:57] following that line all the way out
+[17:02] where these curve is
+[17:12] and we split it through that face we
+[17:18] just surfaced alright so now we're gonna
+[17:33] get ready to add another panel right
+[17:36] above the wheel well let's go ahead and
+[17:40] do a 3d sketch where we select a point
+[17:47] here so that we can start to add lines
+[17:59] here so that will be our end point and
+[18:05] then we'll have curve 15 following this
+[18:09] line here using
+[18:12] [Music]
+[18:19]  the front plane got on this point
+[18:37] to this curve here this sketch on the
+[18:54] top following this line here b1 curve
+[19:13] and then our next curve will connect it
+[19:16] to here so again on that one side
+[19:31] [Music]
+[19:38] same sketches before the top just
+[19:47] connecting the dots here to that 3d
+[19:49] sketch we did
+[19:53] [Music]
+[20:06] so I'll create that curve curve 17
+[20:42] she'll be here
+[20:47] [Music]
+[21:08] [Music]
+[21:21] downside you got this curve here here is
+[21:32] fine
+[21:42] [Music]
+[21:50] and using reference points we can select
+[21:58] these two points and make another curve
+[22:02] [Music]
+[22:05] using points from the curves we just
+[22:08] created to then do our boundary surface
+[22:20] [Music]
+[22:31] [Music]
+[22:32] so direction one direction two
+[22:45] [Music]
+[23:03] okay all right
+[23:12] so plowing ahead we're gonna do this
+[23:16] curve which will be harmed from these
+[23:21] two sketches here
+[23:24] [Music]
+[23:28] so
+[23:37] you got a spline all along this path and
+[23:45] it's bottom plane and then we got on the
+[24:00] front we got this sketch here great this
+[24:22] curve sorry this one here and then we
+[24:37] have from our reference point we have
+[24:41] these two vertices from the curve we
+[24:46] just
+[24:55] [Music]
+[24:58] fill in that surface front the back we
+[25:08] got these two edges left to right to
+[25:14] curve and hit okay
+[25:26] [Music]
+[25:39] surface trim for the front sketch like
+[25:52] the taillights go front plane like these
+[26:02] lines sketch select our base surface
+[26:20] that we want to remove it through and we
+[26:24] hit okay all right so now we're gonna
+[26:35] work on the headlights detail with first
+[26:40] we got this curve set up with sketch 33
+[26:46] and 34 so take a look on the side we're
+[26:50] any tracing
+[26:54] this part of the headlight using a
+[26:59] spline backside
+[27:10] sorry front side this line here that
+[27:24] curve here and we'll have a three sketch
+[27:33] with these vertices drawn on these
+[27:35] corners here to connect for our second
+[27:41] curve
+[27:43] [Music]
+[27:47] so on the side it's any way around
+[27:56] headlights sketch 35 on the front set up
+[28:51] that curve here
+[28:57] and then using reference geometry we
+[29:02] connect a curve using vertex one vertex
+[29:08] to using our 3d sketch and then we can
+[29:35] use a battery surface with this edge our
+[29:52] curves down here
+[29:59] [Music]
+[30:02] [Applause]

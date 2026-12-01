@@ -1,0 +1,12 @@
+[
+  ["sw_insert_component", {"doc": "AsmMine", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT", "x": -30, "y": 0, "z": 15}],
+  ["sw_check_interference", {"doc": "AsmMine"}],
+  ["sw_move_component", {"doc": "AsmMine", "name": "AsmTestPin-2", "x": -30, "y": 5, "z": 15, "rz": 90}],
+  ["sw_check_interference", {"doc": "AsmMine"}],
+  ["sw_screenshot", {"doc": "AsmMine", "orientation": "isometric"}],
+  ["sw_add_mate", {"doc": "AsmMine", "mate_type": "distance", "value": 40, "entity1": "Top Plane@AsmTestPin-2@AsmMine", "entity2": "Top Plane@AsmTestPlate-1@AsmMine"}],
+  ["sw_add_mate", {"doc": "AsmMine", "mate_type": "angle", "value": 30, "entity1": "Front Plane@AsmTestPin-2@AsmMine", "entity2": "Front Plane@AsmTestPlate-1@AsmMine"}],
+  ["sw_list_mates", {"doc": "AsmMine"}],
+  ["sw_list_components", {"doc": "AsmMine", "top_level_only": true}],
+  ["sw_screenshot", {"doc": "AsmMine", "orientation": "isometric"}]
+]

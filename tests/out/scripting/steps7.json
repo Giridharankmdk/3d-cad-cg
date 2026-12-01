@@ -1,0 +1,8 @@
+[
+  ["sw_run_macro", {"path": "tests/out/scripting/macro_err.swb", "module": "m"}],
+  ["sw_run_macro", {"path": "tests/out/scripting/macro_syntax.swb", "module": "m"}],
+  ["sw_run_macro", {"path": "tests/out/scripting/not_a_macro.txt", "module": "m"}],
+  ["sw_run_macro", {"path": "tests/out/scripting/macro_test.swb", "module": "m"}],
+  ["sw_run_macro", {"path": "D:\\Apps\\SOLIDWORKS\\sldBenchmarking\\Macro\\testmacro.swp", "module": "Utils", "procedure": "NoSuchProc_xyz"}],
+  ["sw_run_python", {"code": "result = sw.RevisionNumber()"}]
+]

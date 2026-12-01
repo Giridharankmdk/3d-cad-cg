@@ -1,0 +1,13 @@
+[
+  ["sw_close_document", {"doc": "dwg_block - Sheet1"}],
+  ["sw_create_drawing", {"model_path": "dwg_block", "paper": "A4", "views": "standard_3", "projection": "first_angle", "insert_dimensions": false}],
+  ["sw_insert_model_dimensions", {"views": ["Drawing View1"], "doc": "dwg_block - Sheet1"}],
+  ["sw_insert_model_dimensions", {"doc": "dwg_block - Sheet1"}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}],
+  ["sw_set_sheet", {"paper": "A2", "doc": "dwg_block - Sheet1"}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}],
+  ["sw_close_document", {"doc": "dwg_block - Sheet1"}],
+  ["sw_create_drawing", {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT", "paper": "A", "views": "front_only", "scale": 2, "sheet_format": "none"}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}],
+  ["sw_close_document", {"doc": "dwg_block - Sheet1"}]
+]

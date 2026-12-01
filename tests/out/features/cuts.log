@@ -1,0 +1,1260 @@
+﻿=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part57",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "doc": "Part57"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "f_cuts",
+  "size_bytes": 23782,
+  "errors": [],
+  "warnings": []
+}
+=== sw_create_sketch {"plane": "Top Plane", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": 0, "cy": 0, "width": 100, "height": 60, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        50.0,
+        -30.0
+      ],
+      "length": 100.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        -30.0
+      ],
+      "end": [
+        -50.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -50.0,
+        30.0
+   
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude1",
+  "type": "Extrusion",
+  "sketch": "Sketch1"
+}
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Top Plane"} -> ok
+{
+  "sketch": "Sketch2",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": 0, "cy": 0, "radius": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        0.0
+      ],
+      "radius": 5.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_cut_extrude {"depth": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Cut-Extrude2",
+  "type": "ICE",
+  "sketch": "Sketch2",
+  "reversed": true,
+  "note": "Nothing to cut in the requested direction, so the cut was made in the opposite direction."
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000119607,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.119607,
+  "mass_g": 119.607,
+  "volume_mm3": 119607.301,
+  "surface_area_mm2": 18557.0796,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.0,
+    10.024624,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": f
+VOLUME 119607.301  expected 119607.30  MATCH
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Front Plane"} -> ok
+{
+  "sketch": "Sketch3",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_rectangle {"x1": 30, "y1": 5, "x2": 40, "y2": 15, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch3",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        30.0,
+        5.0
+      ],
+      "end": [
+        40.0,
+        5.0
+      ],
+      "length": 10.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        30.0,
+        5.0
+      ],
+      "end": [
+        30.0,
+        15.0
+      ],
+      "length": 10.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        30.0,
+        15.0
+      ],
+     
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch3",
+  "segments": 4,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_cut_extrude {"end_condition": "through_all_both", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Cut-Extrude3",
+  "type": "ICE",
+  "sketch": "Sketch3",
+  "reversed": false
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000113607,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.113607,
+  "mass_g": 113.607,
+  "volume_mm3": 113607.301,
+  "surface_area_mm2": 20757.0796,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -1.848473,
+    10.025925,
+    0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridde
+VOLUME 113607.301  expected 113607.30  MATCH
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Front Plane"} -> ok
+{
+  "sketch": "Sketch4",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_rectangle {"x1": -40, "y1": 5, "x2": -30, "y2": 15, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch4",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        5.0
+      ],
+      "end": [
+        -30.0,
+        5.0
+      ],
+      "length": 10.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        5.0
+      ],
+      "end": [
+        -40.0,
+        15.0
+      ],
+      "length": 10.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -40.0,
+        15.0
+      ],
+
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch4",
+  "segments": 4,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_cut_extrude {"end_condition": "through_all", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Cut-Extrude4",
+  "type": "ICE",
+  "sketch": "Sketch4",
+  "reversed": false
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000110607,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.110607,
+  "mass_g": 110.607,
+  "volume_mm3": 110607.301,
+  "surface_area_mm2": 21957.0796,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.949304,
+    10.026628,
+    0.406845
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_over
+VOLUME 110607.301  expected 110607.30  MATCH
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Front Plane"} -> ok
+{
+  "sketch": "Sketch5",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": 0, "cy": 10, "radius": 3, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch5",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        10.0
+      ],
+      "radius": 3.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch5",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_cut_extrude {"end_condition": "mid_plane", "depth": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Cut-Extrude5",
+  "type": "ICE",
+  "sketch": "Sketch5",
+  "reversed": false
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000110042,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.110042,
+  "mass_g": 110.042,
+  "volume_mm3": 110041.814,
+  "surface_area_mm2": 22390.6194,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.954183,
+    10.026765,
+    0.408935
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_over
+VOLUME 110041.814  expected 110041.81  MATCH
+=== sw_reference_plane {"reference": "Top Plane", "offset": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Plane1",
+  "type": "RefPlane",
+  "offset": 20.0
+}
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Plane1"} -> ok
+{
+  "sketch": "Sketch6",
+  "on": "Plane1",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      20.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": -20, "cy": -20, "radius": 4, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch6",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        -20.0,
+        -20.0
+      ],
+      "radius": 4.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch6",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_cut_extrude {"end_condition": "through_all", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Cut-Extrude6",
+  "type": "ICE",
+  "sketch": "Sketch6",
+  "reversed": false
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000109037,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.109037,
+  "mass_g": 109.037,
+  "volume_mm3": 109036.505,
+  "surface_area_mm2": 22792.7433,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -0.778582,
+    10.027012,
+    0.228307
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_over
+VOLUME 109036.505  expected 109036.50  MATCH
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Plane1"} -> ok
+{
+  "sketch": "Sketch7",
+  "on": "Plane1",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      20.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": -25, "cy": 0, "width": 20, "height": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch7",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -35.0,
+        -10.0
+      ],
+      "end": [
+        -15.0,
+        -10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -35.0,
+        -10.0
+      ],
+      "end": [
+        -35.0,
+        10.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -35.0,
+        10.0
+   
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch7",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 10, "draft_angle": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude2",
+  "type": "ICE",
+  "sketch": "Sketch7"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000112697,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.112697,
+  "mass_g": 112.697,
+  "volume_mm3": 112696.756,
+  "surface_area_mm2": 23493.7408,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -1.565263,
+    10.508367,
+    0.220892
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_over
+VOLUME 112696.756  expected 112696.76  MATCH
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Front Plane"} -> ok
+{
+  "sketch": "Sketch8",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_rectangle {"x1": 50, "y1": 0, "x2": 60, "y2": 10, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch8",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        50.0,
+        0.0
+      ],
+      "end": [
+        60.0,
+        0.0
+      ],
+      "length": 10.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        50.0,
+        0.0
+      ],
+      "end": [
+        50.0,
+        10.0
+      ],
+      "length": 10.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        50.0,
+        10.0
+      ],
+     
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch8",
+  "segments": 4,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 10, "end_condition": "mid_plane", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude3",
+  "type": "ICE",
+  "sketch": "Sketch8"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000113697,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.113697,
+  "mass_g": 113.697,
+  "volume_mm3": 113696.756,
+  "surface_area_mm2": 23893.7408,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -1.067753,
+    10.459919,
+    0.218949
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_over
+VOLUME 113696.756  expected 113696.76  MATCH
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Front Plane"} -> ok
+{
+  "sketch": "Sketch9",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_rectangle {"x1": -70, "y1": 0, "x2": -50, "y2": 10, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch9",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -70.0,
+        0.0
+      ],
+      "end": [
+        -50.0,
+        0.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -70.0,
+        0.0
+      ],
+      "end": [
+        -70.0,
+        10.0
+      ],
+      "length": 10.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -70.0,
+        10.0
+      ],
+
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch9",
+  "segments": 4,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 5, "depth2": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Boss-Extrude4",
+  "type": "ICE",
+  "sketch": "Sketch9"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000115697,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.115697,
+  "mass_g": 115.697,
+  "volume_mm3": 115696.756,
+  "surface_area_mm2": 24693.7408,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -2.08649,
+    10.365535,
+    0.215164
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overr
+VOLUME 115696.756  expected 115696.76  MATCH
+=== sw_reference_plane {"reference": "Front Plane", "offset": 50, "flip": true, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "feature": "Plane2",
+  "type": "RefPlane",
+  "offset": 50.0
+}
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Plane2"} -> ok
+{
+  "sketch": "Sketch10",
+  "on": "Plane2",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      -50.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_center_rectangle {"cx": 0, "cy": 10, "width": 20, "height": 10, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch10",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -10.0,
+        5.0
+      ],
+      "end": [
+        10.0,
+        5.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -10.0,
+        5.0
+      ],
+      "end": [
+        -10.0,
+        15.0
+      ],
+      "length": 10.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -10.0,
+        15.0
+      ],
+uv : [10/13/26 17:31:36] INFO     Tool 'sw_cut_extrude' failed: 'Error server.py:453
+At line:1 char:371
++ ... tegration"; uv run python tests/out/features/drive.py cuts 2>&1 | Out ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/13/26 17:31...r server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             executing tool sw_cut_extrude: depth              
+                             (mm, > 0) is required for blind and               
+                             mid_plane cuts.'                                  
+[10/13/26 17:31:39] INFO     Tool 'sw_extrude' failed: "Error     server.py:453
+                             executing tool sw_extrude:                        
+                             'Boss-Extrude1' is a Extrusion, not               
+                             a sketch."                                        
+[10/13/26 17:31:43] INFO     Tool 'sw_extrude' failed: "Error     server.py:453
+                             executing tool sw_extrude: No unused              
+                             sketch found. Draw and close a                    
+                             sketch first, or pass                             
+                             sketch='SketchN'."                                
+                    INFO     Tool 'sw_extrude' rejected           server.py:450
+                             arguments: ['end_condition']                      
+[10/13/26 17:32:02] INFO     Tool 'sw_cut_extrude' failed: "Error server.py:453
+                             executing tool sw_cut_extrude: Cut                
+                             of 'Sketch11' failed (nothing                     
+                             removed in either direction?). Check              
+                             the profile is closed and overlaps                
+                             the part, or try a different                      
+                             end_condition."                                   
+
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch10",
+  "segments": 6,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 0, "end_condition": "up_to_next", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> !!UNEXPECTED-OK
+{
+  "feature": "Boss-Extrude5",
+  "type": "ICE",
+  "sketch": "Sketch10"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000119697,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.119697,
+  "mass_g": 119.697,
+  "volume_mm3": 119696.756,
+  "surface_area_mm2": 25893.7408,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -2.016764,
+    10.35332,
+    -1.128737
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_over
+VOLUME 119696.756  expected 119696.76  MATCH
+=== sw_get_bounding_box {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "min_mm": [
+    -70.0,
+    0.0,
+    -50.0
+  ],
+  "max_mm": [
+    60.0,
+    30.0,
+    30.0
+  ],
+  "size_mm": [
+    130.0,
+    30.0,
+    80.0
+  ],
+  "center_mm": [
+    -5.0,
+    15.0,
+    -10.0
+  ],
+  "method": "exact (solid body extreme points)"
+}
+=== sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "features": [
+    {
+      "name": "Material <not specified>",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfileFea
+=== sw_screenshot {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+[image C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\features\cuts_55_sw_screenshot.png]
+{
+  "document": "f_cuts",
+  "type": "part",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== sw_cut_extrude {"end_condition": "blind", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_cut_extrude: depth (mm, > 0) is required for blind and mid_plane cuts.
+=== sw_extrude {"depth": 10, "sketch": "Boss-Extrude1", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_extrude: 'Boss-Extrude1' is a Extrusion, not a sketch.
+=== sw_extrude {"depth": 10, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_extrude: No unused sketch found. Draw and close a sketch first, or pass sketch='SketchN'.
+=== sw_extrude {"depth": 10, "end_condition": "sideways", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_extrude: 1 validation error for sw_extrudeArguments
+end_condition
+  Input should be 'blind', 'through_all', 'mid_plane' or 'up_to_next' [type=literal_error, input_value='sideways', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT", "plane": "Front Plane"} -> ok
+{
+  "sketch": "Sketch11",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": 200, "cy": 200, "radius": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch11",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        200.0,
+        200.0
+      ],
+      "radius": 5.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "sketch": "Sketch11",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_cut_extrude {"depth": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> EXPECTED-ERR
+Error executing tool sw_cut_extrude: Cut of 'Sketch11' failed (nothing removed in either direction?). Check the profile is closed and overlaps the part, or try a different end_condition.
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "document": "f_cuts",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 0.000119697,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.119697,
+  "mass_g": 119.697,
+  "volume_mm3": 119696.756,
+  "surface_area_mm2": 25893.7408,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    -2.016764,
+    10.35332,
+    -1.128737
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_over
+VOLUME 119696.756  expected 119696.76  MATCH
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_cuts.SLDPRT"} -> ok
+{
+  "closed": "f_cuts",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

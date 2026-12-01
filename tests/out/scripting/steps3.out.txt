@@ -1,0 +1,217 @@
+﻿=== [0] sw_run_python {"doc": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/scripting/script_box.SLDPRT", "code": "result = doc.GetTitle()"} -> ok
+{
+  "stdout": "",
+  "result": "script_box",
+  "error": null
+}
+=== [1] sw_run_python {"code": "sw._oleobj_.Invoke(987654, 0, 1, 1)"} -> ok
+{
+  "stdout": "",
+  "result": null,
+  "error": "Traceback (most recent call last):\n  File \"<sw_run_python>\", line 1, in <module>\n    sw._oleobj_.Invoke(987654, 0, 1, 1)\npywintypes.com_error: (-2147352573, 'Member not found.', None, None)\nCOM error 0x80020003: Member not found.\n"
+}
+=== [2] sw_api_help {"query": "FeatureExtrusion", "max_results": 6} -> ok
+{
+  "methods": [
+    "IAssemblyDoc.FeatureExtrusion() -> None  -- Adds an extruded assembly feature",
+    "IFeatureManager.FeatureExtrusion(Sd: bool, Flip: bool, Dir: bool, T1: int, T2: int, D1: float, D2: float, Dchk1: bool, Dchk2: bool, Ddir1: bool, Ddir2: bool, Dang1: float, Dang2: float, OffsetReverse1: bool, OffsetReverse2: bool, TranslateSurface1: bool, TranslateSurface2: bool, Merge: bool, UseFeatScope: bool, UseAutoSelect: bool) -> IFeature  -- Creates an extruded feature",
+    "IPartDoc.FeatureExtrusion(Sd: bool, Flip: bool, Dir: bool, T1: int, T2: int, D1: float, D2: float, Dchk1: bool, Dchk2: bool, Ddir1: bool, Ddir2: bool, Dang1: float, Dang2: float, OffsetReverse1: bool, OffsetReverse2: bool) -> None  -- Creates an extruded feature",
+    "IFeatureManager.FeatureExtrusion2(Sd: bool, Flip: bool, Dir: bool, T1: int, T2: int, D1: float, D2: float, Dchk1: bool, Dchk2: bool, Ddir1: bool, Ddir2: bool, Dang1: float, Dang2: float, OffsetReverse1: bool, OffsetReverse2: bool, TranslateSurface1: bool, TranslateSurface2: bool, Merge: bool, UseFeatScope: bool, UseAutoSelect: bool, T0: int, StartOffset: float, FlipStartOffset: bool) -> IFeature  -- Creates an extruded feature with start conditions being possibly supplied",
+    "IPartDoc.FeatureExtrusion2(Sd: bool, Flip: bool, Dir: bool, T1: int, T2: int, D1: float, D2: float, Dchk1: bool, Dchk2: bool, Ddir1: bool, Ddir2: bool, Dang1: float, Dang2: float, OffsetReverse1: bool, OffsetReverse2: bool, Merge: bool) -> None  -- Creates an extruded feature",
+    "IFeatureManager.FeatureExtrusion3(Sd: bool, Flip: bool, Dir: bool, T1: int, T2: int, D1: float, D2: float, Dchk1: bool, Dchk2: bool, Ddir1: bool, Ddir2: bool, Dang1: float, Dang2: float, OffsetReverse1: bool, OffsetReverse2: bool, TranslateSurface1: bool, TranslateSurface2: bool, Merge: bool, UseFeatScope: bool, UseAutoSelect: bool, T0: int, StartOffset: float, FlipStartOffset: bool) -> IFeature  -- Creates an extruded feature with start conditions being possibly supplied"
+  ],
+  "properties": [],
+  "interfaces": [],
+  "enums": {},
+  "more_matches": {
+    "methods": 6
+  },
+  "hint": "Narrow the query, pass interface=..., or raise max_results."
+}
+=== [3] sw_api_help {"query": "SelectByID2"} -> ok
+{
+  "methods": [
+    "IModelDocExtension.SelectByID2(Name: str, Type: str, X: float, Y: float, Z: float, Append: bool, Mark: int, Callout: object, SelectOption: int) -> bool  -- Select a specified entity"
+  ],
+  "properties": [],
+  "interfaces": [],
+  "enums": {}
+}
+=== [4] sw_api_help {"query": "swEndCond"} -> ok
+{
+  "methods": [],
+  "properties": [],
+  "interfaces": [],
+  "enums": {
+    "swEndConditions_e": {
+      "swEndCondBlind": 0,
+      "swEndCondThroughAll": 1,
+      "swEndCondThroughNext": 2,
+      "swEndCondUpToVertex": 3,
+      "swEndCondUpToSurface": 4,
+      "swEndCondOffsetFromSurface": 5,
+      "swEndCondMidPlane": 6,
+      "swEndCondUpToBody": 7,
+      "swEndCondThroughAllBoth": 9,
+      "swEndCondUpToSelection": 10,
+      "swEndCondUpToNext": 11
+    },
+    "swCosmeticEndConditions_e": {
+      "swEndConditionBlind": 0,
+      "swEndConditionBlindUptoNext": 1,
+      "swEndConditionThrough": 2,
+      "swEndConditionBlind2Dia": 3
+    },
+    "swSolidworksWeldmentEndCondOptions_e": {
+      "swEndConditionNone": 0,
+      "swEndConditionMiter": 1,
+      "swEndConditionButt1": 2,
+      "swEndConditionButt2": 3,
+      "swEndConditionTrim": 4,
+      "swEndConditionUseDefault": 5
+    }
+  }
+}
+=== [5] sw_api_help {"query": "RunMacro2"} -> ok
+{
+  "methods": [
+    "ISldWorks.RunMacro2(FilePathName: str, ModuleName: str, ProcedureName: str, Options: int, Error: ByRef int) -> (bool, Error)  -- Run macro from a project file"
+  ],
+  "properties": [],
+  "interfaces": [],
+  "enums": {}
+}
+=== [6] sw_api_help {"query": "^(ClearSelection2|ForceRebuild3|ShowNamedView2|EditRebuild3|InsertSketch|GetPartBox|SetUserPreferenceToggle|GetCurrentFileName)$"} -> ok
+{
+  "methods": [
+    "IModelDoc2.ClearSelection2(All: bool) -> None  -- Clears the selection list",
+    "IModelDoc.EditRebuild3() -> bool  -- Rebuilds the model",
+    "IModelDoc2.EditRebuild3() -> bool  -- Rebuilds the model",
+    "IModelDoc.ForceRebuild3(TopOnly: bool) -> bool  -- Forces a rebuild of the complete model",
+    "IModelDoc2.ForceRebuild3(TopOnly: bool) -> bool  -- Forces a rebuild of the complete model",
+    "IPartDoc.GetPartBox(NoConversion: bool) -> variant  -- Gets the box enclosing the part",
+    "IModelDoc.InsertSketch() -> None  -- Inserts a new sketch",
+    "IModelDoc2.InsertSketch() -> None  -- Inserts a new sketch",
+    "ISketchManager.InsertSketch(UpdateEditRebuild: bool) -> None  -- Start a sketch",
+    "IModelDoc.SetUserPreferenceToggle(UserPreferenceValue: int, OnFlag: bool) -> bool  -- Set User Preference Toggle",
+    "IModelDoc2.SetUserPreferenceToggle(UserPreferenceValue: int, OnFlag: bool) -> bool  -- Set User Preference Toggle",
+    "IModelDocExtension.SetUserPreferenceToggle(UserPref: int, UserPrefOption: int, Value: bool) -> bool  -- Set User Preference Toggle",
+    "ISldWorks.SetUserPreferenceToggle(UserPreferenceValue: int, OnFlag: bool) -> None  -- Set User Preference Toggle",
+    "IModelDoc.ShowNamedView2(VName: str, ViewId: int) -> None  -- Use a named view",
+    "IModelDoc2.ShowNamedView2(VName: str, ViewId: int) -> None  -- Use a named view"
+  ],
+  "properties": [],
+  "interfaces": [],
+  "enums": {}
+}
+=== [7] sw_api_help {"query": "", "interface": "MassProperty", "max_results": 5} -> ok
+{
+  "methods": [
+    "IMassProperty.AddBodies(BodyListIn: variant) -> bool  -- Add the body list",
+    "IMassProperty.GetMomentOfInertia(WhereTaken: int) -> variant  -- Moment of inertia taken at specified coordinate system",
+    "IMassProperty.IAddBodies(NumBodies: int, BodyListIn: ByRef object) -> (bool, BodyListIn)  -- Add the body list",
+    "IMassProperty.IGetCenterOfMass() -> float  -- Center of mass",
+    "IMassProperty.IGetMomentOfInertia(WhereTaken: int) -> float  -- Moment of inertia taken at specified coordinate system"
+  ],
+  "properties": [
+    "IMassProperty.CenterOfMass: variant [get]",
+    "IMassProperty.Density: float [get]",
+    "IMassProperty.Mass: float [get]",
+    "IMassProperty.OverrideCenterOfMass: bool [get/put]",
+    "IMassProperty.OverrideMass: bool [get/put]"
+  ],
+  "interface": "IMassProperty: Interface for mass properties (21 methods, 11 properties)",
+  "more_matches": {
+    "methods": 16,
+    "properties": 6
+  },
+  "hint": "Narrow the query, pass interface=..., or raise max_results."
+}
+=== [8] sw_api_help {"query": "Save", "interface": "IModelDocExtension"} -> ok
+{
+  "methods": [
+    "IModelDocExtension.SaveAs(Name: str, Version: int, Options: int, ExportData: object, Errors: ByRef int, Warnings: ByRef int) -> (bool, Errors, Warnings)  -- Saves the document under a different name",
+    "IModelDocExtension.SaveDeFeaturedFile(FileName: str) -> bool  -- Save defeatured document to a part file",
+    "IModelDocExtension.SaveDraftingStandard(FileName: str) -> bool  -- Save the current custom drafting standard to a file",
+    "IModelDocExtension.SavePackAndGo(PackAndGo: object) -> variant  -- save pack and go",
+    "IModelDocExtension.SaveSelection(Status: ByRef int) -> (object, Status)  -- Saves selected entities to selection set"
+  ],
+  "properties": [],
+  "interface": "IModelDocExtension: Interface that extends the model doc (297 methods, 17 properties)"
+}
+=== [9] sw_api_help {"query": "", "interface": "IFeatureMgr"} -> ERROR
+Error executing tool sw_api_help: Unknown interface 'IFeatureMgr'. Did you mean: IFeatureManager, IFeature, IBomFeature, IFeatureFolder, IFeatMgrView?
+=== [10] sw_api_help {"query": ""} -> ERROR
+Error executing tool sw_api_help: Give a query (e.g. 'FeatureExtrusion') or an interface to list.
+=== [11] sw_api_help {"query": "Volume", "max_results": 3} -> ok
+{
+  "methods": [
+    "IBody.ICombineVolumes(ToolBody: object) -> None  -- Combines the volumes of two bodies",
+    "IBody2.ICombineVolumes(ToolBody: object) -> None  -- Combines the volumes of two bodies"
+  ],
+  "properties": [
+    "IInterference.Volume: float [get]",
+    "IMassProperty.Volume: float [get]",
+    "IThickenFeatureData.FillVolume: bool [get/put]"
+  ],
+  "interfaces": [],
+  "enums": {
+    "swBitmapControlStandardTypes_e": {
+      "swBitmapControl_Volume": 1
+    },
+    "swUnitsMassPropVolume_e": {
+      "swUnitsMassPropVolume_Angstroms3": 1,
+      "swUnitsMassPropVolume_Nanometers3": 2
+    }
+  },
+  "more_matches": {
+    "constants": 21
+  },
+  "hint": "Narrow the query, pass interface=..., or raise max_results."
+}
+=== [12] sw_api_help {"query": "zzqqxx_nothing"} -> ok
+{
+  "methods": [],
+  "properties": [],
+  "interfaces": [],
+  "enums": {},
+  "hint": "No matches. Try a shorter substring (API names are CamelCase, e.g. 'Extrusion')."
+}
+=== [13] sw_api_help {"query": "swRunMacroError"} -> ok
+{
+  "methods": [],
+  "properties": [],
+  "interfaces": [],
+  "enums": {
+    "swRunMacroError_e": {
+      "swRunMacroError_InvalidArg": 1,
+      "swRunMacroError_MacrosAreDisabled": 2,
+      "swRunMacroError_NotInDesignMode": 3,
+      "swRunMacroError_OnlyCodeModules": 4,
+      "swRunMacroError_OutOfMemory": 5,
+      "swRunMacroError_InvalidProcname": 6,
+      "swRunMacroError_InvalidPropertyType": 7,
+      "swRunMacroError_SuborfuncExpected": 8,
+      "swRunMacroError_BadParmCount": 9,
+      "swRunMacroError_BadVarType": 10,
+      "swRunMacroError_UserInterrupt": 11,
+      "swRunMacroError_Exception": 12,
+      "swRunMacroError_Overflow": 13,
+      "swRunMacroError_TypeMismatch": 14,
+      "swRunMacroError_ParmNotOptional": 15,
+      "swRunMacroError_UnknownLcid": 16,
+      "swRunMacroError_Busy": 17,
+      "swRunMacroError_ConnectionTerminated": 18,
+      "swRunMacroError_CallRejected": 19,
+      "swRunMacroError_CallFailed": 20,
+      "swRunMacroError_Zombied": 21,
+      "swRunMacroError_Invalidindex": 22,
+      "swRunMacroError_NoPermission": 23,
+      "swRunMacroError_Reverted": 24,
+      "swRunMacroError_TooManyOpenFiles": 25,
+      "swRunMacroError_DiskError": 26,
+      "swRunMacroError_CantSave": 27,
+      "swRunMacroError_OpenFileFailed": 28
+    }
+  }
+}

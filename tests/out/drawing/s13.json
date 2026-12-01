@@ -1,0 +1,9 @@
+[
+  ["sw_create_drawing", {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT", "paper": "A2", "views": "3_plus_iso", "insert_dimensions": false}],
+  ["sw_list_documents", {}],
+  ["sw_add_drawing_view", {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_copy.SLDPRT", "orientation": "*Trimetric", "x_mm": 480, "y_mm": 330, "doc": "dwg_block"}],
+  ["sw_list_documents", {}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}],
+  ["sw_close_document", {"doc": "dwg_block - Sheet1"}],
+  ["sw_list_documents", {}]
+]

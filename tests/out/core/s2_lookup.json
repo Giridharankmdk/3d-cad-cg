@@ -1,0 +1,17 @@
+[
+ ["sw_save_as", {"path": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDASM", "doc": "Assem11"}],
+ ["sw_list_documents", {}],
+ ["sw_get_mass_properties", {"doc": "bracket"}],
+ ["sw_list_drawing_views", {"doc": "bracket"}],
+ ["sw_list_components", {"doc": "bracket"}],
+ ["sw_get_mass_properties", {"doc": "bracket.SLDPRT"}],
+ ["sw_activate_document", {"doc": "bracket.SLDDRW"}],
+ ["sw_screenshot", {"doc": "bracket.SLDPRT", "width": 400, "height": 300}],
+ ["sw_activate_document", {"doc": "bracket - Sheet1"}],
+ ["sw_activate_document", {"doc": "bracket.SLDASM"}],
+ ["sw_screenshot", {"doc": "bracket.SLDDRW", "width": 400, "height": 300}],
+ ["sw_run_python", {"doc": "bracket.SLDPRT", "code": "out = []\nfor args in [('', 'FACE', 0.5, 0.5, 0.5), ('', 'EDGE', 0.5, 0.5, 0.5), ('', 'SKETCHSEGMENT', 0.5, 0, 0), ('Nope', 'COMPONENT', 0, 0, 0), ('Nope', 'DIMENSION', 0, 0, 0), ('Nope', 'PLANE', 0, 0, 0)]:\n    try:\n        select(doc, args[0], args[1], x=args[2], y=args[3], z=args[4])\n        out.append('selected?!')\n    except swcom.SolidWorksError as e:\n        out.append(str(e))\nselect(doc, '', 'FACE', x=0, y=0, z=0.01)\nout.append('front face ok')\ndoc.ClearSelection2(True)\nresult = out"}],
+ ["sw_create_sketch", {"plane": "Nope", "doc": "bracket.SLDPRT"}],
+ ["sw_get_mass_properties", {"doc": "nonexistent"}],
+ ["sw_list_documents", {}]
+]

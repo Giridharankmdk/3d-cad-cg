@@ -1,0 +1,5 @@
+[
+  ["sw_delete_feature", {"name": "Concentric1", "doc": "Assem17"}],
+  ["sw_move_component", {"name": "shaft-1", "x": 50, "y": 50, "z": 30, "rx": 0, "ry": 0, "rz": -90, "doc": "Assem17"}],
+  ["sw_list_component_faces_edges", {"component": "shaft-1", "kind": "faces", "doc": "Assem17"}]
+]

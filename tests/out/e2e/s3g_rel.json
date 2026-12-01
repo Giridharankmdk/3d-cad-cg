@@ -1,0 +1,11 @@
+[
+  ["sw_edit_sketch", {"name": "Sketch2", "doc": "bracket"}],
+  ["sw_add_sketch_relation", {"relation": "horizontal", "points": [[50, 30], [-50, 30]], "kinds": ["point", "point"], "doc": "bracket"}],
+  ["sw_add_sketch_relation", {"relation": "vertical", "points": [[50, 30], [50, -30]], "kinds": ["point", "point"], "doc": "bracket"}],
+  ["sw_close_sketch", {"doc": "bracket"}],
+  ["sw_get_mass_properties", {"doc": "bracket"}],
+  ["sw_save", {"doc": "bracket"}],
+  ["sw_activate_document", {"doc": "bracket - Sheet1"}],
+  ["sw_insert_model_dimensions", {"views": ["Drawing View2"], "doc": "bracket - Sheet1"}],
+  ["sw_screenshot", {"doc": "bracket - Sheet1"}]
+]

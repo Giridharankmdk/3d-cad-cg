@@ -1,0 +1,10 @@
+﻿=== [0] sw_run_macro {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\scripting\\does_not_exist.swp", "module": "Module1"} -> ERROR
+Error executing tool sw_run_macro: Macro file not found: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\scripting\does_not_exist.swp. Pass the full path of an existing .swp file.
+=== [1] sw_run_macro {"path": "D:\\Apps\\SOLIDWORKS\\sldBenchmarking\\Macro\\testmacro.swp", "module": "Utils", "procedure": "NoSuchProc_xyz"} -> ERROR
+Error executing tool sw_run_macro: RunMacro2 failed for Utils.NoSuchProc_xyz in testmacro.swp: swRunMacroError_InvalidProcname. Check the module and Sub names (Tools > Macro > Edit shows them).
+=== [2] sw_run_python {"code": "result = sw.RevisionNumber()"} -> ok
+{
+  "stdout": "",
+  "result": "26.1.0",
+  "error": null
+}

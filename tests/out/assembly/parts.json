@@ -1,0 +1,18 @@
+[
+  ["sw_new_document", {"doc_type": "part"}],
+  ["sw_create_sketch", {"plane": "Top Plane"}],
+  ["sw_sketch_center_rectangle", {"cx": 0, "cy": 0, "width": 100, "height": 60}],
+  ["sw_sketch_circle", {"cx": 0, "cy": 0, "radius": 10}],
+  ["sw_close_sketch", {}],
+  ["sw_extrude", {"depth": 10}],
+  ["sw_save_as", {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT"}],
+  ["sw_close_document", {}],
+  ["sw_new_document", {"doc_type": "part"}],
+  ["sw_create_sketch", {"plane": "Top Plane"}],
+  ["sw_sketch_circle", {"cx": 0, "cy": 0, "radius": 10}],
+  ["sw_close_sketch", {}],
+  ["sw_extrude", {"depth": 30}],
+  ["sw_save_as", {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT"}],
+  ["sw_close_document", {}],
+  ["sw_list_documents", {}]
+]

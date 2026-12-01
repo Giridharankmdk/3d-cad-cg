@@ -1,0 +1,157 @@
+﻿=== [0] sw_sketch_circle {"cx": 50, "cy": 30, "radius": 4, "doc": "Part130"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        50.0,
+        30.0
+      ],
+      "radius": 4.0
+    }
+  ]
+}
+=== [1] sw_sketch_circle {"cx": -50, "cy": 30, "radius": 4, "doc": "Part130"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Arc2",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        -50.0,
+        30.0
+      ],
+      "radius": 4.0
+    }
+  ]
+}
+=== [2] sw_sketch_circle {"cx": -50, "cy": -30, "radius": 4, "doc": "Part130"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Arc3",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        -50.0,
+        -30.0
+      ],
+      "radius": 4.0
+    }
+  ]
+}
+=== [3] sw_sketch_circle {"cx": 50, "cy": -30, "radius": 4, "doc": "Part130"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Arc4",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        50.0,
+        -30.0
+      ],
+      "radius": 4.0
+    }
+  ]
+}
+=== [4] sw_add_dimension {"entity_point": [54, 30], "text_point": [60, 45], "value": 8, "doc": "Part130"} -> ok
+{
+  "name": "D1",
+  "full_name": "D1@Sketch2",
+  "kind": "linear",
+  "value": 8.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Arc1"
+  ],
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [5] sw_add_sketch_relation {"relation": "equal", "points": [[54, 30], [-46, 30]], "doc": "Part130"} -> ok
+{
+  "relation": "equal",
+  "id": "sgSAMELENGTH",
+  "picked": [
+    "Arc1",
+    "Arc2"
+  ],
+  "relations": 2,
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [6] sw_add_sketch_relation {"relation": "equal", "points": [[54, 30], [-46, -30]], "doc": "Part130"} -> ok
+{
+  "relation": "equal",
+  "id": "sgSAMELENGTH",
+  "picked": [
+    "Arc1",
+    "Arc3"
+  ],
+  "relations": 3,
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [7] sw_add_sketch_relation {"relation": "equal", "points": [[54, 30], [54, -30]], "doc": "Part130"} -> ok
+{
+  "relation": "equal",
+  "id": "sgSAMELENGTH",
+  "picked": [
+    "Arc1",
+    "Arc4"
+  ],
+  "relations": 4,
+  "sketch": "Sketch2",
+  "status": "under_defined"
+}
+=== [8] sw_close_sketch {"doc": "Part130"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 4,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 4,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== [9] sw_cut_extrude {"end_condition": "through_all", "doc": "Part130"} -> ok
+{
+  "feature": "Cut-Extrude1",
+  "type": "ICE",
+  "sketch": "Sketch2",
+  "reversed": false
+}
+=== [10] sw_get_mass_properties {"doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "material": null,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density (1000.0 kg/m^3), so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "mass_kg": 0.0939894,
+  "mass_g": 93.9894,
+  "volume_mm3": 93989.3807,
+  "surface_area_mm2": 23803.1858,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.0,
+    5.0,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0000501656,
+    0.000110949,
+    0.000159548
+  ],
+  "mass_overridden": false
+}

@@ -1,0 +1,222 @@
+﻿=== [0] sw_add_mate {"mate_type": "concentric", "entity1": "shaft-1", "entity1_point": [46.0151, -10.0, 30.3477], "entity2": "bracket-1", "entity2_point": [53.6249, 3.3333, 31.6913], "doc": "Assem17"} -> ok
+{
+  "mate": "Concentric2",
+  "type": "concentric",
+  "status": "no_error",
+  "alignment": "aligned",
+  "flipped": false
+}
+=== [1] sw_add_mate {"mate_type": "coincident", "entity1": "shaft-1", "entity1_point": [43.8298, 10.0, 35.0126], "entity2": "bracket-1", "entity2_point": [-9.3788, 10.0, 13.1665], "doc": "Assem17"} -> ok
+{
+  "mate": "Coincident1",
+  "type": "coincident",
+  "status": "no_error",
+  "alignment": "anti_aligned",
+  "flipped": false
+}
+=== [2] sw_list_components {"doc": "Assem17"} -> ok
+{
+  "name": "bracket-1",
+  "select_id": "bracket-1@Assem17",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": true,
+  "constraint": "fully_constrained",
+  "origin_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+{
+  "name": "shaft-1",
+  "select_id": "shaft-1@Assem17",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\shaft.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": false,
+  "constraint": "under_constrained",
+  "origin_mm": [
+    50.0,
+    50.0,
+    30.0
+  ],
+  "axes": {
+    "x": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "y": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [3] sw_list_mates {"doc": "Assem17"} -> ok
+{
+  "name": "Concentric2",
+  "type": "concentric",
+  "alignment": "aligned",
+  "flipped": false,
+  "suppressed": false,
+  "entities": [
+    {
+      "component": "bracket-1",
+      "geometry": "cylinder",
+      "point_mm": [
+        50.0,
+        0.0,
+        30.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius_mm": 4.0
+    },
+    {
+      "component": "shaft-1",
+      "geometry": "cylinder",
+      "point_mm": [
+        50.0,
+        55.0,
+        30.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius_mm": 4.0
+    }
+  ]
+}
+{
+  "name": "Coincident1",
+  "type": "coincident",
+  "alignment": "anti_aligned",
+  "flipped": false,
+  "suppressed": false,
+  "entities": [
+    {
+      "component": "bracket-1",
+      "geometry": "plane",
+      "point_mm": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "component": "shaft-1",
+      "geometry": "plane",
+      "point_mm": [
+        60.0,
+        10.0,
+        30.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    }
+  ]
+}
+=== [4] sw_rebuild {"doc": "Assem17"} -> ok
+{
+  "title": "Assem17",
+  "forced": false,
+  "ok": true,
+  "status": "rebuilt",
+  "problems": []
+}
+=== [5] sw_check_interference {"doc": "Assem17"} -> ok
+{
+  "interference_count": 0,
+  "total_volume_mm3": 0,
+  "interferences": []
+}
+=== [6] sw_get_mass_properties {"doc": "Assem17"} -> ok
+{
+  "document": "Assem17",
+  "mass_kg": 0.446124,
+  "mass_g": 446.124,
+  "volume_mm3": 138385.619,
+  "surface_area_mm2": 34580.7297,
+  "density_kg_m3": 3223.77,
+  "center_of_mass_mm": [
+    12.382603,
+    15.721439,
+    1.018556
+  ],
+  "principal_moments_kg_m2": [
+    0.000360086,
+    0.000725266,
+    0.000885228
+  ],
+  "mass_overridden": false
+}
+=== [7] sw_screenshot {"doc": "Assem17", "orientation": "isometric", "hide_reference_geometry": true} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\07_sw_screenshot_0.png]
+{
+  "document": "Assem17",
+  "type": "assembly",
+  "orientation": "isometric",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges",
+  "temporarily_hidden": [
+    "sketches"
+  ]
+}
+=== [8] sw_screenshot {"doc": "Assem17", "orientation": "front", "hide_reference_geometry": true} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\08_sw_screenshot_0.png]
+{
+  "document": "Assem17",
+  "type": "assembly",
+  "orientation": "front",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges",
+  "temporarily_hidden": [
+    "sketches"
+  ]
+}

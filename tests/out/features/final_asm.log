@@ -1,0 +1,59 @@
+﻿uv : [10/13/26 18:01:33] INFO     Tool 'sw_extrude' failed: "Error     server.py:453
+At line:1 char:492
++ ... oplanar') { uv run python tests/out/features/drive.py $sc 2>&1 | Out- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/13/26 18:01...  server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             executing tool sw_extrude: 'f_asm'                
+                             is an assembly; this tool needs a                 
+                             part document."                                   
+                    INFO     Tool 'sw_list_faces_edges' failed:   server.py:453
+                             "Error executing tool                             
+                             sw_list_faces_edges: 'f_asm' is an                
+                             assembly; this tool needs a part                  
+                             document."                                        
+=== sw_new_document {"doc_type": "assembly", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"} -> ok
+{
+  "title": "Assem7",
+  "type": "assembly",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_asm.SLDASM", "doc": "Assem7"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_asm.SLDASM",
+  "format": "SOLIDWORKS assembly",
+  "title": "f_asm",
+  "size_bytes": 22693,
+  "errors": [],
+  "warnings": []
+}
+=== sw_reference_plane {"reference": "Top Plane", "offset": 15, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_asm.SLDASM"} -> ok
+{
+  "feature": "PLANE1",
+  "type": "RefPlane",
+  "offset": 15.0
+}
+=== sw_reference_axis {"planes": ["Top Plane", "Right Plane"], "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_asm.SLDASM"} -> ok
+{
+  "feature": "Axis1",
+  "type": "RefAxis"
+}
+=== sw_delete_feature {"name": "Plane1", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_asm.SLDASM"} -> ok
+{
+  "deleted": "PLANE1",
+  "also_removed": [],
+  "children": [],
+  "children_kept": []
+}
+=== sw_extrude {"depth": 5, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_asm.SLDASM"} -> EXPECTED-ERR
+Error executing tool sw_extrude: 'f_asm' is an assembly; this tool needs a part document.
+=== sw_list_faces_edges {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_asm.SLDASM"} -> EXPECTED-ERR
+Error executing tool sw_list_faces_edges: 'f_asm' is an assembly; this tool needs a part document.
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_asm.SLDASM"} -> ok
+{
+  "closed": "f_asm",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

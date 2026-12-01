@@ -1,0 +1,11 @@
+[
+ ["sw_create_sketch", {"plane": "right", "doc": "$DOC"}],
+ ["sw_sketch_circle", {"cx": 5, "cy": 4, "radius": 6, "doc": "$DOC"}],
+ ["sw_add_sketch_relation", {"relation": "coincident", "points": [[5, 4], [0, 0]], "kinds": ["point", "origin"], "doc": "$DOC"}],
+ ["sw_sketch_line", {"x1": 20, "y1": 0, "x2": 40, "y2": 10, "doc": "$DOC"}],
+ ["sw_add_dimension", {"entity_point": [0, 0], "entity_kind": "origin", "second_point": [20, 0], "second_kind": "point", "text_point": [10, -10], "orientation": "horizontal", "value": 25, "doc": "$DOC"}],
+ ["sw_sketch_spline", {"points": [[0, 30], [10, 40], [20, 30]], "construction": true, "doc": "$DOC"}],
+ ["sw_add_dimension", {"entity_point": [10, 40], "text_point": [10, 50], "doc": "$DOC"}],
+ ["sw_get_sketch_info", {"doc": "$DOC"}],
+ ["sw_close_sketch", {"doc": "$DOC"}]
+]

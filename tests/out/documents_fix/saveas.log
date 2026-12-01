@@ -1,0 +1,150 @@
+﻿uv : [10/14/26 10:35:13] INFO     Tool 'sw_save_as' failed: 'Error     server.py:453
+At line:1 char:302
++ ... tch {} } }; uv run python tests/out/documents_fix/drive.py saveas *>  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/14/26 10:35...  server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             executing tool sw_save_as:                        
+                             C:\\Users\\giridharan.m\\Documents\\              
+                             Solidworks- claude                                
+                             integration\\tests\\out\\documents_f              
+                             ix\\df_box.step already exists. Pass              
+                             overwrite=true to replace it, or                  
+                             choose another path.'                             
+[10/14/26 10:35:14] INFO     Tool 'sw_save_as' failed: "Error     server.py:453
+                             executing tool sw_save_as:                        
+                             C:\\Users\\giridharan.m\\Documents\\              
+                             Solidworks- claude                                
+                             integration\\tests\\out\\documents_f              
+                             ix\\df_box.SLDPRT already exists.                 
+                             Pass overwrite=true to replace it,                
+                             or choose another path (sw_save                   
+                             saves 'df_box' in place)."                        
+[10/14/26 10:35:17] INFO     Tool 'sw_save_as' failed: "Error     server.py:453
+                             executing tool sw_save_as:                        
+                             c:\\users\\giridharan.m\\documents\\              
+                             solidworks- claude                                
+                             integration\\tests\\out\\documents_f              
+                             ix\\df_box.sldprt is the file of the              
+                             open document 'df_box'; choose                    
+                             another path (or close that document              
+                             first)."                                          
+                    INFO     Tool 'sw_close_document' failed:     server.py:453
+                             "Error executing tool                             
+                             sw_close_document: 'Part120' (never               
+                             saved) has unsaved changes. Pass                  
+                             save=true to keep them or                         
+                             discard_changes=true to close                     
+                             without saving."                                  
+=== [0] sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part119",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== [1] sw_run_python {"code": "\ndoc.ClearSelection2(True)\nselect(doc, \"Front Plane\", \"PLANE\")\nsm = typed(doc.SketchManager, \"ISketchManager\")\nsm.InsertSketch(True); sm.AddToDB = True\nsm.CreateCenterRectangle(0, 0, 0, mm(25), mm(15), 0)\nsm.AddToDB = False; sm.InsertSketch(True)\ndoc.ClearSelection2(True)\nselect(doc, \"Sketch1\", \"SKETCH\")\nfm = typed(doc.FeatureManager, \"IFeatureManager\")\nf = typed(fm.FeatureExtrusion2(True, False, False, 0, 0, mm(20), 0, False, False, False, False, 0, 0,\n      False, False, False, False, True, True, True, 0, 0, False), \"IFeature\")\nresult = f.Name if f else None\n", "doc": "Part119"} -> ok
+{
+  "stdout": "",
+  "result": "Boss-Extrude1",
+  "error": null
+}
+=== [2] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "doc": "Part119"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "df_box",
+  "size_bytes": 51928,
+  "errors": [],
+  "warnings": []
+}
+=== [3] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.step", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.step",
+  "format": "STEP",
+  "title": "df_box",
+  "size_bytes": 15871,
+  "errors": [],
+  "warnings": []
+}
+=== [4] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.igs", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.igs",
+  "format": "IGES",
+  "title": "df_box",
+  "size_bytes": 22386,
+  "errors": [],
+  "warnings": []
+}
+=== [5] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.x_t", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.x_t",
+  "format": "Parasolid text",
+  "title": "df_box",
+  "size_bytes": 5315,
+  "errors": [],
+  "warnings": []
+}
+=== [6] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.x_b", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.x_b",
+  "format": "Parasolid binary",
+  "title": "df_box",
+  "size_bytes": 5214,
+  "errors": [],
+  "warnings": []
+}
+=== [7] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.step", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ERROR (expected)
+Error executing tool sw_save_as: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\documents_fix\df_box.step already exists. Pass overwrite=true to replace it, or choose another path.
+=== [8] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.step", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "overwrite": true} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.step",
+  "format": "STEP",
+  "title": "df_box",
+  "size_bytes": 15859,
+  "errors": [],
+  "warnings": []
+}
+=== [9] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ERROR (expected)
+Error executing tool sw_save_as: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\documents_fix\df_box.SLDPRT already exists. Pass overwrite=true to replace it, or choose another path (sw_save saves 'df_box' in place).
+=== [10] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "overwrite": true} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "df_box",
+  "size_bytes": 52350,
+  "errors": [],
+  "warnings": []
+}
+=== [11] sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part120",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== [12] sw_run_python {"code": "\ndoc.ClearSelection2(True)\nselect(doc, \"Front Plane\", \"PLANE\")\nsm = typed(doc.SketchManager, \"ISketchManager\")\nsm.InsertSketch(True); sm.AddToDB = True\nsm.CreateCenterRectangle(0, 0, 0, mm(25), mm(15), 0)\nsm.AddToDB = False; sm.InsertSketch(True)\ndoc.ClearSelection2(True)\nselect(doc, \"Sketch1\", \"SKETCH\")\nfm = typed(doc.FeatureManager, \"IFeatureManager\")\nf = typed(fm.FeatureExtrusion2(True, False, False, 0, 0, mm(20), 0, False, False, False, False, 0, 0,\n      False, False, False, False, True, True, True, 0, 0, False), \"IFeature\")\nresult = f.Name if f else None\n", "doc": "Part120"} -> ok
+{
+  "stdout": "",
+  "result": "Boss-Extrude1",
+  "error": null
+}
+=== [13] sw_save_as {"path": "c:/users/giridharan.m/documents/solidworks- claude integration/tests/out/documents_fix/df_box.sldprt", "doc": "Part120", "overwrite": true} -> ERROR (expected)
+Error executing tool sw_save_as: c:\users\giridharan.m\documents\solidworks- claude integration\tests\out\documents_fix\df_box.sldprt is the file of the open document 'df_box'; choose another path (or close that document first).
+=== [14] sw_close_document {"doc": "Part120"} -> ERROR (expected)
+Error executing tool sw_close_document: 'Part120' (never saved) has unsaved changes. Pass save=true to keep them or discard_changes=true to close without saving.
+=== [15] sw_close_document {"doc": "Part120", "discard_changes": true} -> ok
+{
+  "closed": "Part120",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+=== [16] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT"} -> ok
+{
+  "closed": "df_box",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false
+}
+
+FAILURES: none

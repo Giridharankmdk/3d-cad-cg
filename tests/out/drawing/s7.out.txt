@@ -1,0 +1,126 @@
+﻿=== [0] sw_set_sheet {"paper": "A3", "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a3 - iso.slddrt", "doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A3",
+    "size_mm": [
+      420.0,
+      297.0
+    ],
+    "scale": "1:2",
+    "projection": "first_angle",
+    "sheet_format": "C:\\ProgramData\\SOLIDWORKS\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a3 - iso.slddrt"
+  }
+}
+=== [1] sw_set_sheet {"paper": "A2", "doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A2",
+    "size_mm": [
+      594.0,
+      420.0
+    ],
+    "scale": "1:2",
+    "projection": "first_angle",
+    "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a2 - iso.slddrt"
+  }
+}
+=== [2] sw_move_drawing_view {"view": "Drawing View1", "x_mm": 150, "y_mm": 200, "doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "view": {
+    "name": "Drawing View1",
+    "type": "named",
+    "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+    "configuration": "Default",
+    "orientation": "*Front",
+    "scale": "1:2",
+    "uses_sheet_scale": true,
+    "center_mm": [
+      150.0,
+      200.0
+    ],
+    "size_mm": [
+      76.8,
+      46.8
+    ],
+    "outline_mm": [
+      111.6,
+      176.6,
+      188.4,
+      223.4
+    ]
+  }
+}
+=== [3] sw_move_drawing_view {"view": "Drawing View2", "x_mm": 400, "y_mm": 330, "doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "view": {
+    "name": "Drawing View2",
+    "type": "projected",
+    "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+    "configuration": "Default",
+    "orientation": null,
+    "scale": "1:2",
+    "uses_sheet_scale": false,
+    "center_mm": [
+      150.0,
+      330.0
+    ],
+    "size_mm": [
+      76.8,
+      26.8
+    ],
+    "outline_mm": [
+      111.6,
+      316.6,
+      188.4,
+      343.4
+    ]
+  }
+}
+=== [4] sw_move_drawing_view {"view": "Drawing View4", "scale": 1, "x_mm": 700, "y_mm": 380, "doc": "dwg_block - Sheet1"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "view": {
+    "name": "Drawing View4",
+    "type": "named",
+    "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+    "configuration": "Default",
+    "orientation": "*Isometric",
+    "scale": "1:1",
+    "uses_sheet_scale": false,
+    "center_mm": [
+      700.0,
+      380.0
+    ],
+    "size_mm": [
+      115.79,
+      122.94
+    ],
+    "outline_mm": [
+      642.1,
+      318.53,
+      757.9,
+      441.47
+    ]
+  },
+  "warnings": [
+    "View 'Drawing View4' extends beyond the 594 x 420 mm sheet: move it (sw_move_drawing_view), reduce its scale or use larger paper (sw_set_sheet)."
+  ]
+}
+=== [5] sw_screenshot {"doc": "dwg_block - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\05_sw_screenshot_0.png]
+{
+  "document": "dwg_block - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}

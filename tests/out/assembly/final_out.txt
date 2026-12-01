@@ -1,0 +1,255 @@
+﻿=== [0] sw_save_as {"doc": "Assem3", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmFinal.SLDASM"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmFinal.SLDASM",
+  "format": "SOLIDWORKS assembly",
+  "title": "AsmFinal",
+  "size_bytes": 23365,
+  "errors": [],
+  "warnings": []
+}
+=== [1] sw_insert_component {"doc": "AsmFinal", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT", "x": 0, "y": 0, "z": 0} -> ok
+{
+  "assembly": "AsmFinal",
+  "name": "AsmTestPlate-1",
+  "select_id": "AsmTestPlate-1@AsmFinal",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": true,
+  "constraint": "fully_constrained",
+  "origin_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [2] sw_insert_component {"doc": "AsmFinal", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT", "x": 80, "y": 20, "z": 10, "configuration": "Long"} -> ok
+{
+  "assembly": "AsmFinal",
+  "name": "AsmTestPin-1",
+  "select_id": "AsmTestPin-1@AsmFinal",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+  "configuration": "Long",
+  "suppressed": false,
+  "fixed": false,
+  "constraint": "under_constrained",
+  "origin_mm": [
+    80.0,
+    20.0,
+    10.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [3] sw_insert_component {"doc": "AsmFinal", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT", "configuration": "Bogus"} -> ERROR
+Error executing tool sw_insert_component: 'AsmTestPin.SLDPRT' has no configuration 'Bogus'; it has ['Default', 'Long'].
+=== [4] sw_add_mate {"doc": "AsmFinal", "mate_type": "concentric", "entity_type1": "FACE", "entity1_point": [90, 35, 10], "entity_type2": "FACE", "entity2_point": [10, 5, 0]} -> ok
+{
+  "mate": "Concentric1",
+  "type": "concentric",
+  "status": "no_error",
+  "alignment": "aligned",
+  "flipped": false
+}
+=== [5] sw_add_mate {"doc": "AsmFinal", "mate_type": "distance", "value": 5, "entity1": "Top Plane@AsmTestPin-1@AsmFinal", "entity2": "Top Plane@AsmTestPlate-1@AsmFinal", "alignment": "aligned"} -> ok
+{
+  "mate": "Distance1",
+  "type": "distance",
+  "status": "no_error",
+  "alignment": "aligned",
+  "flipped": false
+}
+=== [6] sw_add_mate {"doc": "AsmFinal", "mate_type": "coincident", "entity1": "Top Plane@AsmTestPin-1@AsmFinal", "entity2": "Top Plane@AsmTestPlate-1@AsmFinal"} -> ERROR
+Error executing tool sw_add_mate: The coincident mate 'Coincident1' failed to solve (over_defined, code 51): it conflicts with existing mates or fixed components. It was removed again. Check sw_list_mates / sw_list_components (fixed, constraint) and the entities chosen.
+=== [7] sw_list_mates {"doc": "AsmFinal"} -> ok
+{
+  "name": "Concentric1",
+  "type": "concentric",
+  "alignment": "aligned",
+  "flipped": false,
+  "suppressed": false,
+  "entities": [
+    {
+      "component": "AsmTestPlate-1",
+      "geometry": "cylinder",
+      "point_mm": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "radius_mm": 10.0
+    },
+    {
+      "component": "AsmTestPin-1",
+      "geometry": "cylinder",
+      "point_mm": [
+        0.0,
+        25.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "radius_mm": 10.0
+    }
+  ]
+}
+{
+  "name": "Distance1",
+  "type": "distance",
+  "alignment": "aligned",
+  "flipped": false,
+  "suppressed": false,
+  "value": 5.0,
+  "entities": [
+    {
+      "component": "AsmTestPin-1",
+      "geometry": "plane",
+      "point_mm": [
+        0.0,
+        -5.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "component": "AsmTestPlate-1",
+      "geometry": "plane",
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}
+=== [8] sw_list_components {"doc": "AsmFinal"} -> ok
+{
+  "name": "AsmTestPlate-1",
+  "select_id": "AsmTestPlate-1@AsmFinal",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": true,
+  "constraint": "fully_constrained",
+  "origin_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+{
+  "name": "AsmTestPin-1",
+  "select_id": "AsmTestPin-1@AsmFinal",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+  "configuration": "Long",
+  "suppressed": false,
+  "fixed": false,
+  "constraint": "under_constrained",
+  "origin_mm": [
+    0.0,
+    -5.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [9] sw_check_interference {"doc": "AsmFinal"} -> ok
+{
+  "interference_count": 0,
+  "total_volume_mm3": 0,
+  "interferences": []
+}
+=== [10] sw_screenshot {"doc": "AsmFinal", "orientation": "isometric"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\10_sw_screenshot_0.png]
+{
+  "document": "AsmFinal",
+  "type": "assembly",
+  "orientation": "isometric",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges"
+}

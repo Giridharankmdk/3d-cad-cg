@@ -1,0 +1,230 @@
+﻿=== new part Part45
+=== [0] sw_create_sketch {"plane": "right", "doc": "Part45"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Right Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  }
+}
+=== [1] sw_sketch_circle {"cx": 5, "cy": 4, "radius": 6, "doc": "Part45"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        5.0,
+        4.0
+      ],
+      "radius": 6.0
+    }
+  ]
+}
+=== [2] sw_add_sketch_relation {"relation": "coincident", "points": [[5, 4], [0, 0]], "kinds": ["point", "origin"], "doc": "Part45"} -> ok
+{
+  "relation": "coincident",
+  "id": "sgCOINCIDENT",
+  "picked": [
+    "point [5.0, 4.0]",
+    "origin"
+  ],
+  "relations": 1,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [3] sw_sketch_line {"x1": 20, "y1": 0, "x2": 40, "y2": 10, "doc": "Part45"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        20.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        10.0
+      ],
+      "length": 22.36068
+    }
+  ]
+}
+=== [4] sw_add_dimension {"entity_point": [0, 0], "entity_kind": "origin", "second_point": [20, 0], "second_kind": "point", "text_point": [10, -10], "orientation": "horizontal", "value": 25, "doc": "Part45"} -> ok
+{
+  "name": "D1",
+  "full_name": "D1@Sketch1@Part45.Part",
+  "kind": "linear",
+  "value": 25.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "origin",
+    "point [20.0, 0.0]"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [5] sw_sketch_spline {"points": [[0, 30], [10, 40], [20, 30]], "construction": true, "doc": "Part45"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Spline1",
+      "type": "spline",
+      "construction": true,
+      "points": [
+        [
+          0.0,
+          30.0
+        ],
+        [
+          10.0,
+          40.0
+        ],
+        [
+          20.0,
+          30.0
+        ]
+      ]
+    }
+  ]
+}
+=== [6] sw_add_dimension {"entity_point": [10, 40], "text_point": [10, 50], "doc": "Part45"} -> ok
+{
+  "name": "D2",
+  "full_name": "D2@Sketch1@Part45.Part",
+  "kind": "linear",
+  "value": 29.144795,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Spline1"
+  ],
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [7] sw_get_sketch_info {"doc": "Part45"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 3,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "mixed_open_and_closed"
+  },
+  "editing": true,
+  "plane": "Right Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        0.0
+      ],
+      "radius": 6.0
+    },
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        25.0,
+        0.0
+      ],
+      "end": [
+        45.0,
+        10.0
+      ],
+      "length": 22.36068
+    },
+    {
+      "name": "Spline1",
+      "type": "spline",
+      "construction": true,
+      "points": [
+        [
+          0.0,
+          30.0
+        ],
+        [
+          10.0,
+          40.0
+        ],
+        [
+          20.0,
+          30.0
+        ]
+      ]
+    }
+  ],
+  "points": []
+}
+=== [8] sw_close_sketch {"doc": "Part45"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 3,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "mixed_open_and_closed"
+  },
+  "closed": true
+}
+=== closed Part45 {
+  "closed": "Part45",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+FAILED STEPS: 0

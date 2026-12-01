@@ -1,0 +1,9 @@
+[
+ ["sw_create_sketch", {"plane": "Front Plane", "doc": "Part109"}],
+ ["sw_sketch_center_rectangle", {"cx": 0, "cy": 0, "width": 60, "height": 40, "doc": "Part109"}],
+ ["sw_close_sketch", {"doc": "Part109"}],
+ ["sw_extrude", {"depth": 10, "doc": "Part109"}],
+ ["sw_save_as", {"path": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDPRT", "doc": "Part109"}],
+ ["sw_create_drawing", {"model_path": "C:/Users/giridharan.m/Documents/Solidworks- claude integration/tests/out/core/bracket.SLDPRT", "views": "front_only", "insert_dimensions": false}],
+ ["sw_list_documents", {}]
+]

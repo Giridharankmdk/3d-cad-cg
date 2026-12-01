@@ -1,0 +1,12 @@
+[
+  ["sw_create_sketch", {"face_point": [0, 0, 20], "doc": "fix_dim"}],
+  ["sw_sketch_circle", {"cx": 20, "cy": 0, "radius": 5, "doc": "fix_dim"}],
+  ["sw_add_dimension", {"entity_point": [25, 0], "text_point": [35, 10], "value": 10, "doc": "fix_dim"}],
+  ["sw_set_dimension", {"full_name": "D1@Sketch2", "value": 12, "doc": "fix_dim"}],
+  ["sw_add_dimension", {"entity_point": [20, 0], "entity_kind": "point", "second_point": [0, 0], "second_kind": "origin", "orientation": "horizontal", "text_point": [10, -15], "value": 20, "doc": "fix_dim"}],
+  ["sw_get_sketch_info", {"doc": "fix_dim"}],
+  ["sw_close_sketch", {"doc": "fix_dim"}],
+  ["sw_cut_extrude", {"depth": 5, "sketch": "Sketch2", "doc": "fix_dim"}],
+  ["sw_list_dimensions", {"doc": "fix_dim"}],
+  ["sw_get_mass_properties", {"doc": "fix_dim"}]
+]

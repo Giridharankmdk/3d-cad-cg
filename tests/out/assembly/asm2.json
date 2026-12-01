@@ -1,0 +1,7 @@
+[
+  ["sw_save_as", {"doc": "Assem2", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmMine.SLDASM"}],
+  ["sw_insert_component", {"doc": "AsmMine", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT"}],
+  ["sw_insert_component", {"doc": "AsmMine", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT", "x": 80, "y": 20, "z": 10}],
+  ["sw_list_components", {"doc": "AsmMine"}],
+  ["sw_screenshot", {"doc": "AsmMine", "orientation": "isometric"}]
+]

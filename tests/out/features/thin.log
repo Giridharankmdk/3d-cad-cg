@@ -1,0 +1,215 @@
+﻿=== sw_new_document {"doc_type": "part", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"} -> ok
+{
+  "title": "Part58",
+  "type": "part",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Part.prtdot"
+}
+=== sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT", "doc": "Part58"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT",
+  "format": "SOLIDWORKS part",
+  "title": "f_thin",
+  "size_bytes": 25177,
+  "errors": [],
+  "warnings": []
+}
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT", "plane": "Front Plane"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Front Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== sw_sketch_circle {"cx": 0, "cy": 0, "radius": 20, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        0.0,
+        0.0
+      ],
+      "radius": 20.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 30, "thin_thickness": 2, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+{
+  "feature": "Extrude-Thin1",
+  "type": "ExtruThin",
+  "sketch": "Sketch1"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+{
+  "document": "f_thin",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 7.91681e-6,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.00791681,
+  "mass_g": 7.91681,
+  "volume_mm3": 7916.81349,
+  "surface_area_mm2": 8444.60105,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    15.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_overridden": false
+
+VOLUME 7916.81349
+outward 7916.813487046279 inward 7162.831250184728
+=== sw_create_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT", "plane": "Top Plane"} -> ok
+{
+  "sketch": "Sketch2",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== sw_sketch_line {"x1": 30, "y1": -10, "x2": 60, "y2": -10, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+{
+  "sketch": "Sketch2",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        30.0,
+        -10.0
+      ],
+      "end": [
+        60.0,
+        -10.0
+      ],
+      "length": 30.0
+    }
+  ]
+}
+=== sw_close_sketch {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+{
+  "sketch": "Sketch2",
+  "segments": 1,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "open_contour"
+  },
+  "closed": true
+}
+=== sw_extrude {"depth": 10, "thin_thickness": 3, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+{
+  "feature": "Extrude-Thin2",
+  "type": "BossThin",
+  "sketch": "Sketch2"
+}
+=== sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+{
+  "document": "f_thin",
+  "material": null,
+  "document_default_density_kg_m3": 1000.0,
+  "note": "No material assigned: SolidWorks weighs the part with the document default density, so the mass is only a placeholder. Assign a material with sw_set_material.",
+  "api_mass_kg": 8.81681e-6,
+  "api_density_kg_m3": 1.0,
+  "mass_kg": 0.00881681,
+  "mass_g": 8.81681,
+  "volume_mm3": 8816.81349,
+  "surface_area_mm2": 9284.60105,
+  "density_kg_m3": 1000.0,
+  "center_of_mass_mm": [
+    4.593496,
+    0.510388,
+    14.642728
+  ],
+  "principal_moments_kg_m2": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mass_over
+VOLUME 8816.81349  expected 8816.81  MATCH
+=== sw_screenshot {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+[image C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\features\thin_12_sw_screenshot.png]
+{
+  "document": "f_thin",
+  "type": "part",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\features\\f_thin.SLDPRT"} -> ok
+{
+  "closed": "f_thin",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

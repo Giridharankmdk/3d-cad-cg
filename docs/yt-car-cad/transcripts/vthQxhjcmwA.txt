@@ -1,0 +1,587 @@
+# Solidworks Tutorial | Aston Martin DB9 Part 1
+# channel: How it's Designed   id: vthQxhjcmwA  lang: en auto: True
+
+[00:08] Hey YouTube, welcome to How It's
+[00:10] Designed. And in this video series,
+[00:12] we're finally going to break down
+[00:15] the famous Aston Martin DB9 in
+[00:18] SolidWorks.
+[00:20] It's going to be a little journey. We're
+[00:22] going to start with the body of the car
+[00:24] and work our way down to the wheel
+[00:26] assembly.
+[00:27] So, first though, I want you to
+[00:29] subscribe to the channel
+[00:31] and
+[00:33] like the video once it's done. Share it
+[00:35] with your friends and comment what you
+[00:37] want to see next. Thanks.
+[00:41] All right, guys. We are going to start
+[00:43] on the journey for the Aston Martin body
+[00:46] in SolidWorks. It's going to be a long
+[00:48] one, so
+[00:50] pay attention.
+[00:52] So, first, we're going to import our
+[00:54] blueprints from
+[00:57] if you go on
+[00:59] Google, you can type in Aston Martin DB9
+[01:03] blueprint.
+[01:06] And here, you'll find plenty of specs
+[01:09] and outlines for the car.
+[01:13] Top, front, back views. So, you'll want
+[01:16] to import that into SolidWorks.
+[01:18] And then
+[01:20] we want to
+[01:22] sketch
+[01:25] based on the front
+[01:28] top and right planes, we want to import
+[01:30] the different blueprint views. So, if we
+[01:34] turn these on
+[01:37] we got the side view on the right plane
+[01:40] and so on and so forth.
+[01:42] So, we'll turn these on
+[01:46] like that.
+[01:49] So, that we can
+[01:53] start
+[01:55] getting the different overall
+[01:56] dimensions.
+[02:32] And then we got the top view.
+[02:39] So, we're going to have
+[02:42] our different views set up.
+[02:46] Let's exit out of this.
+[02:55] So, to get these imported sketch
+[02:57] pictures of the blueprints, basically
+[02:59] all you're going to do is you're going
+[03:01] to choose a plane to sketch on, go into
+[03:02] sketch mode
+[03:04] and then you're going to go to tools
+[03:08] sketch tools
+[03:10] and you have sketch picture here where
+[03:12] you can select your JPEG or whatever.
+[03:16] So
+[03:18] let's plow ahead here.
+[03:20] Got these views set up.
+[03:23] Now, we're going to start sketching over
+[03:25] some of the curves using the pictures.
+[03:30] We got another
+[03:31] plane in the back set up.
+[03:45] So, we're going to start going over some
+[03:47] of these lines
+[03:52] now on the side view
+[03:54] with splines.
+[03:57] Just following, tracing some of these
+[03:58] contours.
+[04:02] And the spline tool
+[04:04] don't know where that is. It's right
+[04:06] here.
+[04:11] Basically, you can just create multiple
+[04:13] points to form a
+[04:15] different arc.
+[04:17] Um same thing with the sketch here.
+[04:22] We're creating
+[04:24] multiple points using the spline tool to
+[04:27] create
+[04:29] curves through those points.
+[04:32] Following the lines.
+[04:36] And we're going to set these lines up
+[04:39] for curves and then the curves are going
+[04:41] to create the 3D
+[04:45] uh surfaces for the car.
+[04:49] So, our first curve is going to be for
+[04:52] the wheel wells.
+[04:54] You'll see in a minute.
+[04:57] So, on the side view
+[05:03] on the front view rather, we're going to
+[05:04] follow
+[05:06] this curve here
+[05:09] using the spline tool.
+[05:15] Tangent driving.
+[05:19] And then
+[05:21] we're also going to
+[05:22] do
+[05:28] the
+[05:29] arc for the wheel well.
+[05:32] And we're going to use those two
+[05:33] sketches
+[05:35] to make a
+[05:37] 3D sketch.
+[05:43] So, we have both those sketches.
+[05:47] And that'll make our 3D curve.
+[05:52] Same thing
+[05:54] for this curve.
+[05:59] We chose
+[06:02] back view again.
+[06:05] And then now we're going to select these
+[06:08] vertices
+[06:10] on the
+[06:12] inner
+[06:14] wheel arc.
+[06:17] Okay.
+[06:20] And then that'll give us another curve
+[06:22] similar to curve one.
+[06:28] Now, we have these two curves.
+[06:38] Now, we're going to connect
+[06:42] this
+[06:44] curve using these two vertices down here
+[06:49] for curve three.
+[06:51] And curve four will be selecting those
+[06:53] two vertices.
+[06:55] So, now we can create our first surface
+[06:58] around the wheel
+[07:01] using
+[07:06] curve one, curve two, curve three, and
+[07:09] curve four.
+[07:16] Merge tangent faces.
+[07:23] Like that.
+[07:26] Hit okay.
+[07:32] Moving on to
+[07:37] the other things.
+[07:40] Basically, the same thing but on the
+[07:43] rear wheel now.
+[07:49] Have the front plane curve
+[07:51] using a spline, we have
+[07:54] the side plane
+[07:56] arc around the wheel well.
+[07:58] And we create curve five.
+[08:02] And then curve six
+[08:03] mirroring curve two.
+[08:06] Same thing here.
+[08:14] We're always just following the curves
+[08:17] of the car.
+[08:38] So, I can see they're pretty similar
+[08:39] sketches.
+[08:41] Both on that front plane.
+[08:44] Curve seven and curve eight, same
+[08:45] concept as curve three and four.
+[08:49] We're ready to make our other surface in
+[08:53] the back
+[08:54] using the four curves we created.
+[09:00] Now, we have
+[09:02] a little
+[09:04] a little bit 1% of supercar
+[09:06] created.
+[09:11] Now, we're going to start
+[09:14] creating
+[09:16] the side panel.
+[09:19] So, we are for curve 10.
+[09:27] We are going to sketch on the top
+[09:29] surface
+[09:31] or the top plane.
+[09:35] This outline here using a spline.
+[10:15] And then for the side plane, we've got
+[10:17] sketch
+[10:19] here.
+[10:21] I'm just going to give us
+[10:28] this curve on the back.
+[10:34] Using sketch 14 and 15.
+[10:41] Hit okay.
+[10:57] I'm going to split
+[11:00] line along
+[11:01] that surface
+[11:03] using
+[11:05] the sketch on the side plane here,
+[11:08] which is matching up to this line on the
+[11:11] car.
+[11:14] Now we're going to cut it through that
+[11:16] surface.
+[11:20] And we got
+[11:22] after curve
+[11:23] 10, we're going to create curve 11,
+[11:25] which is the line above.
+[11:28] Using the same concept
+[11:32] of
+[11:34] on the floor surface and the side
+[11:36] surface creating those curves
+[11:38] their sketches and
+[11:41] creating curve 11.
+[11:46] Now that we have our curves, we're going
+[11:48] to make
+[11:52] a
+[11:55] another boundary surface.
+[12:03] So we're going to make a sketch on the
+[12:05] side again.
+[12:08] We have a curve now for this one,
+[12:10] this line,
+[12:12] and we have a sketch now
+[12:14] on the side for the back of the car.
+[12:18] We're going to create a boundary surface
+[12:20] now
+[12:23] using
+[12:27] sketch 20
+[12:33] and
+[12:35] the two curves
+[12:37] below.
+[12:46] So we got
+[12:48] here and here.
+[12:53] And we got this edge from this other
+[12:55] surface.
+[13:02] Hit okay.
+[13:09] Now we got that panel on the back.
+[13:18] This body is entirely going to be on
+[13:21] creating surfaces from curve lines.
+[13:24] So
+[13:26] once you get the concept down, it's
+[13:28] going to be pretty easy.
+[13:34] So now we sketch on the side again
+[13:37] for the bottom door panel and
+[13:40] on the bottom we have
+[13:42] the 3D effect of this curve of the door.
+[13:47] And
+[13:49] that'll create curve 12.
+[13:59] Turn that stuff off.
+[14:02] And then
+[14:05] for this curve,
+[14:07] we're going to start creating the
+[14:09] bottom.
+[14:11] So we're going to create a surface for
+[14:13] this area right here.
+[14:28] Got this outline here
+[14:31] connecting the wheel wells.
+[14:46] And we got just the bottom of the door
+[14:49] here,
+[14:50] or the the bottom of the body.
+[14:57] So that'll create that bottom curve.
+[15:18] Now we're going to create
+[15:21] So you can see that we're
+[15:23] basically creating curves for this
+[15:27] portion of the car right here.
+[15:30] So we have this curve created, we have
+[15:31] this curve created.
+[15:33] Now we're going to create this curve
+[15:35] here
+[15:38] using sketch 28
+[15:40] and sketch 29
+[15:49] to create curve 14.
+[15:53] There.
+[16:01] And we're going to
+[16:02] create more surfaces
+[16:08] like so.
+[16:19] So we have
+[16:22] curve 14, curve 12,
+[16:25] bottom and these two edges from the
+[16:28] wheel
+[16:30] skirts.
+[16:32] Hit okay.
+[16:34] Make our surface.
+[16:47] Now we're going to fill in the rest of
+[16:49] the door
+[16:56] using this upper curve here
+[17:03] and following
+[17:08] this curve here.
+[17:16] Create curve 17.
+[17:31] Curve 18.
+[17:36] We got the top of the door now.
+[17:43] And from the side
+[17:48] like that.
+[17:51] Curve 18.
+[17:55] Curve 17 and 18.
+[18:04] And we got the
+[18:07] downward profile of the door to select.
+[18:25] Using this curve here,
+[18:28] this spline.
+[18:30] Okay.
+[18:40] So we created
+[18:42] curves
+[18:43] for these lines, this line and this line
+[18:46] for the door.
+[18:59] We're going to split through this
+[19:01] surface.
+[19:17] Create the other side.
+[19:21] So we have this will be curve
+[19:24] 15. The last curve will be on this side
+[19:27] for this part of the door here where it
+[19:29] hinges.
+[19:39] It's hard to see.
+[19:42] It's hard to see, but that's where about
+[19:44] where the door will be.
+[19:53] And then we will create another boundary
+[19:56] surface.
+[20:08] Creating
+[20:16] these edges up here.
+[20:23] And these direction two will be the
+[20:26] width of the door, 15 and 16.
+[20:29] These edges up here will be the height
+[20:32] and depth of the door
+[20:34] in direction one.
+[20:47] All right, moving ahead.
+[21:03] We're going to start adding on to the
+[21:05] back now.
+[21:13] Starting with curve 19.
+[21:20] We got this profile here.
+[21:29] And from the top
+[21:32] we're going to follow this part here.
+[21:46] It's going to be right here.
+[22:34] We're going to add from the back. This
+[22:36] will be the spline shape.
+[22:39] And then from the side we will have
+[22:48] this sketch on plane two.
+[23:02] So we created plane two
+[23:04] to have sketch 46 on
+[23:07] right where
+[23:09] this
+[23:11] panel goes above the rear wheel to give
+[23:14] it that slanted shape.
+[23:49] And then for this
+[23:55] boundary surface
+[24:01] going back to the sketch 43
+[24:07] that we did on the side
+[24:09] and
+[24:17] this edge
+[24:19] basically
+[24:21] selecting that surface edge for 3D
+[24:24] sketch.
+[24:35] We don't want to get all the way up
+[24:40] to the height of the door.
+[24:43] Not quite yet. So we got
+[24:46] direction one from left to right we have
+[24:49] that edge
+[24:51] and then we got
+[24:56] sketch 43 on the far
+[24:59] side
+[25:03] curve 20
+[25:08] up here.
+[25:21] And then from top to bottom we have
+[25:25] curve 19 up here.
+[25:34] If you look at the design tree
+[25:36] down to curve
+[25:39] these edges down here
+[25:42] for the bottom.
+[26:04] Hit okay.
+[26:06] Now we've got our back panel.
+[26:11] We're going to start trimming away for
+[26:12] that
+[26:14] tail lights
+[26:17] using sketch 48.
+[26:21] Following the
+[26:26] lights.
+[26:40] Using these trim boundaries
+[26:44] and sketch 48. Hit okay.
+[27:04] Now we're going to split some lines
+[27:10] using this sketch here
+[27:18] to create that
+[27:22] back part above license plate
+[27:32] so that we can make a surface boundary
+[27:41] the back like that.
+[27:58] Using those two edges that we just split
+[28:00] the lines with and sketch 50.
+[28:24] So you can see it's starting to create
+[28:25] the side panels
+[28:27] for the Aston Martin.
+[28:47] We're going to have to put in our little
+[28:49] spoiler. So we're going to
+[28:53] do a surface trim
+[28:55] using sketch 52.
+[29:02] Following this sketch.
+[29:23] Now we're going to create
+[29:27] two more sketches
+[29:32] for the spoiler.
+[29:35] One from the side view using a spline
+[29:38] and one from
+[29:44] top view
+[29:45] following the top spoiler direction.
+[29:54] This sketch here.
+[29:57] Starting from this point.
+[30:06] Create our surface.
+[30:11] Using those edges.
+[30:28] Front to back, side to side.
+[30:46] Looks like we're about
+[30:49] quarter of the way there.
+[30:53] So now it's time
+[30:59] to do a little bit more
+[31:00] surface trimming.
+[31:07] So we just created that. Now we're going
+[31:09] to do
+[31:10] a surface trim
+[31:12] on the sketch 56.
+[31:24] I'm going to create
+[31:27] this upper curve on the spoiler.
+[31:36] Using this spline.
+[31:45] And on top we've got
+[31:49] this curve here.
+[31:59] So we're creating the upper lip here.
+[32:13] And when we do our
+[32:25] surface boundary we got
+[32:35] this sketch on the side.
+[32:54] I'm sorry. It's right here.
+[32:59] And then we got
+[33:06] this 3D sketch here.
+[33:17] I just selecting
+[33:19] the vertices on that curve that we
+[33:22] created.
+[33:38] That'll be our direction two.
+[33:42] We got our
+[33:44] curve 21.
+[33:48] 3D sketch at the top, curve 21 at the
+[33:50] bottom.
+[34:13] Now we're going to look at sketch 60.
+[34:20] We're going to start making this upper
+[34:24] panel where the gas
+[34:27] um cap goes.
+[34:30] So we got this upper line.
+[34:33] And then
+[34:42] on the top we've got
+[34:50] this spline here.
+[34:53] Following this line.
+[35:08] Repeat this upper portion here
+[35:11] to create
+[35:13] that curve.
+[35:29] So it'll be this curve here.
+[35:45] And then from the side
+[35:48] we do sketch 64
+[35:52] to close out the back.
+[36:20] I'm going to create this spline here.
+[36:39] And then we're going to make another
+[36:41] surface
+[36:42] using those curves.
+[36:47] And
+[36:50] some 3D sketches.
+[37:10] Right here.
+[37:21] We've got the sketch
+[37:25] using a spline on the side.
+[37:28] And then another 3D sketch.
+[37:37] Right here.
+[38:18] So we're going to use the 3D sketches
+[38:22] and direction two to give it that
+[38:25] outside curvature.
+[38:29] And then
+[38:31] we're going to use
+[38:37] these top and bottom curves
+[38:41] for the panel.
+[39:13] Hopefully you're still following along.
+[39:15] It's pretty uh
+[39:20] It's pretty tedious stuff, but I think
+[39:22] you're going to like the end result.
+[39:28] All right.
+[39:37] Now we're going to trim more
+[39:41] using sketch 66.
+[39:57] Trying to create this rear spoiler.
+[40:34] So, we selected those two points to
+[40:36] create that curve.
+[40:46] And we do the boundary surface.
+[40:52] Using that edge and this edge.
+[40:59] And that curve we just created.
+[41:25] Now, we're going to start the roof.
+[41:50] We'll create this curve.
+[42:00] And we're going to create
+[42:03] this curve as well.
+[42:10] Using sketch 67 and 72.
+[42:31] So, we got that curve.
+[42:33] We got this curve.
+[42:45] We got this 3D sketch.
+[42:54] Selecting point here
+[42:57] to here.
+[42:59] To give it that
+[43:01] 3D effect.
+[43:09] Using a spline.
+[43:30] Now, we're able to create
+[43:38] this surface.
+[43:44] So, you got these constraint curves
+[43:52] from these 3D sketches where we did the
+[43:54] splines.
+[44:09] Then, we got these edges
+[44:12] boundary.
+[44:38] Now, we're going to start at the front.
+[44:46] So, for this curve
+[44:54] got this sketch here.
+[45:00] The front
+[45:02] with this spline.
+[45:05] Notice how we are removing the vertices
+[45:08] of the spline to follow the lines
+[45:12] using
+[45:13] this option here.
+[45:22] And then
+[45:24] on the top
+[45:27] what looks like
+[45:31] here
+[45:34] to that vertex.
+[45:44] We're going to split it right here.
+[45:58] Now, we're going to create this other
+[45:59] curve
+[46:03] at the top.
+[46:17] Using that sketch on the
+[46:18] from the top view.
+[46:20] And we're going to create another
+[46:21] boundary surface
+[46:24] using those
+[46:26] two curves and these edges.
+[46:54] We got the sketch 79.
+[46:58] The front
+[47:01] right in the middle.
+[47:26] Now, we're going to start trimming for
+[47:30] the inlet grill
+[47:33] at the front of the car.
+[47:52] We're going to start creating curve 30.
+[47:56] Just going to
+[47:59] be up on the hood of the car.
+[48:08] More splines.
+[48:19] Following
+[48:20] the dash line here.
+[48:33] Which will give us that curve.
+[48:49] We got a 3D sketch
+[48:52] with two points here.
+[49:36] For those curves that we're doing, all
+[49:37] we're doing is going to project curve
+[49:39] here.
+[49:47] Now we're going to add some planes
+[49:50] for the hood.
+[49:55] Got some offset planes from the front.
+[50:00] 380 mm.
+[50:32] So we're going to set ourselves up for
+[50:35] front.
+[50:56] So on the surface
+[51:12] there's a lot going on.
+[51:18] In direction one
+[51:22] we have
+[51:24] these curves.
+[51:33] Going back to when we sketched below the
+[51:36] windshield and then in this direction
+[51:41] we have these two curves.
+[51:53] So on those planes we created, we
+[51:55] sketched these three sketches
+[52:04] for
+[52:05] the hood.
+[52:15] Stopping at the edge.
+[52:18] Line one, spline two, spline three.
+[52:23] To get that second
+[52:25] dimension
+[52:27] or the depth of the hood.
+[52:45] That's why it's so important to have all
+[52:47] the
+[52:48] angles turned on of the picture.
+[53:21] And you add
+[53:24] this curve and that curve.
+[53:45] Sketch 82 down the center
+[53:52] for the center of the hood.
+[54:19] Add a split line here
+[54:23] above the center of the wheel.
+[54:29] We're just starting to add panels above
+[54:31] the wheels
+[54:34] using that sketch and
+[54:47] this one right here.
+[55:22] Got our plane six right
+[55:25] at the center
+[55:27] of the wheel.
+[55:36] And then on that plane we're going to
+[55:38] sketch
+[55:42] this spline here.
+[56:06] Using the edge and curve
+[56:09] and then in the other direction we have
+[56:11] this sketch.
+[56:17] And that edge right here.
+[56:45] We add another split line.
+[56:52] And we add
+[56:54] couple more curves.
+[58:35] Now we've got plane seven.
+[58:38] And we're going to sketch
+[58:41] using plane seven.
+[58:51] Add a spline.
+[59:00] And
+[59:02] use
+[59:04] this edge in the sketch, and this curve
+[59:07] and this curve as
+[59:09] the boundaries for that surface.
+[59:35] I have a split there.
+[59:39] Plane eight.
+[59:50] This part we're going to sketch.
+[60:06] Another spline.
+[60:33] We add another plane on sketch 102.

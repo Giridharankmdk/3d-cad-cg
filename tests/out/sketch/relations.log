@@ -1,0 +1,1051 @@
+﻿=== new part Part44
+=== [0] sw_set_view {"orientation": "front", "doc": "Part44"} -> ok
+{
+  "document": "Part44",
+  "orientation": "front",
+  "zoomed_to_fit": true
+}
+=== [1] sw_create_sketch {"plane": "Top Plane", "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "on": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  }
+}
+=== [2] sw_sketch_line {"x1": 10, "y1": 100, "x2": 50, "y2": 100, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        100.0
+      ],
+      "end": [
+        50.0,
+        100.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [3] sw_add_sketch_relation {"relation": "horizontal", "points": [[30, 100]], "doc": "Part44"} -> ok
+{
+  "relation": "horizontal",
+  "id": "sgHORIZONTAL2D",
+  "picked": [
+    "Line1"
+  ],
+  "relations": 1,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [4] sw_add_sketch_relation {"relation": "horizontal", "points": [[30, 100]], "doc": "Part44"} -> ERROR
+Error executing tool sw_add_sketch_relation: SolidWorks did not add a horizontal relation to the picked Line1. The entities may not suit it (or it already exists).
+=== [5] sw_sketch_line {"x1": 60, "y1": 100, "x2": 60, "y2": 140, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        100.0
+      ],
+      "end": [
+        60.0,
+        140.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [6] sw_add_sketch_relation {"relation": "vertical", "points": [[60, 120]], "doc": "Part44"} -> ok
+{
+  "relation": "vertical",
+  "id": "sgVERTICAL2D",
+  "picked": [
+    "Line2"
+  ],
+  "relations": 2,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [7] sw_sketch_line {"x1": 10, "y1": 110, "x2": 50, "y2": 110, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        110.0
+      ],
+      "end": [
+        50.0,
+        110.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [8] sw_add_sketch_relation {"relation": "equal", "points": [[30, 100], [30, 110]], "doc": "Part44"} -> ok
+{
+  "relation": "equal",
+  "id": "sgSAMELENGTH",
+  "picked": [
+    "Line1",
+    "Line3"
+  ],
+  "relations": 3,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [9] sw_add_sketch_relation {"relation": "parallel", "points": [[20, 100], [20, 110]], "doc": "Part44"} -> ok
+{
+  "relation": "parallel",
+  "id": "sgPARALLEL",
+  "picked": [
+    "Line1",
+    "Line3"
+  ],
+  "relations": 4,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [10] sw_sketch_line {"x1": 100, "y1": 100, "x2": 130, "y2": 130, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        100.0,
+        100.0
+      ],
+      "end": [
+        130.0,
+        130.0
+      ],
+      "length": 42.426407
+    }
+  ]
+}
+=== [11] sw_sketch_line {"x1": 100, "y1": 140, "x2": 130, "y2": 110, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": false,
+      "start": [
+        100.0,
+        140.0
+      ],
+      "end": [
+        130.0,
+        110.0
+      ],
+      "length": 42.426407
+    }
+  ]
+}
+=== [12] sw_add_sketch_relation {"relation": "perpendicular", "points": [[105, 105], [105, 135]], "doc": "Part44"} -> ok
+{
+  "relation": "perpendicular",
+  "id": "sgPERPENDICULAR",
+  "picked": [
+    "Line4",
+    "Line5"
+  ],
+  "relations": 5,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [13] sw_sketch_circle {"cx": 200, "cy": 120, "radius": 10, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        200.0,
+        120.0
+      ],
+      "radius": 10.0
+    }
+  ]
+}
+=== [14] sw_sketch_line {"x1": 180, "y1": 130, "x2": 220, "y2": 130, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": false,
+      "start": [
+        180.0,
+        130.0
+      ],
+      "end": [
+        220.0,
+        130.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [15] sw_add_sketch_relation {"relation": "tangent", "points": [[190, 120], [215, 130]], "doc": "Part44"} -> ok
+{
+  "relation": "tangent",
+  "id": "sgTANGENT",
+  "picked": [
+    "Arc1",
+    "Line6"
+  ],
+  "relations": 6,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [16] sw_sketch_circle {"cx": 200, "cy": 170, "radius": 10, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc2",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        200.0,
+        170.0
+      ],
+      "radius": 10.0
+    }
+  ]
+}
+=== [17] sw_sketch_circle {"cx": 201, "cy": 171, "radius": 15, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc3",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        201.0,
+        171.0
+      ],
+      "radius": 15.0
+    }
+  ]
+}
+=== [18] sw_add_sketch_relation {"relation": "concentric", "points": [[210, 170], [216, 171]], "doc": "Part44"} -> ok
+{
+  "relation": "concentric",
+  "id": "sgCONCENTRIC",
+  "picked": [
+    "Arc2",
+    "Arc3"
+  ],
+  "relations": 7,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [19] sw_sketch_point {"x": 30, "y": 150, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        30.0,
+        150.0
+      ]
+    }
+  ]
+}
+=== [20] sw_sketch_line {"x1": 10, "y1": 150, "x2": 50, "y2": 150, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line7",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        150.0
+      ],
+      "end": [
+        50.0,
+        150.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [21] sw_add_sketch_relation {"relation": "midpoint", "points": [[30, 150], [20, 150]], "doc": "Part44"} -> ok
+{
+  "relation": "midpoint",
+  "id": "sgATMIDDLE",
+  "picked": [
+    "point [30.0, 150.0]",
+    "Line7"
+  ],
+  "relations": 8,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [22] sw_sketch_point {"x": 25, "y": 161, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        25.0,
+        161.0
+      ]
+    }
+  ]
+}
+=== [23] sw_sketch_line {"x1": 10, "y1": 160, "x2": 50, "y2": 160, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line8",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        160.0
+      ],
+      "end": [
+        50.0,
+        160.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [24] sw_add_sketch_relation {"relation": "coincident", "points": [[25, 161], [40, 160]], "doc": "Part44"} -> ok
+{
+  "relation": "coincident",
+  "id": "sgCOINCIDENT",
+  "picked": [
+    "point [25.0, 161.0]",
+    "Line8"
+  ],
+  "relations": 9,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [25] sw_sketch_line {"x1": 10, "y1": 180, "x2": 50, "y2": 180, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line9",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        180.0
+      ],
+      "end": [
+        50.0,
+        180.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [26] sw_add_sketch_relation {"relation": "fix", "points": [[30, 180]], "doc": "Part44"} -> ok
+{
+  "relation": "fix",
+  "id": "sgFIXED",
+  "picked": [
+    "Line9"
+  ],
+  "relations": 10,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [27] sw_sketch_line {"x1": 10, "y1": 200, "x2": 30, "y2": 200, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line10",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        200.0
+      ],
+      "end": [
+        30.0,
+        200.0
+      ],
+      "length": 20.0
+    }
+  ]
+}
+=== [28] sw_sketch_line {"x1": 40, "y1": 201, "x2": 60, "y2": 201, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line11",
+      "type": "line",
+      "construction": false,
+      "start": [
+        40.0,
+        201.0
+      ],
+      "end": [
+        60.0,
+        201.0
+      ],
+      "length": 20.0
+    }
+  ]
+}
+=== [29] sw_add_sketch_relation {"relation": "collinear", "points": [[20, 200], [50, 201]], "doc": "Part44"} -> ok
+{
+  "relation": "collinear",
+  "id": "sgCOLINEAR",
+  "picked": [
+    "Line10",
+    "Line11"
+  ],
+  "relations": 11,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [30] sw_sketch_centerline {"x1": 100, "y1": 180, "x2": 100, "y2": 220, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Line12",
+      "type": "line",
+      "construction": true,
+      "start": [
+        100.0,
+        180.0
+      ],
+      "end": [
+        100.0,
+        220.0
+      ],
+      "length": 40.0
+    }
+  ]
+}
+=== [31] sw_sketch_point {"x": 90, "y": 200, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        90.0,
+        200.0
+      ]
+    }
+  ]
+}
+=== [32] sw_sketch_point {"x": 111, "y": 201, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        111.0,
+        201.0
+      ]
+    }
+  ]
+}
+=== [33] sw_add_sketch_relation {"relation": "symmetric", "points": [[100, 190], [90, 200], [111, 201]], "kinds": ["segment", "point", "point"], "doc": "Part44"} -> ok
+{
+  "relation": "symmetric",
+  "id": "sgSYMMETRIC",
+  "picked": [
+    "Line12",
+    "point [90.0, 200.0]",
+    "point [111.0, 201.0]"
+  ],
+  "relations": 12,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [34] sw_sketch_point {"x": 150, "y": 200, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        150.0,
+        200.0
+      ]
+    }
+  ]
+}
+=== [35] sw_sketch_point {"x": 160, "y": 200, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        160.0,
+        200.0
+      ]
+    }
+  ]
+}
+=== [36] sw_add_sketch_relation {"relation": "merge", "points": [[150, 200], [160, 200]], "doc": "Part44"} -> ok
+{
+  "relation": "merge",
+  "id": "sgCOINCIDENT",
+  "picked": [
+    "point [150.0, 200.0]",
+    "point [160.0, 200.0]"
+  ],
+  "relations": 13,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [37] sw_sketch_point {"x": 200, "y": 200, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        200.0,
+        200.0
+      ]
+    }
+  ]
+}
+=== [38] sw_sketch_point {"x": 202, "y": 220, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        202.0,
+        220.0
+      ]
+    }
+  ]
+}
+=== [39] sw_add_sketch_relation {"relation": "vertical", "points": [[200, 200], [202, 220]], "kinds": ["point", "point"], "doc": "Part44"} -> ok
+{
+  "relation": "vertical",
+  "id": "sgVERTICALPOINTS2D",
+  "picked": [
+    "point [200.0, 200.0]",
+    "point [202.0, 220.0]"
+  ],
+  "relations": 14,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [40] sw_sketch_point {"x": 230, "y": 200, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        230.0,
+        200.0
+      ]
+    }
+  ]
+}
+=== [41] sw_sketch_point {"x": 250, "y": 203, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "type": "point",
+      "at": [
+        250.0,
+        203.0
+      ]
+    }
+  ]
+}
+=== [42] sw_add_sketch_relation {"relation": "horizontal", "points": [[230, 200], [250, 203]], "kinds": ["point", "point"], "doc": "Part44"} -> ok
+{
+  "relation": "horizontal",
+  "id": "sgHORIZONTALPOINTS2D",
+  "picked": [
+    "point [230.0, 200.0]",
+    "point [250.0, 203.0]"
+  ],
+  "relations": 15,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [43] sw_sketch_arc {"cx": 300, "cy": 120, "x1": 310, "y1": 120, "x2": 300, "y2": 130, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc4",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        300.0,
+        120.0
+      ],
+      "radius": 10.0,
+      "start": [
+        310.0,
+        120.0
+      ],
+      "end": [
+        300.0,
+        130.0
+      ],
+      "direction": "ccw",
+      "length": 15.707963
+    }
+  ]
+}
+=== [44] sw_sketch_arc {"cx": 301, "cy": 121, "x1": 290, "y1": 121, "x2": 301, "y2": 110, "doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "entities": [
+    {
+      "name": "Arc5",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        301.0,
+        121.0
+      ],
+      "radius": 11.0,
+      "start": [
+        290.0,
+        121.0
+      ],
+      "end": [
+        301.0,
+        110.0
+      ],
+      "direction": "ccw",
+      "length": 17.27876
+    }
+  ]
+}
+=== [45] sw_add_sketch_relation {"relation": "coradial", "points": [[307.071068, 127.071068], [291.5, 116]], "doc": "Part44"} -> ok
+{
+  "relation": "coradial",
+  "id": "sgCORADIAL",
+  "picked": [
+    "Arc4",
+    "Arc5"
+  ],
+  "relations": 16,
+  "sketch": "Sketch1",
+  "status": "under_defined"
+}
+=== [46] sw_add_sketch_relation {"relation": "tangent", "points": [[500, 500], [510, 510]], "doc": "Part44"} -> ERROR
+Error executing tool sw_add_sketch_relation: No sketch segment or point within 0.5 mm of sketch point [500.0, 500.0] mm. Pick a point lying on the entity (e.g. a line's midpoint, a circle's quadrant, an endpoint or centre); sw_get_sketch_info lists the geometry.
+=== [47] sw_add_sketch_relation {"relation": "equal", "points": [[30, 100], [30, 110]], "kinds": ["segment"], "doc": "Part44"} -> ERROR
+Error executing tool sw_add_sketch_relation: Got 2 points but 1 kinds; give one kind per point.
+=== [48] sw_add_sketch_relation {"relation": "concentric", "points": [[30, 100], [30, 110]], "doc": "Part44"} -> ERROR
+Error executing tool sw_add_sketch_relation: SolidWorks did not add a concentric relation to the picked Line1, Line3. The entities may not suit it (or it already exists).
+=== [49] sw_get_sketch_info {"doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 17,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "open_contours"
+  },
+  "editing": true,
+  "plane": "Top Plane",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "entities": [
+    {
+      "name": "Arc1",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        200.0,
+        120.0
+      ],
+      "radius": 10.0
+    },
+    {
+      "name": "Arc2",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        200.0,
+        170.0
+      ],
+      "radius": 10.0
+    },
+    {
+      "name": "Arc3",
+      "type": "circle",
+      "construction": false,
+      "center": [
+        200.0,
+        170.0
+      ],
+      "radius": 15.0
+    },
+    {
+      "name": "Arc4",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        300.0,
+        120.0
+      ],
+      "radius": 10.0,
+      "start": [
+        310.0,
+        120.0
+      ],
+      "end": [
+        300.0,
+        130.0
+      ],
+      "direction": "ccw",
+      "length": 15.707963
+    },
+    {
+      "name": "Arc5",
+      "type": "arc",
+      "construction": false,
+      "center": [
+        300.0,
+        120.0
+      ],
+      "radius": 10.0,
+      "start": [
+        290.0,
+        120.0
+      ],
+      "end": [
+        300.0,
+        110.0
+      ],
+      "direction": "ccw",
+      "length": 15.707963
+    },
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        100.0
+      ],
+      "end": [
+        50.0,
+        100.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        60.0,
+        100.0
+      ],
+      "end": [
+        60.0,
+        140.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        110.0
+      ],
+      "end": [
+        50.0,
+        110.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        100.0,
+        100.0
+      ],
+      "end": [
+        130.0,
+        130.0
+      ],
+      "length": 42.426407
+    },
+    {
+      "name": "Line5",
+      "type": "line",
+      "construction": false,
+      "start": [
+        100.0,
+        140.0
+      ],
+      "end": [
+        130.0,
+        110.0
+      ],
+      "length": 42.426407
+    },
+    {
+      "name": "Line6",
+      "type": "line",
+      "construction": false,
+      "start": [
+        180.0,
+        130.0
+      ],
+      "end": [
+        220.0,
+        130.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line7",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        150.0
+      ],
+      "end": [
+        50.0,
+        150.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line8",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        160.0
+      ],
+      "end": [
+        50.0,
+        160.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line9",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        180.0
+      ],
+      "end": [
+        50.0,
+        180.0
+      ],
+      "length": 40.0
+    },
+    {
+      "name": "Line10",
+      "type": "line",
+      "construction": false,
+      "start": [
+        10.0,
+        200.0
+      ],
+      "end": [
+        30.0,
+        200.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line11",
+      "type": "line",
+      "construction": false,
+      "start": [
+        40.0,
+        200.0
+      ],
+      "end": [
+        60.0,
+        200.0
+      ],
+      "length": 20.0
+    },
+    {
+      "name": "Line12",
+      "type": "line",
+      "construction": true,
+      "start": [
+        100.0,
+        180.0
+      ],
+      "end": [
+        100.0,
+        220.0
+      ],
+      "length": 40.0
+    }
+  ],
+  "points": [
+    [
+      30.0,
+      150.0
+    ],
+    [
+      25.0,
+      160.0
+    ],
+    [
+      90.0,
+      200.0
+    ],
+    [
+      110.0,
+      200.0
+    ],
+    [
+      150.0,
+      200.0
+    ],
+    [
+      150.0,
+      200.0
+    ],
+    [
+      202.0,
+      200.0
+    ],
+    [
+      202.0,
+      220.0
+    ],
+    [
+      230.0,
+      203.0
+    ],
+    [
+      250.0,
+      203.0
+    ]
+  ]
+}
+=== [50] sw_screenshot {"doc": "Part44", "orientation": "top", "width": 1100, "height": 700} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\sketch\steps_relations_50_sw_screenshot_0.png]
+{
+  "document": "Part44",
+  "type": "part",
+  "orientation": "top",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1100,
+    658
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== [51] sw_close_sketch {"doc": "Part44"} -> ok
+{
+  "sketch": "Sketch1",
+  "segments": 17,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "extrude_ok": false,
+    "check": "open_contours"
+  },
+  "closed": true
+}
+=== closed Part44 {
+  "closed": "Part44",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+FAILED STEPS: 4

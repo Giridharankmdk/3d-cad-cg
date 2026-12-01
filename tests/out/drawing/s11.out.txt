@@ -1,0 +1,188 @@
+﻿=== [0] sw_create_drawing {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A3",
+    "size_mm": [
+      420.0,
+      297.0
+    ],
+    "scale": "1:1",
+    "projection": "third_angle",
+    "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a3 - iso.slddrt"
+  },
+  "views": {
+    "front": "Drawing View1",
+    "top": "Drawing View2",
+    "side": "Drawing View3",
+    "iso": "Drawing View4"
+  },
+  "dimensions_inserted": 2,
+  "next": "The drawing is unsaved: save it with sw_save_as (path ending .SLDDRW) and export a PDF with sw_save_as (path ending .PDF). Check the layout with sw_screenshot."
+}
+=== [1] sw_activate_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT"} -> ok
+{
+  "title": "dwg_block",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+  "type": "part",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default"
+}
+=== [2] sw_add_note {"text": "MATERIAL: AL 6061-T6", "x_mm": 25, "y_mm": 40, "text_height_mm": 3.5, "doc": "dwg_block"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "note": "DetailItem231",
+  "text": "MATERIAL: AL 6061-T6",
+  "position_mm": [
+    25.0,
+    40.0
+  ],
+  "view": null
+}
+=== [3] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW", "doc": "dwg_block - Sheet1"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW",
+  "format": "SOLIDWORKS drawing",
+  "title": "dwg_block - Sheet1",
+  "size_bytes": 73361,
+  "errors": [],
+  "warnings": []
+}
+=== [4] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.PDF", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.PDF",
+  "format": "PDF",
+  "title": "dwg_block - Sheet1",
+  "size_bytes": 24808,
+  "errors": [],
+  "warnings": []
+}
+=== [5] sw_list_drawing_views {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW"} -> ok
+{
+  "drawing": "dwg_block - Sheet1",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW",
+  "active_sheet": "Sheet1",
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "paper": "A3",
+      "size_mm": [
+        420.0,
+        297.0
+      ],
+      "scale": "1:1",
+      "projection": "third_angle",
+      "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a3 - iso.slddrt",
+      "views": [
+        {
+          "name": "Drawing View1",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Front",
+          "scale": "1:1",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            147.14,
+            108.62
+          ],
+          "size_mm": [
+            131.88,
+            71.88
+          ],
+          "outline_mm": [
+            81.2,
+            72.68,
+            213.08,
+            144.56
+          ]
+        },
+        {
+          "name": "Drawing View2",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:1",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            147.14,
+            218.43
+          ],
+          "size_mm": [
+            131.88,
+            31.88
+          ],
+          "outline_mm": [
+            81.2,
+            202.49,
+            213.08,
+            234.37
+          ]
+        },
+        {
+          "name": "Drawing View3",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:1",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            283.37,
+            108.62
+          ],
+          "size_mm": [
+            31.88,
+            71.88
+          ],
+          "outline_mm": [
+            267.43,
+            72.68,
+            299.31,
+            144.56
+          ]
+        },
+        {
+          "name": "Drawing View4",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Isometric",
+          "scale": "1:1",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            283.37,
+            218.43
+          ],
+          "size_mm": [
+            110.87,
+            118.02
+          ],
+          "outline_mm": [
+            227.93,
+            159.41,
+            338.8,
+            277.44
+          ]
+        }
+      ]
+    }
+  ]
+}
+=== [6] sw_screenshot {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing\\dwg_block.SLDDRW"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\06_sw_screenshot_0.png]
+{
+  "document": "dwg_block - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}

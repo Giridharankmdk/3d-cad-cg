@@ -1,0 +1,11 @@
+[
+ ["sw_create_sketch", {"plane": "Front Plane", "doc": "$DOC"}],
+ ["sw_sketch_polyline", {"points": [[-80, 0], [-40, 0], [-60, 30]], "closed": true, "doc": "$DOC"}],
+ ["sw_get_sketch_info", {"doc": "$DOC"}],
+ ["sw_sketch_rectangle", {"x1": 0, "y1": 0, "x2": 40, "y2": 30, "doc": "$DOC"}],
+ ["sw_sketch_polyline", {"points": [[60, 0], [100, 0], [100, 20], [80, 20], [80, 40], [60, 40]], "doc": "$DOC"}],
+ ["sw_sketch_polyline", {"points": [[0, -20], [20, -30], [40, -20]], "closed": false, "doc": "$DOC"}],
+ ["sw_get_sketch_info", {"doc": "$DOC", "max_entities": 1}],
+ ["sw_screenshot", {"doc": "$DOC", "orientation": "front", "width": 900, "height": 600}],
+ ["sw_close_sketch", {"doc": "$DOC"}]
+]

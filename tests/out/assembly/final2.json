@@ -1,0 +1,19 @@
+[
+  ["sw_insert_component", {"doc": "AsmFinal", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT", "x": -30, "y": 0, "z": 15, "configuration": "Long"}],
+  ["sw_check_interference", {"doc": "AsmFinal"}],
+  ["sw_move_component", {"doc": "AsmFinal", "name": "AsmTestPin-2", "x": -30, "y": 5, "z": 15, "rx": 90}],
+  ["sw_check_interference", {"doc": "AsmFinal"}],
+  ["sw_add_mate", {"doc": "AsmFinal", "mate_type": "parallel", "entity1": "Right Plane@AsmTestPin-2@AsmFinal", "entity2": "Right Plane@AsmTestPlate-1@AsmFinal"}],
+  ["sw_add_mate", {"doc": "AsmFinal", "mate_type": "perpendicular", "entity1": "Top Plane@AsmTestPin-2@AsmFinal", "entity2": "Top Plane@AsmTestPlate-1@AsmFinal"}],
+  ["sw_add_mate", {"doc": "AsmFinal", "mate_type": "tangent", "entity_type1": "FACE", "entity1_point": [-30, 15, 40], "entity2": "Top Plane@AsmTestPlate-1@AsmFinal"}],
+  ["sw_fix_component", {"doc": "AsmFinal", "name": "AsmTestPin-2"}],
+  ["sw_fix_component", {"doc": "AsmFinal", "name": "AsmTestPin-2", "fixed": false}],
+  ["sw_list_mates", {"doc": "AsmFinal"}],
+  ["sw_list_components", {"doc": "AsmFinal", "top_level_only": true}],
+  ["sw_screenshot", {"doc": "AsmFinal", "orientation": "isometric"}],
+  ["sw_suppress_component", {"doc": "AsmFinal", "name": "AsmTestPin-2"}],
+  ["sw_check_interference", {"doc": "AsmFinal"}],
+  ["sw_suppress_component", {"doc": "AsmFinal", "name": "AsmTestPin-2", "suppressed": false}],
+  ["sw_move_component", {"doc": "AsmFinal", "name": "NoSuch-9"}],
+  ["sw_fix_component", {"doc": "Part1", "name": "x"}]
+]

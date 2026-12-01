@@ -1,0 +1,202 @@
+﻿=== [0] sw_new_document {"doc_type": "assembly", "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"} -> ok
+{
+  "title": "Assem15",
+  "type": "assembly",
+  "template": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"
+}
+=== [1] sw_insert_component {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "doc": "Assem15"} -> ok
+{
+  "assembly": "Assem15",
+  "name": "df_box-1",
+  "select_id": "df_box-1@Assem15",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": true,
+  "constraint": "fully_constrained",
+  "origin_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [2] sw_insert_component {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT", "x": 80, "doc": "Assem15"} -> ok
+{
+  "assembly": "Assem15",
+  "name": "df_box-2",
+  "select_id": "df_box-2@Assem15",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_box.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": false,
+  "constraint": "under_constrained",
+  "origin_mm": [
+    80.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [3] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM", "doc": "Assem15"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM",
+  "format": "SOLIDWORKS assembly",
+  "title": "df_asm",
+  "size_bytes": 52484,
+  "errors": [],
+  "warnings": []
+}
+=== [4] sw_save_as {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.step", "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM"} -> ok
+{
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.step",
+  "format": "STEP",
+  "title": "df_asm",
+  "size_bytes": 25940,
+  "errors": [],
+  "warnings": []
+}
+=== [5] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.SLDASM"} -> ok
+{
+  "closed": "df_asm",
+  "saved": false,
+  "unsaved_changes_discarded": false,
+  "still_loaded": false
+}
+=== [6] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [7] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents_fix\\df_asm.step"} -> ok
+{
+  "title": "df_asm.step",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents\\df_asm.step.SLDASM",
+  "type": "assembly",
+  "dirty": true,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": [],
+  "imported_from": "STEP"
+}
+=== [8] sw_run_python {"code": "\nbodies = typed(doc, \"IPartDoc\").GetBodies2(-1, True) if doc.GetType() == 1 else None\nmp = typed(typed(doc.Extension, \"IModelDocExtension\").CreateMassProperty(), \"IMassProperty\")\nresult = {\"title\": doc.GetTitle(), \"bodies\": [typed(b, \"IBody2\").GetType() for b in (bodies or ())],\n          \"mass_kg\": mp.Mass if mp else None, \"vol_mm3\": mp.Volume * 1e9 if mp else None,\n          \"asm_tpl_pref\": sw.GetUserPreferenceStringValue(C.swDefaultTemplateAssembly)}\n", "doc": "df_asm.step"} -> ok
+{
+  "stdout": "",
+  "result": {
+    "title": "df_asm.step",
+    "bodies": [],
+    "mass_kg": 0.06,
+    "vol_mm3": 59999.99999999999,
+    "asm_tpl_pref": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\templates\\Assembly.asmdot"
+  },
+  "error": null
+}
+=== [9] sw_list_documents {} -> ok
+{
+  "active": "df_asm.step",
+  "count": 3,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_box.step",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents\\df_box.step.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "df_asm.step",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\documents\\df_asm.step.SLDASM",
+      "type": "assembly",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+=== [10] sw_close_document {"doc": "df_asm.step", "discard_changes": true} -> ok
+{
+  "closed": "df_asm.step",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}
+=== [11] sw_list_documents {} -> ok
+{
+  "active": "Part1",
+  "count": 1,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    }
+  ]
+}
+
+FAILURES: none

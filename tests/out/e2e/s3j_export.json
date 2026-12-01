@@ -1,0 +1,5 @@
+[
+  ["sw_save_as", {"doc": "bracket - Sheet1", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW", "overwrite": true}],
+  ["sw_save_as", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.pdf", "overwrite": true}],
+  ["sw_list_documents", {}]
+]

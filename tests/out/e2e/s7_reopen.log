@@ -1,0 +1,129 @@
+﻿uv : [10/14/26 10:52:17] INFO     Tool 'sw_close_document' failed:     server.py:453
+At line:1 char:371
++ ... tegration"; uv run python tests/mcp_call.py --script tests/out/e2e/s7 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([10/14/26 10:52...  server.py:453:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                             "Error executing tool                             
+                             sw_close_document: Unsaved changes                
+                             in 'bracket'                                      
+                             (C:\\Users\\giridharan.m\\Documents\              
+                             \Solidworks- claude                               
+                             integration\\tests\\out\\e2e\\bracke              
+                             t.SLDPRT). Pass save=true to keep                 
+                             them or discard_changes=true to                   
+                             close without saving."                            
+[10/14/26 10:52:18] INFO     Tool 'sw_close_document' failed:     server.py:453
+                             "Error executing tool                             
+                             sw_close_document: Unsaved changes                
+                             in 'shaft'                                        
+                             (C:\\Users\\giridharan.m\\Documents\              
+                             \Solidworks- claude                               
+                             integration\\tests\\out\\e2e\\shaft.              
+                             SLDPRT). Pass save=true to keep them              
+                             or discard_changes=true to close                  
+                             without saving."                                  
+=== [0] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\assembly.SLDASM"} -> ok
+{
+  "title": "assembly",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\assembly.SLDASM",
+  "type": "assembly",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": []
+}
+=== [1] sw_rebuild {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\assembly.SLDASM", "force": true} -> ok
+{
+  "title": "assembly",
+  "forced": true,
+  "ok": true,
+  "status": "rebuilt",
+  "problems": []
+}
+=== [2] sw_check_interference {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\assembly.SLDASM"} -> ok
+{
+  "interference_count": 0,
+  "total_volume_mm3": 0,
+  "interferences": []
+}
+=== [3] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\assembly.SLDASM", "discard_changes": true} -> ok
+{
+  "closed": "assembly",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false,
+  "references_discarded": []
+}
+=== [4] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW"} -> ok
+{
+  "title": "bracket - Sheet1",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW",
+  "type": "drawing",
+  "dirty": true,
+  "visible": true,
+  "read_only": false,
+  "configuration": null,
+  "errors": [],
+  "warnings": []
+}
+=== [5] sw_rebuild {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW"} -> ok
+{
+  "title": "bracket - Sheet1",
+  "forced": false,
+  "ok": true,
+  "status": "rebuilt",
+  "problems": []
+}
+=== [6] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDDRW", "discard_changes": true} -> ok
+{
+  "closed": "bracket - Sheet1",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false,
+  "references_discarded": []
+}
+=== [7] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT"} -> ERROR
+Error executing tool sw_close_document: Unsaved changes in 'bracket' (C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\e2e\bracket.SLDPRT). Pass save=true to keep them or discard_changes=true to close without saving.
+=== [8] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\shaft.SLDPRT"} -> ERROR
+Error executing tool sw_close_document: Unsaved changes in 'shaft' (C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\e2e\shaft.SLDPRT). Pass save=true to keep them or discard_changes=true to close without saving.
+=== [9] sw_list_documents {} -> ok
+{
+  "active": "bracket",
+  "count": 3,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "bracket",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": true
+    },
+    {
+      "title": "shaft",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\shaft.SLDPRT",
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    }
+  ]
+}

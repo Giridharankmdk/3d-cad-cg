@@ -1,0 +1,7 @@
+[
+  ["sw_add_equation", {"equation": "\"D2@Sketch2\" = 250", "keep_on_error": true, "doc": "fix_dim"}],
+  ["sw_get_equations", {"doc": "fix_dim"}, "always"],
+  ["sw_rebuild", {"doc": "fix_dim"}, "always"],
+  ["sw_close_document", {"doc": "fix_dim"}, "always"],
+  ["sw_list_documents", {}, "always"]
+]

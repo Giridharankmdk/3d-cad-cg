@@ -1,0 +1,140 @@
+﻿=== [0] sw_set_sheet {"scale": 1, "doc": "bracket - Sheet1"} -> ok
+{
+  "drawing": "bracket - Sheet1",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A3",
+    "size_mm": [
+      420.0,
+      297.0
+    ],
+    "scale": "1:1",
+    "projection": "third_angle",
+    "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a3 - iso.slddrt"
+  }
+}
+=== [1] sw_list_drawing_views {"doc": "bracket - Sheet1"} -> ok
+{
+  "drawing": "bracket - Sheet1",
+  "path": null,
+  "active_sheet": "Sheet1",
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "paper": "A3",
+      "size_mm": [
+        420.0,
+        297.0
+      ],
+      "scale": "1:1",
+      "projection": "third_angle",
+      "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a3 - iso.slddrt",
+      "views": [
+        {
+          "name": "Drawing View1",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Front",
+          "scale": "1:1",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            161.28,
+            129.04
+          ],
+          "size_mm": [
+            131.88,
+            71.88
+          ],
+          "outline_mm": [
+            95.34,
+            93.1,
+            227.22,
+            164.98
+          ]
+        },
+        {
+          "name": "Drawing View2",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:1",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            161.28,
+            203.43
+          ],
+          "size_mm": [
+            131.88,
+            91.88
+          ],
+          "outline_mm": [
+            95.34,
+            157.49,
+            227.22,
+            249.37
+          ]
+        },
+        {
+          "name": "Drawing View3",
+          "type": "projected",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+          "configuration": "Default",
+          "orientation": null,
+          "scale": "1:1",
+          "uses_sheet_scale": false,
+          "center_mm": [
+            253.37,
+            129.04
+          ],
+          "size_mm": [
+            91.88,
+            71.88
+          ],
+          "outline_mm": [
+            207.43,
+            93.1,
+            299.31,
+            164.98
+          ]
+        },
+        {
+          "name": "Drawing View4",
+          "type": "named",
+          "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\e2e\\bracket.SLDPRT",
+          "configuration": "Default",
+          "orientation": "*Isometric",
+          "scale": "1:1",
+          "uses_sheet_scale": true,
+          "center_mm": [
+            253.37,
+            203.43
+          ],
+          "size_mm": [
+            153.3,
+            142.51
+          ],
+          "outline_mm": [
+            176.71,
+            132.17,
+            330.02,
+            274.68
+          ]
+        }
+      ]
+    }
+  ]
+}
+=== [2] sw_screenshot {"doc": "bracket - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\02_sw_screenshot_0.png]
+{
+  "document": "bracket - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}

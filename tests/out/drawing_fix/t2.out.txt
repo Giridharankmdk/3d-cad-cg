@@ -1,0 +1,62 @@
+﻿=== [0] sw_create_drawing {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing_fix\\dwg_fix.SLDPRT", "paper": "A_portrait", "views": "front_only", "insert_dimensions": false} -> ok
+{
+  "drawing": "Draw25 - Sheet1",
+  "model": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing_fix\\dwg_fix.SLDPRT",
+  "sheet": {
+    "name": "Sheet1",
+    "paper": "A_portrait",
+    "size_mm": [
+      215.9,
+      279.4
+    ],
+    "scale": "1:1",
+    "projection": "third_angle",
+    "sheet_format": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS 2018\\lang\\english\\sheetformat\\a - portrait.slddrt"
+  },
+  "views": {
+    "front": "Drawing View1"
+  },
+  "dimensions_inserted": 0,
+  "next": "The drawing is unsaved: save it with sw_save_as (path ending .SLDDRW) and export a PDF with sw_save_as (path ending .PDF). Check the layout with sw_screenshot."
+}
+=== [1] sw_list_drawing_views {"doc": "dwg_fix - Sheet1"} -> ERROR
+Error executing tool sw_list_drawing_views: No open document named 'dwg_fix - Sheet1'.
+=== [2] sw_close_document {"doc": "dwg_fix - Sheet1"} -> ERROR
+Error executing tool sw_close_document: No open document named 'dwg_fix - Sheet1'. See sw_list_documents for open titles/paths.
+=== [3] sw_list_documents {} -> ok
+{
+  "active": "Draw25 - Sheet1",
+  "count": 3,
+  "documents": [
+    {
+      "title": "Part1",
+      "path": null,
+      "type": "part",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "dwg_fix",
+      "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing_fix\\dwg_fix.SLDPRT",
+      "type": "part",
+      "dirty": false,
+      "visible": false,
+      "read_only": false,
+      "configuration": "Default",
+      "active": false
+    },
+    {
+      "title": "Draw25 - Sheet1",
+      "path": null,
+      "type": "drawing",
+      "dirty": true,
+      "visible": true,
+      "read_only": false,
+      "configuration": null,
+      "active": true
+    }
+  ]
+}

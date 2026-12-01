@@ -1,0 +1,39 @@
+﻿=== [0] sw_run_python {"code": "\ndrw = typed(doc, \"IDrawingDoc\")\next = typed(doc.Extension, \"IModelDocExtension\")\nout = {}\nv = typed(drw.GetFirstView(), \"IView\")   # the first \"view\" is the sheet itself\nv = typed(v.GetNextView(), \"IView\")\nwhile v is not None:\n    dims = v.GetDisplayDimensions() or ()\n    doc.ClearSelection2(True)\n    n = 0\n    for d in dims:\n        ann = typed(typed(d, \"IDisplayDimension\").GetAnnotation(), \"IAnnotation\")\n        n += bool(ann.Select2(True, 0))\n    ok = bool(ext.AlignDimensions(C.swAlignDimensionType_AutoArrange, mm(6))) if n else None\n    out[v.GetName2()] = {\"dims\": len(dims), \"selected\": n, \"arranged\": ok}\n    v = typed(v.GetNextView(), \"IView\")\ndoc.ClearSelection2(True)\nresult = out\n", "doc": "bracket - Sheet1"} -> ok
+{
+  "stdout": "",
+  "result": {
+    "Drawing View1": {
+      "dims": 0,
+      "selected": 0,
+      "arranged": null
+    },
+    "Drawing View2": {
+      "dims": 11,
+      "selected": 11,
+      "arranged": true
+    },
+    "Drawing View3": {
+      "dims": 3,
+      "selected": 3,
+      "arranged": true
+    },
+    "Drawing View4": {
+      "dims": 0,
+      "selected": 0,
+      "arranged": null
+    }
+  },
+  "error": null
+}
+=== [1] sw_screenshot {"doc": "bracket - Sheet1"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\01_sw_screenshot_0.png]
+{
+  "document": "bracket - Sheet1",
+  "type": "drawing",
+  "orientation": "current",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    760
+  ]
+}

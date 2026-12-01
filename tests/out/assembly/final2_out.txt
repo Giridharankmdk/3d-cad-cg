@@ -1,0 +1,439 @@
+﻿=== [0] sw_insert_component {"doc": "AsmFinal", "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT", "x": -30, "y": 0, "z": 15, "configuration": "Long"} -> ok
+{
+  "assembly": "AsmFinal",
+  "name": "AsmTestPin-2",
+  "select_id": "AsmTestPin-2@AsmFinal",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+  "configuration": "Long",
+  "suppressed": false,
+  "fixed": false,
+  "constraint": "under_constrained",
+  "origin_mm": [
+    -30.0,
+    0.0,
+    15.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+=== [1] sw_check_interference {"doc": "AsmFinal"} -> ok
+{
+  "interference_count": 1,
+  "total_volume_mm3": 3141.5927,
+  "interferences": [
+    {
+      "components": [
+        "AsmTestPlate-1",
+        "AsmTestPin-2"
+      ],
+      "volume_mm3": 3141.5927
+    }
+  ]
+}
+=== [2] sw_move_component {"doc": "AsmFinal", "name": "AsmTestPin-2", "x": -30, "y": 5, "z": 15, "rx": 90} -> ok
+{
+  "component": "AsmTestPin-2",
+  "fixed": false,
+  "origin_mm": [
+    -30.0,
+    5.0,
+    15.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "z": [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  }
+}
+=== [3] sw_check_interference {"doc": "AsmFinal"} -> ok
+{
+  "interference_count": 1,
+  "total_volume_mm3": 2869.8344,
+  "interferences": [
+    {
+      "components": [
+        "AsmTestPlate-1",
+        "AsmTestPin-2"
+      ],
+      "volume_mm3": 2869.8344
+    }
+  ]
+}
+=== [4] sw_add_mate {"doc": "AsmFinal", "mate_type": "parallel", "entity1": "Right Plane@AsmTestPin-2@AsmFinal", "entity2": "Right Plane@AsmTestPlate-1@AsmFinal"} -> ok
+{
+  "mate": "Parallel1",
+  "type": "parallel",
+  "status": "no_error",
+  "alignment": "aligned",
+  "flipped": false
+}
+=== [5] sw_add_mate {"doc": "AsmFinal", "mate_type": "perpendicular", "entity1": "Top Plane@AsmTestPin-2@AsmFinal", "entity2": "Top Plane@AsmTestPlate-1@AsmFinal"} -> ok
+{
+  "mate": "Perpendicular1",
+  "type": "perpendicular",
+  "status": "no_error",
+  "alignment": "closest",
+  "flipped": false
+}
+=== [6] sw_add_mate {"doc": "AsmFinal", "mate_type": "tangent", "entity_type1": "FACE", "entity1_point": [-30, 15, 40], "entity2": "Top Plane@AsmTestPlate-1@AsmFinal"} -> ok
+{
+  "mate": "Tangent1",
+  "type": "tangent",
+  "status": "no_error",
+  "alignment": "anti_aligned",
+  "flipped": false
+}
+=== [7] sw_fix_component {"doc": "AsmFinal", "name": "AsmTestPin-2"} -> ok
+{
+  "component": "AsmTestPin-2",
+  "fixed": true
+}
+=== [8] sw_fix_component {"doc": "AsmFinal", "name": "AsmTestPin-2", "fixed": false} -> ok
+{
+  "component": "AsmTestPin-2",
+  "fixed": false
+}
+=== [9] sw_list_mates {"doc": "AsmFinal"} -> ok
+{
+  "name": "Concentric1",
+  "type": "concentric",
+  "alignment": "aligned",
+  "flipped": false,
+  "suppressed": false,
+  "entities": [
+    {
+      "component": "AsmTestPlate-1",
+      "geometry": "cylinder",
+      "point_mm": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "radius_mm": 10.0
+    },
+    {
+      "component": "AsmTestPin-1",
+      "geometry": "cylinder",
+      "point_mm": [
+        0.0,
+        45.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "radius_mm": 10.0
+    }
+  ]
+}
+{
+  "name": "Distance1",
+  "type": "distance",
+  "alignment": "aligned",
+  "flipped": false,
+  "suppressed": false,
+  "value": 5.0,
+  "entities": [
+    {
+      "component": "AsmTestPin-1",
+      "geometry": "plane",
+      "point_mm": [
+        0.0,
+        -5.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "component": "AsmTestPlate-1",
+      "geometry": "plane",
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}
+{
+  "name": "Parallel1",
+  "type": "parallel",
+  "alignment": "aligned",
+  "flipped": false,
+  "suppressed": false,
+  "entities": [
+    {
+      "component": "AsmTestPlate-1",
+      "geometry": "plane",
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "component": "AsmTestPin-2",
+      "geometry": "plane",
+      "point_mm": [
+        -30.0,
+        10.0,
+        15.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
+{
+  "name": "Perpendicular1",
+  "type": "perpendicular",
+  "alignment": "closest",
+  "flipped": false,
+  "suppressed": false,
+  "entities": [
+    {
+      "component": "AsmTestPlate-1",
+      "geometry": "plane",
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "component": "AsmTestPin-2",
+      "geometry": "plane",
+      "point_mm": [
+        -30.0,
+        10.0,
+        15.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}
+{
+  "name": "Tangent1",
+  "type": "tangent",
+  "alignment": "anti_aligned",
+  "flipped": false,
+  "suppressed": false,
+  "entities": [
+    {
+      "component": "AsmTestPlate-1",
+      "geometry": "plane",
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "component": "AsmTestPin-2",
+      "geometry": "cylinder",
+      "point_mm": [
+        -30.0,
+        10.0,
+        65.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "radius_mm": 10.0
+    }
+  ]
+}
+=== [10] sw_list_components {"doc": "AsmFinal", "top_level_only": true} -> ok
+{
+  "name": "AsmTestPlate-1",
+  "select_id": "AsmTestPlate-1@AsmFinal",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPlate.SLDPRT",
+  "configuration": "Default",
+  "suppressed": false,
+  "fixed": true,
+  "constraint": "fully_constrained",
+  "origin_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+{
+  "name": "AsmTestPin-1",
+  "select_id": "AsmTestPin-1@AsmFinal",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+  "configuration": "Long",
+  "suppressed": false,
+  "fixed": false,
+  "constraint": "under_constrained",
+  "origin_mm": [
+    0.0,
+    -5.0,
+    0.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "z": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
+{
+  "name": "AsmTestPin-2",
+  "select_id": "AsmTestPin-2@AsmFinal",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\assembly\\AsmTestPin.SLDPRT",
+  "configuration": "Long",
+  "suppressed": false,
+  "fixed": false,
+  "constraint": "under_constrained",
+  "origin_mm": [
+    -30.0,
+    10.0,
+    15.0
+  ],
+  "axes": {
+    "x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "z": [
+      0.0,
+      -1.0,
+      0.0
+    ]
+  }
+}
+=== [11] sw_screenshot {"doc": "AsmFinal", "orientation": "isometric"} -> ok
+[image saved: C:\Users\giridharan.m\Documents\Solidworks- claude integration\tests\out\11_sw_screenshot_0.png]
+{
+  "document": "AsmFinal",
+  "type": "assembly",
+  "orientation": "isometric",
+  "zoomed_to_fit": true,
+  "image_px": [
+    1280,
+    765
+  ],
+  "display_mode": "shaded_with_edges"
+}
+=== [12] sw_suppress_component {"doc": "AsmFinal", "name": "AsmTestPin-2"} -> ok
+{
+  "component": "AsmTestPin-2",
+  "suppressed": true
+}
+=== [13] sw_check_interference {"doc": "AsmFinal"} -> ok
+{
+  "interference_count": 0,
+  "total_volume_mm3": 0,
+  "interferences": []
+}
+=== [14] sw_suppress_component {"doc": "AsmFinal", "name": "AsmTestPin-2", "suppressed": false} -> ok
+{
+  "component": "AsmTestPin-2",
+  "suppressed": false
+}
+=== [15] sw_move_component {"doc": "AsmFinal", "name": "NoSuch-9"} -> ERROR
+Error executing tool sw_move_component: No component named 'NoSuch-9'. Components: ['AsmTestPlate-1', 'AsmTestPin-1', 'AsmTestPin-2'] (see sw_list_components).
+=== [16] sw_fix_component {"doc": "Part1", "name": "x"} -> ERROR
+Error executing tool sw_fix_component: 'Part1' is a part, not an assembly. Create or open an assembly first (e.g. sw_new_document with doc_type='assembly').

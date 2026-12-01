@@ -1,0 +1,191 @@
+﻿=== [0] sw_open_document {"path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "title": "i_asmpart",
+  "path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT",
+  "type": "part",
+  "dirty": false,
+  "visible": true,
+  "read_only": false,
+  "configuration": "Default",
+  "errors": [],
+  "warnings": []
+}
+=== [1] sw_get_feature_tree {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT", "include_sketches": false} -> ok
+{
+  "document": "i_asmpart",
+  "features": [
+    {
+      "name": "ABS",
+      "type": "MaterialFolder",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Front Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Top Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Right Plane",
+      "type": "RefPlane",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Origin",
+      "type": "OriginProfileFeature",
+      "suppressed": false,
+      "has_error": false
+    },
+    {
+      "name": "Boss-Extrude1",
+      "type": "Extrusion",
+      "suppressed": false,
+      "has_error": false
+    }
+  ]
+}
+=== [2] sw_get_material {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "configuration": "Default",
+  "material": "ABS",
+  "database": "SOLIDWORKS Materials"
+}
+=== [3] sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "material": "ABS",
+  "mass_kg": 0.1224,
+  "mass_g": 122.4,
+  "volume_mm3": 120000.0,
+  "surface_area_mm2": 18400.0,
+  "density_kg_m3": 1020.0,
+  "center_of_mass_mm": [
+    0.0,
+    10.0,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0000408,
+    0.00010608,
+    0.00013872
+  ],
+  "mass_overridden": false
+}
+=== [4] sw_get_bounding_box {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "min_mm": [
+    -50.0,
+    0.0,
+    -30.0
+  ],
+  "max_mm": [
+    50.0,
+    20.0,
+    30.0
+  ],
+  "size_mm": [
+    100.0,
+    20.0,
+    60.0
+  ],
+  "center_mm": [
+    0.0,
+    10.0,
+    0.0
+  ],
+  "method": "exact (solid body extreme points)"
+}
+=== [5] sw_list_dimensions {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "count": 1,
+  "dimensions": [
+    {
+      "full_name": "D1@Boss-Extrude1",
+      "value": 20.0,
+      "unit": "mm",
+      "type": "linear",
+      "driven": false,
+      "display_type": "linear"
+    }
+  ]
+}
+=== [6] sw_list_configurations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "active": "Default",
+  "configurations": [
+    {
+      "name": "Default",
+      "active": true,
+      "description": "Default",
+      "parent": null
+    }
+  ]
+}
+=== [7] sw_set_dimension {"full_name": "D1@Boss-Extrude1", "value": 35, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "full_name": "D1@Boss-Extrude1",
+  "type": "linear",
+  "unit": "mm",
+  "old_value": 20.0,
+  "new_value": 35.0,
+  "rebuilt": true
+}
+=== [8] sw_get_mass_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "material": "ABS",
+  "mass_kg": 0.2142,
+  "mass_g": 214.2,
+  "volume_mm3": 210000.0,
+  "surface_area_mm2": 23200.0,
+  "density_kg_m3": 1020.0,
+  "center_of_mass_mm": [
+    -0.0,
+    17.5,
+    -0.0
+  ],
+  "principal_moments_kg_m2": [
+    0.0000861263,
+    0.000200366,
+    0.00024276
+  ],
+  "mass_overridden": false
+}
+=== [9] sw_set_dimension {"full_name": "D1@Nope", "value": 35, "doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ERROR
+Error executing tool sw_set_dimension: No dimension 'D1@Nope' in i_asmpart. Use sw_list_dimensions for names like 'D1@Sketch1'.
+=== [10] sw_get_custom_properties {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "configuration": null,
+  "properties": []
+}
+=== [11] sw_get_equations {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "equations": []
+}
+=== [12] sw_get_selection {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "document": "i_asmpart",
+  "count": 0,
+  "selection": []
+}
+=== [13] sw_close_document {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\inspection\\i_asmpart.SLDPRT"} -> ok
+{
+  "closed": "i_asmpart",
+  "saved": false,
+  "unsaved_changes_discarded": true,
+  "still_loaded": false
+}

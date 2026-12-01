@@ -1,0 +1,6 @@
+[
+  ["sw_screenshot", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\scripting\\script_box.SLDPRT"}],
+  ["sw_run_macro", {"path": "tests/out/scripting/macro_err.swb", "module": "m"}],
+  ["sw_run_macro", {"path": "tests/out/scripting/macro_syntax.swb", "module": "m"}],
+  ["sw_run_python", {"doc": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\scripting\\script_box.SLDPRT", "code": "t = doc.GetTitle()\nsw.CloseDoc(t)\nresult = {'closed': t, 'still_open': [d.GetTitle() for d in swcom.open_documents()]}"}]
+]

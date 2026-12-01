@@ -1,0 +1,5 @@
+[
+  ["sw_run_python", {"code": "doc.ClearSelection2(True)\nselect(doc, '', 'EDGE', x=mm(32), y=0, z=mm(25))\nselect(doc, '', 'EDGE', x=0, y=mm(-30), z=mm(25), append=True)\nselect(doc, '', 'EDGE', x=mm(70), y=mm(28.535534), z=mm(23.535534), append=True)\nresult = 'ok'", "doc": "fix_dim"}],
+  ["sw_get_selection", {"doc": "fix_dim"}, "always"],
+  ["sw_run_python", {"code": "doc.ClearSelection2(True)", "doc": "fix_dim"}, "always"]
+]

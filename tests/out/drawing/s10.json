@@ -1,0 +1,4 @@
+[
+  ["sw_create_drawing", {"model_path": "dwg_block", "paper": "A4", "views": "3_plus_iso", "projection": "first_angle", "scale": 0.5, "insert_dimensions": false}],
+  ["sw_list_drawing_views", {"doc": "dwg_block - Sheet1"}]
+]

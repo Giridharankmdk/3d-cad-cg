@@ -1,0 +1,6 @@
+[
+  ["sw_create_drawing", {"model_path": "C:\\Users\\giridharan.m\\Documents\\Solidworks- claude integration\\tests\\out\\drawing_fix\\dwg_fix.SLDPRT", "paper": "A_portrait", "views": "front_only", "insert_dimensions": false}],
+  ["sw_list_drawing_views", {"doc": "dwg_fix - Sheet1"}],
+  ["sw_close_document", {"doc": "dwg_fix - Sheet1"}, "always"],
+  ["sw_list_documents", {}, "always"]
+]

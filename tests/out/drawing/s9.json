@@ -1,0 +1,8 @@
+[
+  ["sw_create_drawing", {"model_path": "dwg_block", "paper": "A4", "views": "3_plus_iso", "projection": "first_angle"}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}],
+  ["sw_close_document", {"doc": "dwg_block - Sheet1"}],
+  ["sw_create_drawing", {"model_path": "dwg_block", "paper": "A4 portrait", "views": "standard_3"}],
+  ["sw_screenshot", {"doc": "dwg_block - Sheet1"}],
+  ["sw_close_document", {"doc": "dwg_block - Sheet1"}]
+]

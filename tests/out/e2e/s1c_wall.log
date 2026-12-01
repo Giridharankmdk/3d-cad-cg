@@ -1,0 +1,945 @@
+﻿=== [0] sw_create_sketch {"face_point": [0, 10, 0], "doc": "Part130"} -> ok
+{
+  "sketch": "Sketch3",
+  "on": "face at [0.0, 10.0, 0.0] mm",
+  "frame": {
+    "origin_mm": [
+      0.0,
+      10.0,
+      0.0
+    ],
+    "x_axis": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "y_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "face_point_in_sketch": [
+    0.0,
+    0.0
+  ]
+}
+=== [1] sw_sketch_rectangle {"x1": -30, "y1": 30, "x2": 30, "y2": 40, "doc": "Part130"} -> ok
+{
+  "sketch": "Sketch3",
+  "entities": [
+    {
+      "name": "Line1",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -30.0,
+        30.0
+      ],
+      "end": [
+        30.0,
+        30.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line2",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -30.0,
+        30.0
+      ],
+      "end": [
+        -30.0,
+        40.0
+      ],
+      "length": 10.0
+    },
+    {
+      "name": "Line3",
+      "type": "line",
+      "construction": false,
+      "start": [
+        -30.0,
+        40.0
+      ],
+      "end": [
+        30.0,
+        40.0
+      ],
+      "length": 60.0
+    },
+    {
+      "name": "Line4",
+      "type": "line",
+      "construction": false,
+      "start": [
+        30.0,
+        30.0
+      ],
+      "end": [
+        30.0,
+        40.0
+      ],
+      "length": 10.0
+    }
+  ]
+}
+=== [2] sw_add_dimension {"entity_point": [0, 30], "text_point": [0, 22], "value": 60, "doc": "Part130"} -> ok
+{
+  "name": "D1",
+  "full_name": "D1@Sketch3",
+  "kind": "linear",
+  "value": 60.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Line1"
+  ],
+  "sketch": "Sketch3",
+  "status": "under_defined"
+}
+=== [3] sw_add_dimension {"entity_point": [30, 35], "text_point": [38, 35], "value": 10, "doc": "Part130"} -> ok
+{
+  "name": "D2",
+  "full_name": "D2@Sketch3",
+  "kind": "linear",
+  "value": 10.0,
+  "unit": "mm",
+  "driven": false,
+  "picked": [
+    "Line4"
+  ],
+  "sketch": "Sketch3",
+  "status": "under_defined"
+}
+=== [4] sw_close_sketch {"doc": "Part130"} -> ok
+{
+  "sketch": "Sketch3",
+  "segments": 4,
+  "status": "under_defined",
+  "fully_defined": false,
+  "contours": {
+    "closed": 1,
+    "open": 0,
+    "extrude_ok": true,
+    "check": "ok"
+  },
+  "closed": true
+}
+=== [5] sw_extrude {"depth": 50, "doc": "Part130"} -> ok
+{
+  "feature": "Boss-Extrude2",
+  "type": "ICE",
+  "sketch": "Sketch3"
+}
+=== [6] sw_get_bounding_box {"doc": "Part130"} -> ok
+{
+  "document": "Part130",
+  "min_mm": [
+    -60.0,
+    0.0,
+    -40.0
+  ],
+  "max_mm": [
+    60.0,
+    60.0,
+    40.0
+  ],
+  "size_mm": [
+    120.0,
+    60.0,
+    80.0
+  ],
+  "center_mm": [
+    0.0,
+    30.0,
+    0.0
+  ],
+  "method": "exact (solid body extreme points)"
+}
+=== [7] sw_list_faces_edges {"doc": "Part130", "kind": "edges"} -> ok
+{
+  "document": "Part130",
+  "body_index": 0,
+  "body_count": 1,
+  "face_count": 14,
+  "edge_count": 32,
+  "edges": [
+    {
+      "index": 0,
+      "type": "line",
+      "length": 10.0,
+      "midpoint": [
+        60.0,
+        5.0,
+        -40.0
+      ],
+      "start": [
+        60.0,
+        10.0,
+        -40.0
+      ],
+      "end": [
+        60.0,
+        0.0,
+        -40.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "index": 1,
+      "type": "line",
+      "length": 10.0,
+      "midpoint": [
+        -60.0,
+        5.0,
+        -40.0
+      ],
+      "start": [
+        -60.0,
+        10.0,
+        -40.0
+      ],
+      "end": [
+        -60.0,
+        0.0,
+        -40.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "index": 2,
+      "type": "line",
+      "length": 10.0,
+      "midpoint": [
+        -60.0,
+        5.0,
+        40.0
+      ],
+      "start": [
+        -60.0,
+        10.0,
+        40.0
+      ],
+      "end": [
+        -60.0,
+        0.0,
+        40.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "index": 3,
+      "type": "line",
+      "length": 10.0,
+      "midpoint": [
+        60.0,
+        5.0,
+        40.0
+      ],
+      "start": [
+        60.0,
+        10.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        0.0,
+        40.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "index": 4,
+      "type": "line",
+      "length": 120.0,
+      "midpoint": [
+        0.0,
+        10.0,
+        40.0
+      ],
+      "start": [
+        -60.0,
+        10.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        10.0,
+        40.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 5,
+      "type": "line",
+      "length": 80.0,
+      "midpoint": [
+        -60.0,
+        10.0,
+        0.0
+      ],
+      "start": [
+        -60.0,
+        10.0,
+        -40.0
+      ],
+      "end": [
+        -60.0,
+        10.0,
+        40.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "index": 6,
+      "type": "line",
+      "length": 30.0,
+      "midpoint": [
+        45.0,
+        10.0,
+        -40.0
+      ],
+      "start": [
+        60.0,
+        10.0,
+        -40.0
+      ],
+      "end": [
+        30.0,
+        10.0,
+        -40.0
+      ],
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 7,
+      "type": "line",
+      "length": 30.0,
+      "midpoint": [
+        -45.0,
+        10.0,
+        -40.0
+      ],
+      "start": [
+        -30.0,
+        10.0,
+        -40.0
+      ],
+      "end": [
+        -60.0,
+        10.0,
+        -40.0
+      ],
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 8,
+      "type": "line",
+      "length": 80.0,
+      "midpoint": [
+        60.0,
+        10.0,
+        0.0
+      ],
+      "start": [
+        60.0,
+        10.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        10.0,
+        -40.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "index": 9,
+      "type": "line",
+      "length": 120.0,
+      "midpoint": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "start": [
+        -60.0,
+        0.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        0.0,
+        40.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 10,
+      "type": "line",
+      "length": 80.0,
+      "midpoint": [
+        -60.0,
+        0.0,
+        0.0
+      ],
+      "start": [
+        -60.0,
+        0.0,
+        -40.0
+      ],
+      "end": [
+        -60.0,
+        0.0,
+        40.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "index": 11,
+      "type": "line",
+      "length": 120.0,
+      "midpoint": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "start": [
+        60.0,
+        0.0,
+        -40.0
+      ],
+      "end": [
+        -60.0,
+        0.0,
+        -40.0
+      ],
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 12,
+      "type": "line",
+      "length": 80.0,
+      "midpoint": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "start": [
+        60.0,
+        0.0,
+        40.0
+      ],
+      "end": [
+        60.0,
+        0.0,
+        -40.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "index": 13,
+      "type": "circle",
+      "length": 25.1327,
+      "midpoint": [
+        50.0,
+        0.0,
+        -34.0
+      ],
+      "center": [
+        50.0,
+        0.0,
+        -30.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "index": 14,
+      "type": "circle",
+      "length": 25.1327,
+      "midpoint": [
+        50.0,
+        10.0,
+        -34.0
+      ],
+      "center": [
+        50.0,
+        10.0,
+        -30.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "index": 15,
+      "type": "circle",
+      "length": 25.1327,
+      "midpoint": [
+        -50.0,
+        0.0,
+        -34.0
+      ],
+      "center": [
+        -50.0,
+        0.0,
+        -30.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "index": 16,
+      "type": "circle",
+      "length": 25.1327,
+      "midpoint": [
+        -50.0,
+        10.0,
+        -34.0
+      ],
+      "center": [
+        -50.0,
+        10.0,
+        -30.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "index": 17,
+      "type": "circle",
+      "length": 25.1327,
+      "midpoint": [
+        -50.0,
+        0.0,
+        26.0
+      ],
+      "center": [
+        -50.0,
+        0.0,
+        30.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "index": 18,
+      "type": "circle",
+      "length": 25.1327,
+      "midpoint": [
+        -50.0,
+        10.0,
+        26.0
+      ],
+      "center": [
+        -50.0,
+        10.0,
+        30.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "index": 19,
+      "type": "circle",
+      "length": 25.1327,
+      "midpoint": [
+        50.0,
+        0.0,
+        26.0
+      ],
+      "center": [
+        50.0,
+        0.0,
+        30.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "index": 20,
+      "type": "circle",
+      "length": 25.1327,
+      "midpoint": [
+        50.0,
+        10.0,
+        26.0
+      ],
+      "center": [
+        50.0,
+        10.0,
+        30.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "radius": 4.0
+    },
+    {
+      "index": 21,
+      "type": "line",
+      "length": 50.0,
+      "midpoint": [
+        -30.0,
+        35.0,
+        -30.0
+      ],
+      "start": [
+        -30.0,
+        60.0,
+        -30.0
+      ],
+      "end": [
+        -30.0,
+        10.0,
+        -30.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "index": 22,
+      "type": "line",
+      "length": 50.0,
+      "midpoint": [
+        30.0,
+        35.0,
+        -30.0
+      ],
+      "start": [
+        30.0,
+        60.0,
+        -30.0
+      ],
+      "end": [
+        30.0,
+        10.0,
+        -30.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "index": 23,
+      "type": "line",
+      "length": 50.0,
+      "midpoint": [
+        30.0,
+        35.0,
+        -40.0
+      ],
+      "start": [
+        30.0,
+        60.0,
+        -40.0
+      ],
+      "end": [
+        30.0,
+        10.0,
+        -40.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "index": 24,
+      "type": "line",
+      "length": 50.0,
+      "midpoint": [
+        -30.0,
+        35.0,
+        -40.0
+      ],
+      "start": [
+        -30.0,
+        60.0,
+        -40.0
+      ],
+      "end": [
+        -30.0,
+        10.0,
+        -40.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "index": 25,
+      "type": "line",
+      "length": 60.0,
+      "midpoint": [
+        0.0,
+        60.0,
+        -40.0
+      ],
+      "start": [
+        30.0,
+        60.0,
+        -40.0
+      ],
+      "end": [
+        -30.0,
+        60.0,
+        -40.0
+      ],
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 26,
+      "type": "line",
+      "length": 10.0,
+      "midpoint": [
+        30.0,
+        60.0,
+        -35.0
+      ],
+      "start": [
+        30.0,
+        60.0,
+        -30.0
+      ],
+      "end": [
+        30.0,
+        60.0,
+        -40.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "index": 27,
+      "type": "line",
+      "length": 60.0,
+      "midpoint": [
+        0.0,
+        60.0,
+        -30.0
+      ],
+      "start": [
+        -30.0,
+        60.0,
+        -30.0
+      ],
+      "end": [
+        30.0,
+        60.0,
+        -30.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 28,
+      "type": "line",
+      "length": 10.0,
+      "midpoint": [
+        -30.0,
+        60.0,
+        -35.0
+      ],
+      "start": [
+        -30.0,
+        60.0,
+        -40.0
+      ],
+      "end": [
+        -30.0,
+        60.0,
+        -30.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "index": 29,
+      "type": "line",
+      "length": 10.0,
+      "midpoint": [
+        30.0,
+        10.0,
+        -35.0
+      ],
+      "start": [
+        30.0,
+        10.0,
+        -30.0
+      ],
+      "end": [
+        30.0,
+        10.0,
+        -40.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "index": 30,
+      "type": "line",
+      "length": 60.0,
+      "midpoint": [
+        0.0,
+        10.0,
+        -30.0
+      ],
+      "start": [
+        -30.0,
+        10.0,
+        -30.0
+      ],
+      "end": [
+        30.0,
+        10.0,
+        -30.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 31,
+      "type": "line",
+      "length": 10.0,
+      "midpoint": [
+        -30.0,
+        10.0,
+        -35.0
+      ],
+      "start": [
+        -30.0,
+        10.0,
+        -40.0
+      ],
+      "end": [
+        -30.0,
+        10.0,
+        -30.0
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "truncated": false
+}

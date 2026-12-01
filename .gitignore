@@ -1,0 +1,22 @@
+# Private / excluded work
+projects/
+secret - 3d cad car/
+
+# Local environments and caches
+.venv/
+.venv_broken_*/
+.gen_py/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Large local binaries (Blender install, downloads, HDRIs)
+tools/
+
+# Downloaded tutorial videos and extracted frames (3.9 GB)
+docs/yt-car-cad/local_videos/
+docs/yt-car-cad/local_out/
+
+# SolidWorks lock/temp files
+~$*

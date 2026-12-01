@@ -1,0 +1,13 @@
+- [Screenshot-verify loop](cad-screenshot-verify-loop.md) — after each CAD step, screenshot, compare with reference photos, fix mismatches
+- [Car replica projects](cad-car-replica-projects.md) — user's 1:1 SolidWorks car replicas, project folders, memory/restart lessons
+- [Car builds from scratch](car-build-from-scratch.md) — new car-skill builds derive everything from the user's blueprint; never reuse old project data
+- [Car builds run autonomously](car-build-autonomous.md) — don't wait between stages; self-check, fix, finish the whole car
+- [Renders need permission](car-renders-need-permission.md) — no Blender renders on a car until the user approves; finish exact CAD first
+- [JD S790 combine project](jd-s790-combine-project.md) — v3 = FS25 mod geometry imported as CAD (user: "real vehicle"); our header + tyres kept
+- [JD 8R pack project](jd-8r-pack-project.md) — 3 FS25 tractors (8R 2019/2022, 8RX) as S790-style CAD; FS decoder lessons
+- [JCB backhoe project](jcb-backhoe-project.md) — FS mod decoded -> CAD like S790 v3; front GP + 750 bucket, stowed, 1:32
+- [AI Virtual Teacher project](ai-virtual-teacher-project.md) — new non-CAD project; folder, guideline doc link, Fable/Opus/Sonnet/Haiku split
+- [Mod pack -> CAD skill](fs-mod-to-cad-skill.md) — "make a CAD from the mod pack" = run skill fs-mod-to-cad (JD 8R v4 recipe: NURBS, no mesh)
+- [FS vehicles: S790 way](cad-parametric-not-mesh.md) — keep ALL mod detail, then smooth/finish like S790 v3; no detail-losing redesign
+- [SolidWorks restart allowed](sw-restart-allowed.md) — if SW hangs/swaps, close and relaunch it myself, then resume
+- [Komatsu 930E project](komatsu-930e-project.md) — FS25_MCE mod -> CAD via fs-mod-to-cad; 1.64M tris, path-paired NURBS, SW batches

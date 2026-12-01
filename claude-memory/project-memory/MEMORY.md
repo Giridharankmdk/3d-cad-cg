@@ -11,3 +11,4 @@
 - [FS vehicles: S790 way](cad-parametric-not-mesh.md) — keep ALL mod detail, then smooth/finish like S790 v3; no detail-losing redesign
 - [SolidWorks restart allowed](sw-restart-allowed.md) — if SW hangs/swaps, close and relaunch it myself, then resume
 - [Komatsu 930E project](komatsu-930e-project.md) — FS25_MCE mod -> CAD via fs-mod-to-cad; 1.64M tris, path-paired NURBS, SW batches
+- [GitHub backup repo](github-backup-repo.md) — workspace pushed to Giridharankmdk/3d-cad-cg (public); memory copy in claude-memory/
